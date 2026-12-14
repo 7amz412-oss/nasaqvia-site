@@ -244,6 +244,10 @@
   .sched-foot svg{width:18px; height:18px}
   .sched-foot b{color:var(--gold); font-weight:500; letter-spacing:.18em; font-family:var(--display)}
   @media (max-width:880px){.sched-mark{width:150px; height:150px; inset-inline-start:auto; inset-inline-end:18px; bottom:24px}}
+  .sched-frame::before{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cg%20transform%3D%22translate%2810%2010%29%20scale%280.55%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b08a3e%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%2013v38M24%2013v38M14%2013l26%2038M24%2013l26%2038M40%2013v38M50%2013v38%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23b08a3e%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2213%22%20r%3D%223.8%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2213%22%20r%3D%223.8%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2251%22%20r%3D%223.8%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2251%22%20r%3D%223.8%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%22translate%28100%20100%29%20scale%280.55%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b08a3e%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%2013v38M24%2013v38M14%2013l26%2038M24%2013l26%2038M40%2013v38M50%2013v38%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23b08a3e%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2213%22%20r%3D%223.8%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2213%22%20r%3D%223.8%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2251%22%20r%3D%223.8%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2251%22%20r%3D%223.8%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); background-size:180px 180px; opacity:.07; mix-blend-mode:multiply}
+  .sched-frame::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:multiply;
+    background:radial-gradient(120% 70% at 100% 0%, rgba(201,164,92,.16), rgba(201,164,92,0) 60%), radial-gradient(90% 60% at 0% 100%, rgba(201,164,92,.12), rgba(201,164,92,0) 60%)}
+  .sched-mark{opacity:.12}
 </style>
 </head>
 <body>
