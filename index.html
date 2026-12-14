@@ -135,6 +135,10 @@
   .pipeline h3{font-size:21px; margin:4px 0 4px}
   .pipeline p{margin:0; max-width:44em}
 
+  /* video */
+  .player{margin-top:40px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#05090f; aspect-ratio:16/9}
+  .player video{display:block; width:100%; height:100%; background:#05090f}
+
   /* demo */
   .demo{display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:end}
   .demo .note{font-size:15px; margin:14px 0 0}
@@ -237,6 +241,20 @@
       </div>
     </div>
 
+    <section id="watch">
+      <h2><span class="en">Watch one inquiry, start to finish</span><span class="ar">شاهد استفسارًا واحدًا من البداية للنهاية</span></h2>
+      <p class="intro"><span class="en">A buyer writes at 11:04 pm. Follow the message from the form to a booked call, in under two minutes.</span><span class="ar">مشترٍ يراسل وكالتك الساعة 11:04 ليلًا. تابع رسالته من النموذج حتى حجز المكالمة، في أقل من دقيقتين.</span></p>
+      <div class="player">
+        <video id="demoVideo" controls playsinline preload="none"
+          src="assets/nasaqvia-demo-en.mp4" poster="assets/nasaqvia-demo-en.jpg"
+          data-src-en="assets/nasaqvia-demo-en.mp4" data-poster-en="assets/nasaqvia-demo-en.jpg"
+          data-src-ar="assets/nasaqvia-demo-ar.mp4" data-poster-ar="assets/nasaqvia-demo-ar.jpg"
+          aria-label="Nasaqvia demo video">
+          <a href="assets/nasaqvia-demo-en.mp4">Download the demo video</a>
+        </video>
+      </div>
+    </section>
+
     <section id="how">
       <h2><span class="en">What happens to each inquiry</span><span class="ar">ماذا يحدث لكل استفسار</span></h2>
       <p class="intro"><span class="en">The same path, every time, whether it arrives at 3 pm or 3 am.</span><span class="ar">المسار نفسه في كل مرة، سواء وصل الاستفسار الساعة 3 عصرًا أو 3 فجرًا.</span></p>
@@ -322,6 +340,12 @@
       root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.title = lang === 'ar' ? 'نسقفيا — أنظمة ذكاء اصطناعي لفرق العقارات' : 'Nasaqvia — AI lead systems for real-estate teams';
       try { localStorage.setItem('nasaqvia-lang', lang); } catch(e) {}
+      var v = document.getElementById('demoVideo');
+      if (v) {
+        var src = v.getAttribute('data-src-' + lang), poster = v.getAttribute('data-poster-' + lang);
+        if (v.getAttribute('src') !== src) { v.pause(); v.setAttribute('src', src); v.setAttribute('poster', poster); v.load(); }
+        v.setAttribute('aria-label', lang === 'ar' ? 'فيديو تجريبي لنظام نسقفيا' : 'Nasaqvia demo video');
+      }
     }
     var saved = null;
     try { saved = localStorage.getItem('nasaqvia-lang'); } catch(e) {}
