@@ -158,7 +158,7 @@
   .closing .cta-row{margin-top:30px}
   .mail{color:var(--gold-light); text-decoration-color:rgba(201,164,92,.5); text-underline-offset:4px}
 
-  footer{border-top:1px solid var(--line); padding:28px 0 40px; font-size:14px}
+  footer{border-top:1px solid var(--line); padding:28px 0 104px; font-size:14px}
   footer .wrap{display:flex; flex-wrap:wrap; gap:12px 28px; justify-content:space-between}
   footer .tagline{color:var(--gold)}
 
@@ -175,6 +175,25 @@
     .record dl{grid-template-columns:1fr; gap:2px}
     .record dd{margin-bottom:8px}
   }
+  .wa-float{
+    position:fixed; bottom:22px; inset-inline-end:22px; z-index:60;
+    display:inline-flex; align-items:center; gap:10px; padding:12px 18px 12px 14px;
+    background:var(--ink-raised); border:1px solid var(--gold); color:var(--gold-light);
+    font:500 15px var(--text); text-decoration:none; border-radius:999px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+  }
+  html[dir="rtl"] .wa-float{padding:12px 14px 12px 18px}
+  .wa-float:hover{background:#16233a; color:var(--bright)}
+  .wa-float svg, .btn svg.wa{width:20px; height:20px; fill:currentColor; flex:none}
+  .btn .wa{margin-inline-end:8px; vertical-align:-4px}
+  footer .wa-link{color:var(--mist); text-decoration:none}
+  footer .wa-link:hover{color:var(--gold-light)}
+  @media (max-width:560px){
+    .wa-float{padding:14px; bottom:16px; inset-inline-end:16px}
+    html[dir="rtl"] .wa-float{padding:14px}
+    .wa-float .wa-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  }
+  @media print{.wa-float{display:none}}
 </style>
 </head>
 <body>
@@ -319,6 +338,7 @@
       <p class="intro"><span class="en">In 30 minutes we look at where your inquiries come from today and what the first workflow should do.</span><span class="ar">في 30 دقيقة نراجع من أين تصلك الاستفسارات اليوم، وماذا يجب أن يفعل أول مسار.</span></p>
       <div class="cta-row">
         <a class="btn btn-gold" href="https://calendar.app.google/6jXHD2d3Fb1xCkMp7" target="_blank" rel="noopener"><span class="en">Book a 30-minute call</span><span class="ar">احجز مكالمة 30 دقيقة</span></a>
+        <a class="btn btn-line js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.16h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span class="en">Chat on WhatsApp</span><span class="ar">تواصل معنا على واتساب</span></a>
         <a class="btn btn-line" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>
       </div>
     </section>
@@ -329,9 +349,11 @@
   <div class="wrap">
     <span>© <span id="yr">2026</span> Nasaqvia</span>
     <span class="tagline"><span class="en">Intelligence in every process.</span><span class="ar">ذكاء في كل خطوة.</span></span>
-    <a class="mail" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>
+    <span><a class="mail" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a> &nbsp;·&nbsp; <a class="wa-link js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener" dir="ltr">WhatsApp +970 59 343 0107</a></span>
   </div>
 </footer>
+
+<a class="wa-float js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.16h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span class="wa-label"><span class="en">Chat on WhatsApp</span><span class="ar">تواصل معنا على واتساب</span></span></a>
 
 <script>
   (function(){
@@ -340,6 +362,9 @@
       root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
       document.title = lang === 'ar' ? 'نسقفيا — أنظمة ذكاء اصطناعي لفرق العقارات' : 'Nasaqvia — AI lead systems for real-estate teams';
       try { localStorage.setItem('nasaqvia-lang', lang); } catch(e) {}
+      var waText = lang === 'ar' ? 'مرحبًا نسقفيا، أريد معرفة المزيد عن نظام إدارة العملاء.' : "Hi Nasaqvia, I'd like to know more about your lead system.";
+      var waLinks = document.querySelectorAll('.js-wa');
+      for (var i = 0; i < waLinks.length; i++) waLinks[i].href = 'https://wa.me/970593430107' + '?text=' + encodeURIComponent(waText);
       var v = document.getElementById('demoVideo');
       if (v) {
         var src = v.getAttribute('data-src-' + lang), poster = v.getAttribute('data-poster-' + lang);
@@ -350,7 +375,7 @@
     var saved = null;
     try { saved = localStorage.getItem('nasaqvia-lang'); } catch(e) {}
     if (!saved && (navigator.language || '').slice(0,2) === 'ar') saved = 'ar';
-    if (saved === 'ar') set('ar');
+    set(saved === 'ar' ? 'ar' : 'en');
     btn.addEventListener('click', function(){ set(root.lang === 'ar' ? 'en' : 'ar'); });
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
