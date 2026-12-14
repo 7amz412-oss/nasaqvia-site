@@ -234,6 +234,16 @@
     .agenda{grid-template-columns:1fr; gap:20px}
     .sched iframe{height:1100px}
   }
+  .sched{position:relative; border:1px solid rgba(201,164,92,.55); border-top:6px solid var(--gold)}
+  .sched-frame{position:relative}
+  .sched-mark{position:absolute; inset-inline-start:34px; bottom:40px; width:230px; height:230px; opacity:.09; pointer-events:none; z-index:2}
+  .sched-mark svg{width:100%; height:100%}
+  .sched-mark .l{fill:none; stroke:#8a6d2f; stroke-width:3.4; stroke-linecap:round}
+  .sched-mark .d{fill:#8a6d2f}
+  .sched-foot{display:flex; align-items:center; justify-content:center; gap:10px; padding:12px 18px; background:var(--ink-raised); border-top:1px solid var(--line); color:var(--mist); font-size:13px}
+  .sched-foot svg{width:18px; height:18px}
+  .sched-foot b{color:var(--gold); font-weight:500; letter-spacing:.18em; font-family:var(--display)}
+  @media (max-width:880px){.sched-mark{width:150px; height:150px; inset-inline-start:auto; inset-inline-end:18px; bottom:24px}}
 </style>
 </head>
 <body>
@@ -292,7 +302,11 @@
         <span><span class="en">Choose a time</span><span class="ar">اختر موعدك</span></span>
         <small><span class="en">Times show in your time zone</span><span class="ar">المواعيد تظهر بتوقيتك</span></small>
       </div>
+      <div class="sched-frame">
+      <div class="sched-mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="l"><path d="M14 13v38M24 13v38M14 13l26 38M24 13l26 38M40 13v38M50 13v38"/></g><circle class="d" cx="14" cy="13" r="3.8"/><circle class="d" cx="24" cy="13" r="3.8"/><circle class="d" cx="40" cy="51" r="3.8"/><circle class="d" cx="50" cy="51" r="3.8"/></svg></div>
       <iframe id="sched" title="Book a call with Nasaqvia" loading="lazy" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2la3h-taEhzhTRsNcJe1CcswstcUNw9aCBa0tCH7kxCjCLpfR1DxjxVHnfdQe9CWFsMOFG-kao?gv=true&hl=en"></iframe>
+      </div>
+      <div class="sched-foot"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#c9a45c" stroke-width="4" stroke-linecap="round"><path d="M14 13v38M24 13v38M14 13l26 38M24 13l26 38M40 13v38M50 13v38"/></svg><b>NASAQVIA</b><span class="en">Intelligence in every process.</span><span class="ar">ذكاء في كل خطوة.</span></div>
     </div>
 
     <div class="alt">
