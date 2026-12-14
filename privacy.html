@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Nasaqvia</title>
+<meta name="description" content="How Nasaqvia collects, uses and protects personal information sent through nasaqvia.com.">
+<meta name="theme-color" content="#0b1320">
+<link rel="canonical" href="https://nasaqvia.com/privacy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1320;
+    --ink-raised:#111b2c;
+    --line:#24324a;
+    --gold:#c9a45c;
+    --gold-light:#e3cf9f;
+    --mist:#b4bdcb;
+    --bright:#eef1f5;
+    --hot:#e58b6b;
+    --display:"Reem Kufi", "Readex Pro", system-ui, sans-serif;
+    --text:"Readex Pro", system-ui, sans-serif;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--ink); color:var(--mist);
+    font-family:var(--text); font-weight:300; font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[lang="ar"] body{font-size:18px; line-height:1.85}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px}
+
+  /* bilingual switch */
+  html[lang="en"] .ar, html[lang="ar"] .en{display:none !important}
+
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 28px}
+
+  /* header */
+  .top{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+  .brand svg{width:34px; height:34px}
+  .wordmark{font-family:var(--display); font-weight:600; letter-spacing:.32em; color:var(--gold); font-size:15px}
+  .top-actions{display:flex; align-items:center; gap:10px}
+  .lang{
+    background:none; border:1px solid var(--line); color:var(--mist);
+    font:500 14px var(--text); padding:8px 14px; border-radius:999px; cursor:pointer;
+  }
+  .lang:hover{border-color:var(--gold); color:var(--bright)}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    font:500 15px var(--text); text-decoration:none; border-radius:999px;
+    padding:12px 22px; transition:background .2s, color .2s, border-color .2s;
+  }
+  .btn-gold{background:var(--gold); color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-line{border:1px solid var(--gold); color:var(--gold-light)}
+  .btn-line:hover{background:rgba(201,164,92,.1)}
+  .btn-small{padding:8px 16px; font-size:14px}
+
+  /* hero */
+  .hero{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; padding:56px 0 96px}
+  h1,h2,h3{font-family:var(--display); color:var(--bright); font-weight:600; margin:0}
+  h1{font-size:clamp(34px,4.6vw,56px); line-height:1.12; letter-spacing:-.01em}
+  html[lang="ar"] h1{line-height:1.35; letter-spacing:0}
+  .lede{font-size:19px; max-width:34em; margin:22px 0 32px}
+  html[lang="ar"] .lede{font-size:20px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px}
+
+  /* the arrangement: raw message -> structured lead */
+  .arrange{position:relative; padding-inline-start:34px}
+  .rail{position:absolute; inset-inline-start:10px; top:22px; bottom:26px; width:2px}
+  .rail span{display:block; width:100%; height:100%; background:var(--gold); transform-origin:top; animation:draw 1.1s .35s cubic-bezier(.6,.1,.3,1) both}
+  .node{position:absolute; inset-inline-start:4px; width:14px; height:14px; border-radius:50%; background:var(--ink); border:2px solid var(--gold)}
+  .node.n1{top:16px} .node.n2{bottom:20px; background:var(--gold); animation:pop .3s 1.4s both}
+  .bubble{
+    background:var(--ink-raised); border:1px solid var(--line); border-radius:18px 18px 18px 4px;
+    padding:16px 18px; color:var(--bright); font-size:16px; max-width:30em;
+  }
+  html[dir="rtl"] .bubble{border-radius:18px 18px 4px 18px}
+  .bubble small{display:block; color:var(--mist); font-size:13px; margin-bottom:6px}
+  .bubble p{margin:0}
+  .bubble p[dir="rtl"]{text-align:right; font-size:17px}
+  .record{
+    margin-top:26px; background:linear-gradient(var(--ink-raised),var(--ink-raised)) padding-box;
+    border:1px solid rgba(201,164,92,.55); border-radius:14px; padding:18px 20px 16px;
+  }
+  .record dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:9px 18px; align-items:baseline}
+  .record dt{color:var(--mist); font-size:14px}
+  .record dd{margin:0; color:var(--bright); font-size:15px}
+  .record .row{display:contents}
+  .record .row > *{animation:fill .45s both}
+  .record .row:nth-child(1) > *{animation-delay:1.5s}
+  .record .row:nth-child(2) > *{animation-delay:1.75s}
+  .record .row:nth-child(3) > *{animation-delay:2s}
+  .record .row:nth-child(4) > *{animation-delay:2.25s}
+  .record .row:nth-child(5) > *{animation-delay:2.5s}
+  .tag{display:inline-block; padding:1px 10px; border-radius:999px; font-size:13px; font-weight:500}
+  .tag-gold{background:var(--gold); color:var(--ink)}
+  .tag-hot{border:1px solid var(--hot); color:var(--hot)}
+  .done{margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:14px; color:var(--gold-light); animation:fill .45s 2.9s both}
+  .done p{margin:2px 0}
+
+  @keyframes draw{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+  @keyframes pop{from{transform:scale(0)} to{transform:scale(1)}}
+  @keyframes fill{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+  }
+
+  /* sections */
+  section{padding:88px 0; border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.2vw,40px); line-height:1.2; max-width:22em}
+  html[lang="ar"] h2{line-height:1.45}
+  .intro{max-width:40em; margin:16px 0 0; font-size:18px}
+
+  /* pipeline: a real sequence, so it is numbered */
+  .pipeline{list-style:none; margin:48px 0 0; padding:0; position:relative; display:grid; gap:0}
+  .pipeline::before{content:""; position:absolute; inset-inline-start:17px; top:18px; bottom:18px; width:2px; background:var(--line)}
+  .pipeline li{position:relative; display:grid; grid-template-columns:36px 1fr; gap:22px; padding:16px 0}
+  .pipeline .step{
+    position:relative; z-index:1; width:36px; height:36px; border-radius:50%;
+    display:grid; place-items:center; background:var(--ink); border:2px solid var(--gold);
+    color:var(--gold); font:600 15px var(--display);
+  }
+  .pipeline h3{font-size:21px; margin:4px 0 4px}
+  .pipeline p{margin:0; max-width:44em}
+
+  /* video */
+  .player{margin-top:40px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#05090f; aspect-ratio:16/9}
+  .player video{display:block; width:100%; height:100%; background:#05090f}
+
+  /* demo */
+  .demo{display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:end}
+  .demo .note{font-size:15px; margin:14px 0 0}
+
+  /* principles */
+  .principles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 56px; margin-top:44px}
+  .principles h3{font-size:20px; margin-bottom:8px; display:flex; align-items:center; gap:12px}
+  .principles h3::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:var(--gold)}
+  .principles p{margin:0; max-width:32em}
+
+  /* agencies */
+  .agencies{display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center}
+
+  /* closing */
+  .closing{text-align:start; padding:96px 0}
+  .closing h2{max-width:16em}
+  .closing .cta-row{margin-top:30px}
+  .mail{color:var(--gold-light); text-decoration-color:rgba(201,164,92,.5); text-underline-offset:4px}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 104px; font-size:14px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:12px 28px; justify-content:space-between}
+  footer .tagline{color:var(--gold)}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr; gap:48px; padding:32px 0 72px}
+    .demo,.agencies{grid-template-columns:1fr; gap:24px}
+    .principles{grid-template-columns:1fr; gap:32px}
+    section{padding:64px 0}
+    .top .btn{display:none}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 20px}
+    .wordmark{letter-spacing:.24em}
+    .record dl{grid-template-columns:1fr; gap:2px}
+    .record dd{margin-bottom:8px}
+  }
+  .wa-float{
+    position:fixed; bottom:22px; inset-inline-end:22px; z-index:60;
+    display:inline-flex; align-items:center; gap:10px; padding:12px 18px 12px 14px;
+    background:var(--ink-raised); border:1px solid var(--gold); color:var(--gold-light);
+    font:500 15px var(--text); text-decoration:none; border-radius:999px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+  }
+  html[dir="rtl"] .wa-float{padding:12px 14px 12px 18px}
+  .wa-float:hover{background:#16233a; color:var(--bright)}
+  .wa-float svg, .btn svg.wa{width:20px; height:20px; fill:currentColor; flex:none}
+  .btn .wa{margin-inline-end:8px; vertical-align:-4px}
+  footer .wa-link{color:var(--mist); text-decoration:none}
+  footer .wa-link:hover{color:var(--gold-light)}
+  @media (max-width:560px){
+    .wa-float{padding:14px; bottom:16px; inset-inline-end:16px}
+    html[dir="rtl"] .wa-float{padding:14px}
+    .wa-float .wa-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  }
+  @media print{.wa-float{display:none}}
+
+  .policy{max-width:46em; padding:24px 0 72px}
+  .policy h1{font-size:clamp(32px,4vw,46px); margin:8px 0 10px}
+  .policy .meta{color:var(--mist); font-size:15px; margin:0 0 36px}
+  .policy h2{font-size:22px; margin:40px 0 10px; max-width:none}
+  .policy p, .policy li{color:var(--mist)}
+  .policy ul{padding-inline-start:1.2em; margin:8px 0}
+  .policy li{margin:6px 0}
+  .policy a{color:var(--gold-light)}
+  .policy strong{color:var(--bright); font-weight:500}
+  .back{color:var(--gold-light); text-decoration:none; font-size:15px}
+  .back:hover{color:var(--bright)}
+  footer a{color:var(--mist)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Nasaqvia home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#c9a45c" stroke-width="3.2" stroke-linecap="round">
+        <path d="M10 9v46M22 9v46M10 9l32 46M22 9l32 46M42 9v46M54 9v46"/>
+        <circle cx="10" cy="9" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="22" cy="9" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="42" cy="55" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="54" cy="55" r="3.6" fill="#c9a45c" stroke="none"/>
+      </svg>
+      <span class="wordmark">NASAQVIA</span>
+    </a>
+    <div class="top-actions">
+      <a class="back" href="/"><span class="en">Back to site</span><span class="ar">العودة للموقع</span></a>
+      <button class="lang" type="button" id="langBtn" aria-label="Switch language">
+        <span class="en">العربية</span><span class="ar">English</span>
+      </button>
+    </div>
+  </header>
+  <main class="policy">
+<div class="en">
+<h1>Privacy policy</h1>
+<p class="meta">Last updated: 14 December 2026</p>
+<p>This policy explains what personal information Nasaqvia collects through nasaqvia.com and our contact channels, why we collect it, who processes it for us, and the choices you have. If you have a question, write to <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>.</p>
+
+<h2>What we collect</h2>
+<p>When you send an inquiry through our form we collect:</p>
+<ul>
+<li>your full name and email address;</li>
+<li>your WhatsApp number, if you choose to give it;</li>
+<li>your message, and your budget if you choose to give it;</li>
+<li>your preferred language, and whether you agreed to follow-up emails.</li>
+</ul>
+<p>We also keep what is needed to handle your inquiry: a reference number, the date it arrived, its status, and a short summary and category produced by our system.</p>
+<p>If you book a call, Google Calendar collects the details you enter on the booking page. If you message us on WhatsApp or email, we receive what you send.</p>
+
+<h2>How we use it</h2>
+<ul>
+<li>to reply to your inquiry and send one confirmation email;</li>
+<li>to alert our team so a person can follow up;</li>
+<li>to send at most two follow-up emails, and only if you agreed to follow-ups;</li>
+<li>to arrange and hold the call you booked.</li>
+</ul>
+<p>We do not sell your information, and we do not use it for advertising.</p>
+
+<h2>Automated processing</h2>
+<p>An AI model reads your message to suggest its purpose, its priority and a one-line summary, so the right person sees it quickly. Only the message, the budget and the language are sent to the model, not your name, email or phone number. Unclear or unusual messages are passed to a person. The AI never makes a decision about you on its own.</p>
+
+<h2>Who processes it for us</h2>
+<p>We use these providers to run our service. Each handles your information under its own terms and privacy policy:</p>
+<ul>
+<li><strong>n8n</strong> (n8n GmbH): runs our workflows and stores inquiry records;</li>
+<li><strong>Google</strong>: Gemini API (message classification), Google Workspace (email) and Google Calendar (bookings);</li>
+<li><strong>Telegram</strong> and <strong>WhatsApp (Meta)</strong>: internal alerts to our team about new inquiries;</li>
+<li><strong>GitHub Pages</strong>: hosts this website. Fonts load from Google Fonts.</li>
+</ul>
+<p>Some of these providers process data outside your country.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep inquiry records for up to 24 months after our last contact with you, then delete them. You can ask us to delete them sooner at any time.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>To stop follow-up emails, reply <strong>STOP</strong> to any of our emails. Follow-ups stop straight away.</li>
+<li>To see, correct or delete your information, or to withdraw your consent, email <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>. We reply within 30 days.</li>
+</ul>
+
+<h2>Cookies</h2>
+<p>This website does not use advertising or tracking cookies. It saves only your language choice in your browser.</p>
+
+<h2>Systems we build for clients</h2>
+<p>When we build a lead system for a business, it runs on that business's own accounts. The business decides what is collected from its customers and is responsible for its own privacy notice; we process that data only to build, run and support the system it asked for.</p>
+
+<h2>Children</h2>
+<p>Our services are for businesses and adults. We do not knowingly collect information from anyone under 18.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy we will update the date at the top of this page.</p>
+
+<h2>Contact</h2>
+<p>Nasaqvia &middot; <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a> &middot; <a href="https://wa.me/970593430107" dir="ltr">WhatsApp +970 59 343 0107</a></p>
+</div>
+
+<div class="ar">
+<h1>سياسة الخصوصية</h1>
+<p class="meta">آخر تحديث: 14 ديسمبر 2026</p>
+<p>توضّح هذه السياسة المعلومات الشخصية التي تجمعها نسقفيا عبر nasaqvia.com وقنوات التواصل معنا، وسبب جمعها، ومن يعالجها لصالحنا، والخيارات المتاحة لك. لأي سؤال راسلنا على <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>.</p>
+
+<h2>ما الذي نجمعه</h2>
+<p>عند إرسال استفسار عبر النموذج نجمع:</p>
+<ul>
+<li>اسمك الكامل وبريدك الإلكتروني؛</li>
+<li>رقم واتساب إذا اخترت إضافته؛</li>
+<li>رسالتك، وميزانيتك إذا اخترت ذكرها؛</li>
+<li>لغتك المفضلة، وموافقتك أو عدمها على رسائل المتابعة.</li>
+</ul>
+<p>ونحتفظ أيضًا بما يلزم لمتابعة طلبك: رقم مرجعي، وتاريخ وصوله، وحالته، وملخص قصير وتصنيف يُنشئهما نظامنا.</p>
+<p>إذا حجزت مكالمة، يجمع تقويم Google البيانات التي تدخلها في صفحة الحجز. وإذا راسلتنا على واتساب أو بالبريد، نستلم ما ترسله.</p>
+
+<h2>كيف نستخدمها</h2>
+<ul>
+<li>للرد على استفسارك وإرسال رسالة تأكيد واحدة؛</li>
+<li>لتنبيه فريقنا حتى يتابع معك شخص من الفريق؛</li>
+<li>لإرسال رسالتَي متابعة بحد أقصى، وفقط إذا وافقت على المتابعة؛</li>
+<li>لترتيب المكالمة التي حجزتها وعقدها.</li>
+</ul>
+<p>لا نبيع معلوماتك، ولا نستخدمها للإعلانات.</p>
+
+<h2>المعالجة الآلية</h2>
+<p>يقرأ نموذج ذكاء اصطناعي رسالتك ليقترح غرضها وأولويتها وملخصًا من سطر واحد، حتى تصل إلى الشخص المناسب بسرعة. لا يُرسَل إلى النموذج إلا الرسالة والميزانية واللغة، وليس اسمك أو بريدك أو رقمك. الرسائل غير الواضحة أو غير المعتادة تُحوَّل إلى شخص. ولا يتخذ الذكاء الاصطناعي أي قرار بشأنك وحده.</p>
+
+<h2>من يعالجها لصالحنا</h2>
+<p>نستخدم هؤلاء المزوّدين لتشغيل خدمتنا، ويتعامل كلٌّ منهم مع معلوماتك وفق شروطه وسياسة الخصوصية الخاصة به:</p>
+<ul>
+<li><strong>n8n</strong> (شركة n8n GmbH): تشغيل مسارات العمل وتخزين سجلات الاستفسارات؛</li>
+<li><strong>Google</strong>: واجهة Gemini (تصنيف الرسائل)، وGoogle Workspace (البريد)، وتقويم Google (الحجوزات)؛</li>
+<li><strong>تيليغرام</strong> و<strong>واتساب (Meta)</strong>: تنبيهات داخلية لفريقنا بالاستفسارات الجديدة؛</li>
+<li><strong>GitHub Pages</strong>: استضافة هذا الموقع، وتُحمَّل الخطوط من Google Fonts.</li>
+</ul>
+<p>قد يعالج بعض هؤلاء المزوّدين البيانات خارج بلدك.</p>
+
+<h2>مدة الاحتفاظ</h2>
+<p>نحتفظ بسجلات الاستفسارات حتى 24 شهرًا من آخر تواصل معك، ثم نحذفها. ويمكنك طلب حذفها قبل ذلك في أي وقت.</p>
+
+<h2>خياراتك</h2>
+<ul>
+<li>لإيقاف رسائل المتابعة، ردّ بكلمة <strong>إلغاء</strong> أو <strong>STOP</strong> على أي رسالة منا، فتتوقف فورًا.</li>
+<li>للاطلاع على معلوماتك أو تصحيحها أو حذفها، أو لسحب موافقتك، راسلنا على <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>، ونرد خلال 30 يومًا.</li>
+</ul>
+
+<h2>ملفات تعريف الارتباط</h2>
+<p>لا يستخدم هذا الموقع ملفات تعريف ارتباط للإعلانات أو التتبع، ويحفظ فقط اختيارك للغة في متصفحك.</p>
+
+<h2>الأنظمة التي نبنيها لعملائنا</h2>
+<p>عندما نبني نظامًا لشركة، يعمل النظام على حسابات تلك الشركة. والشركة هي التي تحدد ما يُجمع من عملائها، وهي المسؤولة عن سياسة الخصوصية الخاصة بها، ونحن نعالج تلك البيانات فقط لبناء النظام الذي طلبته وتشغيله ودعمه.</p>
+
+<h2>القاصرون</h2>
+<p>خدماتنا موجهة للشركات والبالغين، ولا نجمع عن قصد معلومات من أي شخص دون 18 عامًا.</p>
+
+<h2>التعديلات</h2>
+<p>إذا عدّلنا هذه السياسة نحدّث التاريخ في أعلى الصفحة.</p>
+
+<h2>التواصل</h2>
+<p>نسقفيا &middot; <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a> &middot; <a href="https://wa.me/970593430107" dir="ltr">WhatsApp +970 59 343 0107</a></p>
+</div>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Nasaqvia</span>
+    <span class="tagline"><span class="en">Intelligence in every process.</span><span class="ar">ذكاء في كل خطوة.</span></span>
+    <a class="mail" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>
+  </div>
+</footer>
+<script>
+  (function(){
+    var root = document.documentElement, btn = document.getElementById('langBtn');
+    function set(lang){
+      root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = lang === 'ar' ? 'سياسة الخصوصية — نسقفيا' : 'Privacy policy — Nasaqvia';
+      try { localStorage.setItem('nasaqvia-lang', lang); } catch(e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('nasaqvia-lang'); } catch(e) {}
+    if (!saved && (navigator.language || '').slice(0,2) === 'ar') saved = 'ar';
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    set(q || (saved === 'ar' ? 'ar' : 'en'));
+    btn.addEventListener('click', function(){ set(root.lang === 'ar' ? 'en' : 'ar'); });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
