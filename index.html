@@ -71,7 +71,7 @@
 
   /* ---------- header: a corporate bar ---------- */
   .top{position:sticky; top:0; z-index:50; height:var(--top); display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:40px;
-    padding:0 var(--pad); background:rgba(9,12,16,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+    padding:0 var(--pad); background:rgba(9,12,16,.97); border-bottom:1px solid var(--line)}
   .top.scrolled{border-bottom-color:var(--line-2)}
   .brand{display:flex; align-items:center; gap:14px; text-decoration:none}
   .brand svg{width:30px; height:30px}
@@ -171,7 +171,7 @@
   .arrange .done p:nth-child(1){transition-delay:1.75s} .arrange .done p:nth-child(2){transition-delay:1.95s}
 
   /* ---------- watch: the product film on a midnight band ---------- */
-  #watch{background:var(--midnight); --line:rgba(237,235,228,.12); --line-2:rgba(237,235,228,.24); --muted:#A3ABB5}
+  #watch{background:linear-gradient(var(--obsidian), var(--midnight) 180px, var(--midnight) calc(100% - 180px), var(--obsidian)); --line:rgba(237,235,228,.12); --line-2:rgba(237,235,228,.24); --muted:#A3ABB5}
   #watch .sec-head{border-top-color:transparent; padding-top:0}
   .stage{display:grid; border:1px solid var(--line-2); background:#0D1621; padding:12px}
   .vlang{justify-self:end; display:inline-flex; margin:0 0 12px; border:1px solid var(--line-2)}
@@ -310,7 +310,8 @@
   .wa-float:hover{background:var(--gold)}
 
   /* ---------- motion: quiet, once ---------- */
-  html.motion .rv{opacity:0; transform:translateY(18px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:calc(var(--i,0) * 70ms)}
+  html.motion .rv{opacity:0; transform:translateY(12px); transition:opacity .8s var(--ease), transform .8s var(--ease); transition-delay:calc(var(--i,0) * 60ms)}
+  html.motion .stage.rv{transform:translateX(-64px); transition:opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay:.1s}
   html.motion .rv.in{opacity:1; transform:none}
 
   /* ---------- responsive ---------- */
@@ -334,7 +335,7 @@
     html.js .nav{position:fixed; top:var(--top); inset-inline:0; bottom:0; z-index:49; flex-direction:column; justify-content:flex-start; gap:0;
       padding:28px var(--pad) 40px; background:var(--obsidian); border-top:1px solid var(--line); overflow-y:auto}
     html.menu-open .nav{display:flex}
-    html.menu-open .top{-webkit-backdrop-filter:none; backdrop-filter:none; background:var(--obsidian)} /* a filter would trap the fixed panel inside the bar */
+    html.menu-open .top{background:var(--obsidian)}
     html.menu-open body{overflow:hidden}
     html.menu-open .wa-float{display:none}
     html.js .nav a{padding:20px 0; font-size:26px; font-weight:500; color:var(--ink); border-bottom:1px solid var(--line); letter-spacing:-.015em}
@@ -628,7 +629,7 @@
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
-<script src="assets/sovereign/page.js?v=3" defer></script>
-<script src="assets/sovereign/object.js?v=3" defer></script>
+<script src="assets/sovereign/page.js?v=4" defer></script>
+<script src="assets/sovereign/object.js?v=4" defer></script>
 </body>
 </html>
