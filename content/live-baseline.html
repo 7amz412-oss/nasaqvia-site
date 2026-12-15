@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasaqvia — AI lead systems for real-estate teams</title>
+<meta name="description" content="Nasaqvia builds AI lead systems for real-estate teams in the UAE: every inquiry is read, answered in the customer's language, routed to the right agent and followed up until they book.">
+<meta property="og:title" content="Nasaqvia — Intelligence in every process">
+<meta property="og:description" content="AI lead systems for real-estate teams: every inquiry answered and sorted in under a minute.">
+<meta property="og:url" content="https://nasaqvia.com/">
+<meta name="theme-color" content="#0b1320">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1320;
+    --ink-raised:#111b2c;
+    --line:#24324a;
+    --gold:#c9a45c;
+    --gold-light:#e3cf9f;
+    --mist:#b4bdcb;
+    --bright:#eef1f5;
+    --hot:#e58b6b;
+    --display:"Reem Kufi", "Readex Pro", system-ui, sans-serif;
+    --text:"Readex Pro", system-ui, sans-serif;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--ink); color:var(--mist);
+    font-family:var(--text); font-weight:300; font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[lang="ar"] body{font-size:18px; line-height:1.85}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px}
+
+  /* bilingual switch */
+  html[lang="en"] .ar, html[lang="ar"] .en{display:none !important}
+
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 28px}
+
+  /* header */
+  .top{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none}
+  .brand svg{width:34px; height:34px}
+  .wordmark{font-family:var(--display); font-weight:600; letter-spacing:.32em; color:var(--gold); font-size:15px}
+  .top-actions{display:flex; align-items:center; gap:10px}
+  .lang{
+    background:none; border:1px solid var(--line); color:var(--mist);
+    font:500 14px var(--text); padding:8px 14px; border-radius:999px; cursor:pointer;
+  }
+  .lang:hover{border-color:var(--gold); color:var(--bright)}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    font:500 15px var(--text); text-decoration:none; border-radius:999px;
+    padding:12px 22px; transition:background .2s, color .2s, border-color .2s;
+  }
+  .btn-gold{background:var(--gold); color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-line{border:1px solid var(--gold); color:var(--gold-light)}
+  .btn-line:hover{background:rgba(201,164,92,.1)}
+  .btn-small{padding:8px 16px; font-size:14px}
+
+  /* hero */
+  .hero{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; padding:56px 0 96px}
+  h1,h2,h3{font-family:var(--display); color:var(--bright); font-weight:600; margin:0}
+  h1{font-size:clamp(34px,4.6vw,56px); line-height:1.12; letter-spacing:-.01em}
+  html[lang="ar"] h1{line-height:1.35; letter-spacing:0}
+  .lede{font-size:19px; max-width:34em; margin:22px 0 32px}
+  html[lang="ar"] .lede{font-size:20px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px}
+
+  /* the arrangement: raw message -> structured lead */
+  .arrange{position:relative; padding-inline-start:34px}
+  .rail{position:absolute; inset-inline-start:10px; top:22px; bottom:26px; width:2px}
+  .rail span{display:block; width:100%; height:100%; background:var(--gold); transform-origin:top; animation:draw 1.1s .35s cubic-bezier(.6,.1,.3,1) both}
+  .node{position:absolute; inset-inline-start:4px; width:14px; height:14px; border-radius:50%; background:var(--ink); border:2px solid var(--gold)}
+  .node.n1{top:16px} .node.n2{bottom:20px; background:var(--gold); animation:pop .3s 1.4s both}
+  .bubble{
+    background:var(--ink-raised); border:1px solid var(--line); border-radius:18px 18px 18px 4px;
+    padding:16px 18px; color:var(--bright); font-size:16px; max-width:30em;
+  }
+  html[dir="rtl"] .bubble{border-radius:18px 18px 4px 18px}
+  .bubble small{display:block; color:var(--mist); font-size:13px; margin-bottom:6px}
+  .bubble p{margin:0}
+  .bubble p[dir="rtl"]{text-align:right; font-size:17px}
+  .record{
+    margin-top:26px; background:linear-gradient(var(--ink-raised),var(--ink-raised)) padding-box;
+    border:1px solid rgba(201,164,92,.55); border-radius:14px; padding:18px 20px 16px;
+  }
+  .record dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:9px 18px; align-items:baseline}
+  .record dt{color:var(--mist); font-size:14px}
+  .record dd{margin:0; color:var(--bright); font-size:15px}
+  .record .row{display:contents}
+  .record .row > *{animation:fill .45s both}
+  .record .row:nth-child(1) > *{animation-delay:1.5s}
+  .record .row:nth-child(2) > *{animation-delay:1.75s}
+  .record .row:nth-child(3) > *{animation-delay:2s}
+  .record .row:nth-child(4) > *{animation-delay:2.25s}
+  .record .row:nth-child(5) > *{animation-delay:2.5s}
+  .tag{display:inline-block; padding:1px 10px; border-radius:999px; font-size:13px; font-weight:500}
+  .tag-gold{background:var(--gold); color:var(--ink)}
+  .tag-hot{border:1px solid var(--hot); color:var(--hot)}
+  .done{margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:14px; color:var(--gold-light); animation:fill .45s 2.9s both}
+  .done p{margin:2px 0}
+
+  @keyframes draw{from{transform:scaleY(0)} to{transform:scaleY(1)}}
+  @keyframes pop{from{transform:scale(0)} to{transform:scale(1)}}
+  @keyframes fill{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+  }
+
+  /* sections */
+  section{padding:88px 0; border-top:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.2vw,40px); line-height:1.2; max-width:22em}
+  html[lang="ar"] h2{line-height:1.45}
+  .intro{max-width:40em; margin:16px 0 0; font-size:18px}
+
+  /* pipeline: a real sequence, so it is numbered */
+  .pipeline{list-style:none; margin:48px 0 0; padding:0; position:relative; display:grid; gap:0}
+  .pipeline::before{content:""; position:absolute; inset-inline-start:17px; top:18px; bottom:18px; width:2px; background:var(--line)}
+  .pipeline li{position:relative; display:grid; grid-template-columns:36px 1fr; gap:22px; padding:16px 0}
+  .pipeline .step{
+    position:relative; z-index:1; width:36px; height:36px; border-radius:50%;
+    display:grid; place-items:center; background:var(--ink); border:2px solid var(--gold);
+    color:var(--gold); font:600 15px var(--display);
+  }
+  .pipeline h3{font-size:21px; margin:4px 0 4px}
+  .pipeline p{margin:0; max-width:44em}
+
+  /* video */
+  .player{margin-top:40px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#05090f; aspect-ratio:16/9}
+  .player video{display:block; width:100%; height:100%; background:#05090f}
+
+  /* demo */
+  .demo{display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:end}
+  .demo .note{font-size:15px; margin:14px 0 0}
+
+  /* principles */
+  .principles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 56px; margin-top:44px}
+  .principles h3{font-size:20px; margin-bottom:8px; display:flex; align-items:center; gap:12px}
+  .principles h3::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; background:var(--gold)}
+  .principles p{margin:0; max-width:32em}
+
+  /* agencies */
+  .agencies{display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center}
+
+  /* closing */
+  .closing{text-align:start; padding:96px 0}
+  .closing h2{max-width:16em}
+  .closing .cta-row{margin-top:30px}
+  .mail{color:var(--gold-light); text-decoration-color:rgba(201,164,92,.5); text-underline-offset:4px}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 104px; font-size:14px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:12px 28px; justify-content:space-between}
+  footer .tagline{color:var(--gold)}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr; gap:48px; padding:32px 0 72px}
+    .demo,.agencies{grid-template-columns:1fr; gap:24px}
+    .principles{grid-template-columns:1fr; gap:32px}
+    section{padding:64px 0}
+    .top .btn{display:none}
+  }
+  @media (max-width:420px){
+    .wrap{padding:0 20px}
+    .wordmark{letter-spacing:.24em}
+    .record dl{grid-template-columns:1fr; gap:2px}
+    .record dd{margin-bottom:8px}
+  }
+  .wa-float{
+    position:fixed; bottom:22px; inset-inline-end:22px; z-index:60;
+    display:inline-flex; align-items:center; gap:10px; padding:12px 18px 12px 14px;
+    background:var(--ink-raised); border:1px solid var(--gold); color:var(--gold-light);
+    font:500 15px var(--text); text-decoration:none; border-radius:999px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+  }
+  html[dir="rtl"] .wa-float{padding:12px 14px 12px 18px}
+  .wa-float:hover{background:#16233a; color:var(--bright)}
+  .wa-float svg, .btn svg.wa{width:20px; height:20px; fill:currentColor; flex:none}
+  .btn .wa{margin-inline-end:8px; vertical-align:-4px}
+  footer .wa-link{color:var(--mist); text-decoration:none}
+  footer .wa-link:hover{color:var(--gold-light)}
+  @media (max-width:560px){
+    .wa-float{padding:14px; bottom:16px; inset-inline-end:16px}
+    html[dir="rtl"] .wa-float{padding:14px}
+    .wa-float .wa-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  }
+  @media print{.wa-float{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" aria-label="Nasaqvia home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#c9a45c" stroke-width="3.2" stroke-linecap="round">
+        <path d="M10 9v46M22 9v46M10 9l32 46M22 9l32 46M42 9v46M54 9v46"/>
+        <circle cx="10" cy="9" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="22" cy="9" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="42" cy="55" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="54" cy="55" r="3.6" fill="#c9a45c" stroke="none"/>
+      </svg>
+      <span class="wordmark">NASAQVIA</span>
+    </a>
+    <div class="top-actions">
+      <button class="lang" type="button" id="langBtn" aria-label="Switch language">
+        <span class="en">العربية</span><span class="ar">English</span>
+      </button>
+      <a class="btn btn-gold btn-small" href="book.html">
+        <span class="en">Book a call</span><span class="ar">احجز مكالمة</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>
+          <span class="en">Every property inquiry, answered and sorted in under a minute.</span>
+          <span class="ar">كل استفسار عقاري، يُرَدّ عليه ويُرتَّب في أقل من دقيقة.</span>
+        </h1>
+        <p class="lede">
+          <span class="en">We build lead systems for real-estate teams in the UAE. AI reads each inquiry, replies to the customer in their language, alerts the right agent and follows up until they book a viewing.</span>
+          <span class="ar">نبني أنظمة استقبال العملاء لفرق العقارات في الإمارات. يقرأ الذكاء الاصطناعي كل استفسار، ويرد على العميل بلغته، وينبّه الوكيل المناسب، ويتابع حتى يحجز العميل موعد المعاينة.</span>
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#demo"><span class="en">Try the live demo</span><span class="ar">جرّب النظام بنفسك</span></a>
+          <a class="btn btn-line" href="book.html"><span class="en">Book a 30-minute call</span><span class="ar">احجز مكالمة 30 دقيقة</span></a>
+        </div>
+      </div>
+
+      <div class="arrange" aria-label="Example: a customer message turned into a sorted lead">
+        <div class="rail" aria-hidden="true"><span></span></div>
+        <i class="node n1" aria-hidden="true"></i>
+        <i class="node n2" aria-hidden="true"></i>
+        <div class="bubble">
+          <small><span class="en">New message from your website</span><span class="ar">رسالة جديدة من موقعك</span></small>
+          <p dir="rtl" lang="ar">مرحبا، بدي أحجز معاينة لشقة غرفتين في دبي مارينا الأسبوع الجاي، جاهز للشراء كاش.</p>
+        </div>
+        <div class="record">
+          <dl>
+            <div class="row"><dt><span class="en">Intent</span><span class="ar">النية</span></dt><dd><span class="en">Viewing</span><span class="ar">معاينة</span></dd></div>
+            <div class="row"><dt><span class="en">Priority</span><span class="ar">الأولوية</span></dt><dd><span class="tag tag-gold"><span class="en">High</span><span class="ar">عالية</span></span></dd></div>
+            <div class="row"><dt><span class="en">Budget</span><span class="ar">الميزانية</span></dt><dd>AED 1,500,000</dd></div>
+            <div class="row"><dt><span class="en">Language</span><span class="ar">اللغة</span></dt><dd><span class="en">Arabic</span><span class="ar">العربية</span></dd></div>
+            <div class="row"><dt><span class="en">Summary</span><span class="ar">الملخص</span></dt><dd><span class="en">Cash buyer, wants to view a 2-bed in Dubai Marina next week.</span><span class="ar">مشترٍ نقدًا، يريد معاينة شقة بغرفتين في دبي مارينا الأسبوع القادم.</span></dd></div>
+          </dl>
+          <div class="done">
+            <p><span class="en">Reply sent to the customer in Arabic, with your booking link</span><span class="ar">أُرسل رد للعميل بالعربية مع رابط الحجز</span></p>
+            <p><span class="en">Agent alerted on WhatsApp</span><span class="ar">وصل تنبيه للوكيل على واتساب</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="watch">
+      <h2><span class="en">Watch one inquiry, start to finish</span><span class="ar">شاهد استفسارًا واحدًا من البداية للنهاية</span></h2>
+      <p class="intro"><span class="en">A buyer writes at 11:04 pm. Follow the message from the form to a booked call, in about two minutes.</span><span class="ar">مشترٍ يراسل وكالتك الساعة 11:04 ليلًا. تابع رسالته من النموذج حتى حجز المكالمة، في دقيقتين تقريبًا.</span></p>
+      <div class="player">
+        <video id="demoVideo" controls playsinline preload="none"
+          src="assets/nasaqvia-demo-en-v2.mp4" poster="assets/nasaqvia-demo-en-v2.jpg"
+          data-src-en="assets/nasaqvia-demo-en-v2.mp4" data-poster-en="assets/nasaqvia-demo-en-v2.jpg"
+          data-src-ar="assets/nasaqvia-demo-ar-v2.mp4" data-poster-ar="assets/nasaqvia-demo-ar-v2.jpg"
+          aria-label="Nasaqvia demo video">
+          <a href="assets/nasaqvia-demo-en-v2.mp4">Download the demo video</a>
+        </video>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2><span class="en">What happens to each inquiry</span><span class="ar">ماذا يحدث لكل استفسار</span></h2>
+      <p class="intro"><span class="en">The same path, every time, whether it arrives at 3 pm or 3 am.</span><span class="ar">المسار نفسه في كل مرة، سواء وصل الاستفسار الساعة 3 عصرًا أو 3 فجرًا.</span></p>
+      <ol class="pipeline">
+        <li><span class="step">1</span><div><h3><span class="en">Captured</span><span class="ar">الاستقبال</span></h3><p><span class="en">From your website form, landing pages or portal emails, every inquiry lands in one place.</span><span class="ar">من نموذج موقعك أو صفحات الإعلانات أو إيميلات البوابات العقارية، تصل كل الاستفسارات إلى مكان واحد.</span></p></div></li>
+        <li><span class="step">2</span><div><h3><span class="en">Read by AI</span><span class="ar">القراءة بالذكاء الاصطناعي</span></h3><p><span class="en">Intent, priority and a one-line summary. Unclear or suspicious messages go to a person, never to an automatic reply.</span><span class="ar">النية والأولوية وملخص من سطر واحد. الرسائل غير الواضحة أو المشبوهة تذهب إلى شخص من فريقك، ولا يُرسل لها رد آلي.</span></p></div></li>
+        <li><span class="step">3</span><div><h3><span class="en">Saved once</span><span class="ar">الحفظ دون تكرار</span></h3><p><span class="en">Into your CRM or sheet. A repeat inquiry updates the same record instead of creating a duplicate.</span><span class="ar">في نظام إدارة العملاء أو جدولك. إذا تواصل العميل مرة ثانية يُحدَّث سجله نفسه بدل إنشاء سجل مكرر.</span></p></div></li>
+        <li><span class="step">4</span><div><h3><span class="en">Agent alerted</span><span class="ar">تنبيه الوكيل</span></h3><p><span class="en">Hot leads reach the right agent straight away on WhatsApp, with the summary and phone number. Telegram works too, and steps in as a backup if WhatsApp ever fails.</span><span class="ar">العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا على واتساب، مع الملخص ورقم الهاتف. ويعمل تيليغرام أيضًا، ويتولى التنبيه احتياطيًا إذا تعطّل واتساب.</span></p></div></li>
+        <li><span class="step">5</span><div><h3><span class="en">Customer answered</span><span class="ar">الرد على العميل</span></h3><p><span class="en">A reply in their language with your booking link, before a competitor calls them.</span><span class="ar">رد بلغته مع رابط الحجز، قبل أن يتصل به منافسك.</span></p></div></li>
+        <li><span class="step">6</span><div><h3><span class="en">Followed up</span><span class="ar">المتابعة</span></h3><p><span class="en">Two polite follow-ups if they go quiet. It stops the moment they reply or ask you to stop.</span><span class="ar">رسالتا متابعة لطيفتان إذا لم يرد العميل، وتتوقف فور رده أو طلبه التوقف.</span></p></div></li>
+        <li><span class="step">7</span><div><h3><span class="en">Reported</span><span class="ar">التقرير</span></h3><p><span class="en">A summary every morning: new leads, bookings, replies, and anything that failed.</span><span class="ar">ملخص كل صباح: العملاء الجدد والحجوزات والردود وأي خطأ حصل.</span></p></div></li>
+      </ol>
+    </section>
+
+    <section id="demo">
+      <div class="demo">
+        <div>
+          <h2><span class="en">Try it as one of your customers</span><span class="ar">جرّبه كأنك أحد عملائك</span></h2>
+          <p class="intro"><span class="en">Send an inquiry as if you were looking for a property. You'll receive the same reply your customers would, from hello@nasaqvia.com.</span><span class="ar">أرسل استفسارًا كأنك تبحث عن عقار، وسيصلك الرد نفسه الذي سيصل لعملائك، من hello@nasaqvia.com.</span></p>
+        </div>
+        <div>
+          <a class="btn btn-gold" href="https://nasaqvia.app.n8n.cloud/form/lead-intake" target="_blank" rel="noopener"><span class="en">Open the demo form</span><span class="ar">افتح نموذج التجربة</span></a>
+          <p class="note"><span class="en">Use an email you can check. The demo is for testing only.</span><span class="ar">استخدم إيميلًا تستطيع فتحه. النموذج للتجربة فقط.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <h2><span class="en">How we work</span><span class="ar">طريقة عملنا</span></h2>
+      <div class="principles">
+        <div>
+          <h3><span class="en">Your accounts, your data</span><span class="ar">حساباتك وبياناتك لك</span></h3>
+          <p><span class="en">The system runs on your own automation and AI accounts. You pay usage directly and keep everything if we stop working together.</span><span class="ar">يعمل النظام على حسابات الأتمتة والذكاء الاصطناعي الخاصة بك. تدفع الاستهلاك مباشرة، ويبقى كل شيء لك إن توقف تعاوننا.</span></p>
+        </div>
+        <div>
+          <h3><span class="en">AI sorts, people decide</span><span class="ar">الذكاء الاصطناعي يرتّب، والقرار لفريقك</span></h3>
+          <p><span class="en">The AI never quotes prices or availability. It classifies; your team answers anything that needs judgement.</span><span class="ar">لا يعطي الذكاء الاصطناعي أسعارًا ولا يؤكد توفر عقارات. هو يصنّف فقط، وفريقك يرد على كل ما يحتاج تقديرًا.</span></p>
+        </div>
+        <div>
+          <h3><span class="en">Start with one workflow</span><span class="ar">نبدأ بمسار واحد</span></h3>
+          <p><span class="en">We put the inquiry flow live first, tune it on your real leads, then add follow-ups, bookings and reports when you need them.</span><span class="ar">نشغّل مسار الاستفسارات أولًا، ونضبطه على عملائك الحقيقيين، ثم نضيف المتابعة والحجوزات والتقارير عندما تحتاجها.</span></p>
+        </div>
+        <div>
+          <h3><span class="en">Watched after launch</span><span class="ar">متابعة بعد التشغيل</span></h3>
+          <p><span class="en">If a step fails, we get an alert with the details, so we can fix it before your customers notice.</span><span class="ar">إذا فشلت أي خطوة يصلنا تنبيه بالتفاصيل، فنصلحها قبل أن يلاحظ عملاؤك.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agencies">
+      <div class="agencies">
+        <div>
+          <h2><span class="en">Building for your own clients?</span><span class="ar">تبني أنظمة لعملائك؟</span></h2>
+          <p class="intro"><span class="en">We build, test and document n8n workflows for agencies, delivered under your brand.</span><span class="ar">نبني مسارات n8n للوكالات ونختبرها ونوثّقها، وتُسلَّم باسم وكالتك.</span></p>
+        </div>
+        <a class="btn btn-line" href="mailto:hello@nasaqvia.com?subject=n8n%20build%20for%20our%20agency"><span class="en">Email us about a project</span><span class="ar">راسلنا بخصوص مشروع</span></a>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2><span class="en">See it running on your own leads.</span><span class="ar">شاهده يعمل على عملائك أنت.</span></h2>
+      <p class="intro"><span class="en">In 30 minutes we look at where your inquiries come from today and what the first workflow should do.</span><span class="ar">في 30 دقيقة نراجع من أين تصلك الاستفسارات اليوم، وماذا يجب أن يفعل أول مسار.</span></p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="book.html"><span class="en">Book a 30-minute call</span><span class="ar">احجز مكالمة 30 دقيقة</span></a>
+        <a class="btn btn-line js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.16h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span class="en">Chat on WhatsApp</span><span class="ar">تواصل معنا على واتساب</span></a>
+        <a class="btn btn-line" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Nasaqvia</span>
+    <span class="tagline"><span class="en">Intelligence in every process.</span><span class="ar">ذكاء في كل خطوة.</span></span>
+    <span><a class="wa-link" href="privacy.html"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a> &nbsp;·&nbsp; <a class="mail" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a> &nbsp;·&nbsp; <a class="wa-link js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener" dir="ltr">WhatsApp +970 59 343 0107</a></span>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.16h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.23 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span class="wa-label"><span class="en">Chat on WhatsApp</span><span class="ar">تواصل معنا على واتساب</span></span></a>
+
+<script>
+  (function(){
+    var root = document.documentElement, btn = document.getElementById('langBtn');
+    function set(lang){
+      root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = lang === 'ar' ? 'نسقفيا — أنظمة ذكاء اصطناعي لفرق العقارات' : 'Nasaqvia — AI lead systems for real-estate teams';
+      try { localStorage.setItem('nasaqvia-lang', lang); } catch(e) {}
+      var waText = lang === 'ar' ? 'مرحبًا نسقفيا، أريد معرفة المزيد عن نظام إدارة العملاء.' : "Hi Nasaqvia, I'd like to know more about your lead system.";
+      var waLinks = document.querySelectorAll('.js-wa');
+      for (var i = 0; i < waLinks.length; i++) waLinks[i].href = 'https://wa.me/970593430107' + '?text=' + encodeURIComponent(waText);
+      var v = document.getElementById('demoVideo');
+      if (v) {
+        var src = v.getAttribute('data-src-' + lang), poster = v.getAttribute('data-poster-' + lang);
+        if (v.getAttribute('src') !== src) { v.pause(); v.setAttribute('src', src); v.setAttribute('poster', poster); v.load(); }
+        v.setAttribute('aria-label', lang === 'ar' ? 'فيديو تجريبي لنظام نسقفيا' : 'Nasaqvia demo video');
+      }
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('nasaqvia-lang'); } catch(e) {}
+    if (!saved && (navigator.language || '').slice(0,2) === 'ar') saved = 'ar';
+    set(saved === 'ar' ? 'ar' : 'en');
+    btn.addEventListener('click', function(){ set(root.lang === 'ar' ? 'en' : 'ar'); });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>

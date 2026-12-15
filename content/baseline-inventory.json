@@ -1,0 +1,578 @@
+{
+ "en": {
+  "lang": "en",
+  "dir": "ltr",
+  "head": {
+   "title": "Nasaqvia — AI lead systems for real-estate teams",
+   "description": "Nasaqvia builds AI lead systems for real-estate teams in the UAE: every inquiry is read, answered in the customer's language, routed to the right agent and followed up until they book.",
+   "og": [
+    [
+     "og:title",
+     "Nasaqvia — Intelligence in every process"
+    ],
+    [
+     "og:description",
+     "AI lead systems for real-estate teams: every inquiry answered and sorted in under a minute."
+    ],
+    [
+     "og:url",
+     "https://nasaqvia.com/"
+    ]
+   ],
+   "icon": "favicon.svg",
+   "robots": null
+  },
+  "texts": {
+   "en": [
+    "A buyer writes at 11:04 pm. Follow the message from the form to a booked call, in about two minutes.",
+    "A reply in their language with your booking link, before a competitor calls them.",
+    "A summary every morning: new leads, bookings, replies, and anything that failed.",
+    "AI sorts, people decide",
+    "Agent alerted",
+    "Agent alerted on WhatsApp",
+    "Arabic",
+    "Book a 30-minute call",
+    "Book a 30-minute call",
+    "Book a call",
+    "Budget",
+    "Building for your own clients?",
+    "Captured",
+    "Cash buyer, wants to view a 2-bed in Dubai Marina next week.",
+    "Chat on WhatsApp",
+    "Chat on WhatsApp",
+    "Customer answered",
+    "Email us about a project",
+    "Every property inquiry, answered and sorted in under a minute.",
+    "Followed up",
+    "From your website form, landing pages or portal emails, every inquiry lands in one place.",
+    "High",
+    "Hot leads reach the right agent straight away on WhatsApp, with the summary and phone number. Telegram works too, and steps in as a backup if WhatsApp ever fails.",
+    "How we work",
+    "If a step fails, we get an alert with the details, so we can fix it before your customers notice.",
+    "In 30 minutes we look at where your inquiries come from today and what the first workflow should do.",
+    "Intelligence in every process.",
+    "Intent",
+    "Intent, priority and a one-line summary. Unclear or suspicious messages go to a person, never to an automatic reply.",
+    "Into your CRM or sheet. A repeat inquiry updates the same record instead of creating a duplicate.",
+    "Language",
+    "New message from your website",
+    "Open the demo form",
+    "Priority",
+    "Privacy",
+    "Read by AI",
+    "Reply sent to the customer in Arabic, with your booking link",
+    "Reported",
+    "Saved once",
+    "See it running on your own leads.",
+    "Send an inquiry as if you were looking for a property. You'll receive the same reply your customers would, from hello@nasaqvia.com.",
+    "Start with one workflow",
+    "Summary",
+    "The AI never quotes prices or availability. It classifies; your team answers anything that needs judgement.",
+    "The same path, every time, whether it arrives at 3 pm or 3 am.",
+    "The system runs on your own automation and AI accounts. You pay usage directly and keep everything if we stop working together.",
+    "Try it as one of your customers",
+    "Try the live demo",
+    "Two polite follow-ups if they go quiet. It stops the moment they reply or ask you to stop.",
+    "Use an email you can check. The demo is for testing only.",
+    "Viewing",
+    "Watch one inquiry, start to finish",
+    "Watched after launch",
+    "We build lead systems for real-estate teams in the UAE. AI reads each inquiry, replies to the customer in their language, alerts the right agent and follows up until they book a viewing.",
+    "We build, test and document n8n workflows for agencies, delivered under your brand.",
+    "We put the inquiry flow live first, tune it on your real leads, then add follow-ups, bookings and reports when you need them.",
+    "What happens to each inquiry",
+    "Your accounts, your data",
+    "العربية"
+   ],
+   "ar": [
+    "English",
+    "أرسل استفسارًا كأنك تبحث عن عقار، وسيصلك الرد نفسه الذي سيصل لعملائك، من hello@nasaqvia.com.",
+    "أُرسل رد للعميل بالعربية مع رابط الحجز",
+    "إذا فشلت أي خطوة يصلنا تنبيه بالتفاصيل، فنصلحها قبل أن يلاحظ عملاؤك.",
+    "احجز مكالمة",
+    "احجز مكالمة 30 دقيقة",
+    "احجز مكالمة 30 دقيقة",
+    "استخدم إيميلًا تستطيع فتحه. النموذج للتجربة فقط.",
+    "افتح نموذج التجربة",
+    "الأولوية",
+    "الاستقبال",
+    "التقرير",
+    "الحفظ دون تكرار",
+    "الخصوصية",
+    "الذكاء الاصطناعي يرتّب، والقرار لفريقك",
+    "الرد على العميل",
+    "العربية",
+    "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا على واتساب، مع الملخص ورقم الهاتف. ويعمل تيليغرام أيضًا، ويتولى التنبيه احتياطيًا إذا تعطّل واتساب.",
+    "القراءة بالذكاء الاصطناعي",
+    "اللغة",
+    "المتابعة",
+    "المسار نفسه في كل مرة، سواء وصل الاستفسار الساعة 3 عصرًا أو 3 فجرًا.",
+    "الملخص",
+    "الميزانية",
+    "النية",
+    "النية والأولوية وملخص من سطر واحد. الرسائل غير الواضحة أو المشبوهة تذهب إلى شخص من فريقك، ولا يُرسل لها رد آلي.",
+    "تبني أنظمة لعملائك؟",
+    "تنبيه الوكيل",
+    "تواصل معنا على واتساب",
+    "تواصل معنا على واتساب",
+    "جرّب النظام بنفسك",
+    "جرّبه كأنك أحد عملائك",
+    "حساباتك وبياناتك لك",
+    "ذكاء في كل خطوة.",
+    "راسلنا بخصوص مشروع",
+    "رد بلغته مع رابط الحجز، قبل أن يتصل به منافسك.",
+    "رسالة جديدة من موقعك",
+    "رسالتا متابعة لطيفتان إذا لم يرد العميل، وتتوقف فور رده أو طلبه التوقف.",
+    "شاهد استفسارًا واحدًا من البداية للنهاية",
+    "شاهده يعمل على عملائك أنت.",
+    "طريقة عملنا",
+    "عالية",
+    "في 30 دقيقة نراجع من أين تصلك الاستفسارات اليوم، وماذا يجب أن يفعل أول مسار.",
+    "في نظام إدارة العملاء أو جدولك. إذا تواصل العميل مرة ثانية يُحدَّث سجله نفسه بدل إنشاء سجل مكرر.",
+    "كل استفسار عقاري، يُرَدّ عليه ويُرتَّب في أقل من دقيقة.",
+    "لا يعطي الذكاء الاصطناعي أسعارًا ولا يؤكد توفر عقارات. هو يصنّف فقط، وفريقك يرد على كل ما يحتاج تقديرًا.",
+    "ماذا يحدث لكل استفسار",
+    "متابعة بعد التشغيل",
+    "مشترٍ نقدًا، يريد معاينة شقة بغرفتين في دبي مارينا الأسبوع القادم.",
+    "مشترٍ يراسل وكالتك الساعة 11:04 ليلًا. تابع رسالته من النموذج حتى حجز المكالمة، في دقيقتين تقريبًا.",
+    "معاينة",
+    "ملخص كل صباح: العملاء الجدد والحجوزات والردود وأي خطأ حصل.",
+    "من نموذج موقعك أو صفحات الإعلانات أو إيميلات البوابات العقارية، تصل كل الاستفسارات إلى مكان واحد.",
+    "نبدأ بمسار واحد",
+    "نبني أنظمة استقبال العملاء لفرق العقارات في الإمارات. يقرأ الذكاء الاصطناعي كل استفسار، ويرد على العميل بلغته، وينبّه الوكيل المناسب، ويتابع حتى يحجز العميل موعد المعاينة.",
+    "نبني مسارات n8n للوكالات ونختبرها ونوثّقها، وتُسلَّم باسم وكالتك.",
+    "نشغّل مسار الاستفسارات أولًا، ونضبطه على عملائك الحقيقيين، ثم نضيف المتابعة والحجوزات والتقارير عندما تحتاجها.",
+    "وصل تنبيه للوكيل على واتساب",
+    "يعمل النظام على حسابات الأتمتة والذكاء الاصطناعي الخاصة بك. تدفع الاستهلاك مباشرة، ويبقى كل شيء لك إن توقف تعاوننا."
+   ],
+   "both": [
+    "1",
+    "2",
+    "2026",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "AED 1,500,000",
+    "Download the demo video",
+    "NASAQVIA",
+    "Privacyالخصوصية · hello@nasaqvia.com · WhatsApp +970 59 343 0107",
+    "WhatsApp +970 59 343 0107",
+    "hello@nasaqvia.com",
+    "hello@nasaqvia.com",
+    "© 2026 Nasaqvia",
+    "مرحبا، بدي أحجز معاينة لشقة غرفتين في دبي مارينا الأسبوع الجاي، جاهز للشراء كاش."
+   ]
+  },
+  "links": [
+   [
+    "#",
+    "",
+    ""
+   ],
+   [
+    "#demo",
+    "",
+    ""
+   ],
+   [
+    "assets/nasaqvia-demo-en-v2.mp4",
+    "",
+    ""
+   ],
+   [
+    "book.html",
+    "",
+    ""
+   ],
+   [
+    "book.html",
+    "",
+    ""
+   ],
+   [
+    "book.html",
+    "",
+    ""
+   ],
+   [
+    "https://nasaqvia.app.n8n.cloud/form/lead-intake",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "https://wa.me/970593430107?text=Hi%20Nasaqvia%2C%20I'd%20like%20to%20know%20more%20about%20your%20lead%20system.",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "https://wa.me/970593430107?text=Hi%20Nasaqvia%2C%20I'd%20like%20to%20know%20more%20about%20your%20lead%20system.",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "https://wa.me/970593430107?text=Hi%20Nasaqvia%2C%20I'd%20like%20to%20know%20more%20about%20your%20lead%20system.",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "mailto:hello@nasaqvia.com",
+    "",
+    ""
+   ],
+   [
+    "mailto:hello@nasaqvia.com",
+    "",
+    ""
+   ],
+   [
+    "mailto:hello@nasaqvia.com?subject=n8n%20build%20for%20our%20agency",
+    "",
+    ""
+   ],
+   [
+    "privacy.html",
+    "",
+    ""
+   ]
+  ],
+  "media": {
+   "id": "demoVideo",
+   "controls": "",
+   "playsinline": "",
+   "preload": "none",
+   "src": "assets/nasaqvia-demo-en-v2.mp4",
+   "poster": "assets/nasaqvia-demo-en-v2.jpg",
+   "data-src-en": "assets/nasaqvia-demo-en-v2.mp4",
+   "data-poster-en": "assets/nasaqvia-demo-en-v2.jpg",
+   "data-src-ar": "assets/nasaqvia-demo-ar-v2.mp4",
+   "data-poster-ar": "assets/nasaqvia-demo-ar-v2.jpg",
+   "aria-label": "Nasaqvia demo video"
+  },
+  "ids": [
+   "agencies",
+   "demo",
+   "demoVideo",
+   "how",
+   "langBtn",
+   "principles",
+   "watch",
+   "yr"
+  ],
+  "headings": [
+   "H1:Every property inquiry, answered and sorted in under a minute.",
+   "H2:Watch one inquiry, start to finish",
+   "H2:What happens to each inquiry",
+   "H3:Captured",
+   "H3:Read by AI",
+   "H3:Saved once",
+   "H3:Agent alerted",
+   "H3:Customer answered",
+   "H3:Followed up",
+   "H3:Reported",
+   "H2:Try it as one of your customers",
+   "H2:How we work",
+   "H3:Your accounts, your data",
+   "H3:AI sorts, people decide",
+   "H3:Start with one workflow",
+   "H3:Watched after launch",
+   "H2:Building for your own clients?",
+   "H2:See it running on your own leads."
+  ],
+  "errors": [],
+  "after_toggle": [
+   "ar",
+   "rtl",
+   "assets/nasaqvia-demo-ar-v2.mp4"
+  ]
+ },
+ "ar": {
+  "lang": "ar",
+  "dir": "rtl",
+  "head": {
+   "title": "نسقفيا — أنظمة ذكاء اصطناعي لفرق العقارات",
+   "description": "Nasaqvia builds AI lead systems for real-estate teams in the UAE: every inquiry is read, answered in the customer's language, routed to the right agent and followed up until they book.",
+   "og": [
+    [
+     "og:title",
+     "Nasaqvia — Intelligence in every process"
+    ],
+    [
+     "og:description",
+     "AI lead systems for real-estate teams: every inquiry answered and sorted in under a minute."
+    ],
+    [
+     "og:url",
+     "https://nasaqvia.com/"
+    ]
+   ],
+   "icon": "favicon.svg",
+   "robots": null
+  },
+  "texts": {
+   "en": [
+    "A buyer writes at 11:04 pm. Follow the message from the form to a booked call, in about two minutes.",
+    "A reply in their language with your booking link, before a competitor calls them.",
+    "A summary every morning: new leads, bookings, replies, and anything that failed.",
+    "AI sorts, people decide",
+    "Agent alerted",
+    "Agent alerted on WhatsApp",
+    "Arabic",
+    "Book a 30-minute call",
+    "Book a 30-minute call",
+    "Book a call",
+    "Budget",
+    "Building for your own clients?",
+    "Captured",
+    "Cash buyer, wants to view a 2-bed in Dubai Marina next week.",
+    "Chat on WhatsApp",
+    "Chat on WhatsApp",
+    "Customer answered",
+    "Email us about a project",
+    "Every property inquiry, answered and sorted in under a minute.",
+    "Followed up",
+    "From your website form, landing pages or portal emails, every inquiry lands in one place.",
+    "High",
+    "Hot leads reach the right agent straight away on WhatsApp, with the summary and phone number. Telegram works too, and steps in as a backup if WhatsApp ever fails.",
+    "How we work",
+    "If a step fails, we get an alert with the details, so we can fix it before your customers notice.",
+    "In 30 minutes we look at where your inquiries come from today and what the first workflow should do.",
+    "Intelligence in every process.",
+    "Intent",
+    "Intent, priority and a one-line summary. Unclear or suspicious messages go to a person, never to an automatic reply.",
+    "Into your CRM or sheet. A repeat inquiry updates the same record instead of creating a duplicate.",
+    "Language",
+    "New message from your website",
+    "Open the demo form",
+    "Priority",
+    "Privacy",
+    "Read by AI",
+    "Reply sent to the customer in Arabic, with your booking link",
+    "Reported",
+    "Saved once",
+    "See it running on your own leads.",
+    "Send an inquiry as if you were looking for a property. You'll receive the same reply your customers would, from hello@nasaqvia.com.",
+    "Start with one workflow",
+    "Summary",
+    "The AI never quotes prices or availability. It classifies; your team answers anything that needs judgement.",
+    "The same path, every time, whether it arrives at 3 pm or 3 am.",
+    "The system runs on your own automation and AI accounts. You pay usage directly and keep everything if we stop working together.",
+    "Try it as one of your customers",
+    "Try the live demo",
+    "Two polite follow-ups if they go quiet. It stops the moment they reply or ask you to stop.",
+    "Use an email you can check. The demo is for testing only.",
+    "Viewing",
+    "Watch one inquiry, start to finish",
+    "Watched after launch",
+    "We build lead systems for real-estate teams in the UAE. AI reads each inquiry, replies to the customer in their language, alerts the right agent and follows up until they book a viewing.",
+    "We build, test and document n8n workflows for agencies, delivered under your brand.",
+    "We put the inquiry flow live first, tune it on your real leads, then add follow-ups, bookings and reports when you need them.",
+    "What happens to each inquiry",
+    "Your accounts, your data",
+    "العربية"
+   ],
+   "ar": [
+    "English",
+    "أرسل استفسارًا كأنك تبحث عن عقار، وسيصلك الرد نفسه الذي سيصل لعملائك، من hello@nasaqvia.com.",
+    "أُرسل رد للعميل بالعربية مع رابط الحجز",
+    "إذا فشلت أي خطوة يصلنا تنبيه بالتفاصيل، فنصلحها قبل أن يلاحظ عملاؤك.",
+    "احجز مكالمة",
+    "احجز مكالمة 30 دقيقة",
+    "احجز مكالمة 30 دقيقة",
+    "استخدم إيميلًا تستطيع فتحه. النموذج للتجربة فقط.",
+    "افتح نموذج التجربة",
+    "الأولوية",
+    "الاستقبال",
+    "التقرير",
+    "الحفظ دون تكرار",
+    "الخصوصية",
+    "الذكاء الاصطناعي يرتّب، والقرار لفريقك",
+    "الرد على العميل",
+    "العربية",
+    "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا على واتساب، مع الملخص ورقم الهاتف. ويعمل تيليغرام أيضًا، ويتولى التنبيه احتياطيًا إذا تعطّل واتساب.",
+    "القراءة بالذكاء الاصطناعي",
+    "اللغة",
+    "المتابعة",
+    "المسار نفسه في كل مرة، سواء وصل الاستفسار الساعة 3 عصرًا أو 3 فجرًا.",
+    "الملخص",
+    "الميزانية",
+    "النية",
+    "النية والأولوية وملخص من سطر واحد. الرسائل غير الواضحة أو المشبوهة تذهب إلى شخص من فريقك، ولا يُرسل لها رد آلي.",
+    "تبني أنظمة لعملائك؟",
+    "تنبيه الوكيل",
+    "تواصل معنا على واتساب",
+    "تواصل معنا على واتساب",
+    "جرّب النظام بنفسك",
+    "جرّبه كأنك أحد عملائك",
+    "حساباتك وبياناتك لك",
+    "ذكاء في كل خطوة.",
+    "راسلنا بخصوص مشروع",
+    "رد بلغته مع رابط الحجز، قبل أن يتصل به منافسك.",
+    "رسالة جديدة من موقعك",
+    "رسالتا متابعة لطيفتان إذا لم يرد العميل، وتتوقف فور رده أو طلبه التوقف.",
+    "شاهد استفسارًا واحدًا من البداية للنهاية",
+    "شاهده يعمل على عملائك أنت.",
+    "طريقة عملنا",
+    "عالية",
+    "في 30 دقيقة نراجع من أين تصلك الاستفسارات اليوم، وماذا يجب أن يفعل أول مسار.",
+    "في نظام إدارة العملاء أو جدولك. إذا تواصل العميل مرة ثانية يُحدَّث سجله نفسه بدل إنشاء سجل مكرر.",
+    "كل استفسار عقاري، يُرَدّ عليه ويُرتَّب في أقل من دقيقة.",
+    "لا يعطي الذكاء الاصطناعي أسعارًا ولا يؤكد توفر عقارات. هو يصنّف فقط، وفريقك يرد على كل ما يحتاج تقديرًا.",
+    "ماذا يحدث لكل استفسار",
+    "متابعة بعد التشغيل",
+    "مشترٍ نقدًا، يريد معاينة شقة بغرفتين في دبي مارينا الأسبوع القادم.",
+    "مشترٍ يراسل وكالتك الساعة 11:04 ليلًا. تابع رسالته من النموذج حتى حجز المكالمة، في دقيقتين تقريبًا.",
+    "معاينة",
+    "ملخص كل صباح: العملاء الجدد والحجوزات والردود وأي خطأ حصل.",
+    "من نموذج موقعك أو صفحات الإعلانات أو إيميلات البوابات العقارية، تصل كل الاستفسارات إلى مكان واحد.",
+    "نبدأ بمسار واحد",
+    "نبني أنظمة استقبال العملاء لفرق العقارات في الإمارات. يقرأ الذكاء الاصطناعي كل استفسار، ويرد على العميل بلغته، وينبّه الوكيل المناسب، ويتابع حتى يحجز العميل موعد المعاينة.",
+    "نبني مسارات n8n للوكالات ونختبرها ونوثّقها، وتُسلَّم باسم وكالتك.",
+    "نشغّل مسار الاستفسارات أولًا، ونضبطه على عملائك الحقيقيين، ثم نضيف المتابعة والحجوزات والتقارير عندما تحتاجها.",
+    "وصل تنبيه للوكيل على واتساب",
+    "يعمل النظام على حسابات الأتمتة والذكاء الاصطناعي الخاصة بك. تدفع الاستهلاك مباشرة، ويبقى كل شيء لك إن توقف تعاوننا."
+   ],
+   "both": [
+    "1",
+    "2",
+    "2026",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "AED 1,500,000",
+    "Download the demo video",
+    "NASAQVIA",
+    "Privacyالخصوصية · hello@nasaqvia.com · WhatsApp +970 59 343 0107",
+    "WhatsApp +970 59 343 0107",
+    "hello@nasaqvia.com",
+    "hello@nasaqvia.com",
+    "© 2026 Nasaqvia",
+    "مرحبا، بدي أحجز معاينة لشقة غرفتين في دبي مارينا الأسبوع الجاي، جاهز للشراء كاش."
+   ]
+  },
+  "links": [
+   [
+    "#",
+    "",
+    ""
+   ],
+   [
+    "#demo",
+    "",
+    ""
+   ],
+   [
+    "assets/nasaqvia-demo-en-v2.mp4",
+    "",
+    ""
+   ],
+   [
+    "book.html",
+    "",
+    ""
+   ],
+   [
+    "book.html",
+    "",
+    ""
+   ],
+   [
+    "book.html",
+    "",
+    ""
+   ],
+   [
+    "https://nasaqvia.app.n8n.cloud/form/lead-intake",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "https://wa.me/970593430107?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%86%D8%B3%D9%82%D9%81%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1.",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "https://wa.me/970593430107?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%86%D8%B3%D9%82%D9%81%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1.",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "https://wa.me/970593430107?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%86%D8%B3%D9%82%D9%81%D9%8A%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1.",
+    "_blank",
+    "noopener"
+   ],
+   [
+    "mailto:hello@nasaqvia.com",
+    "",
+    ""
+   ],
+   [
+    "mailto:hello@nasaqvia.com",
+    "",
+    ""
+   ],
+   [
+    "mailto:hello@nasaqvia.com?subject=n8n%20build%20for%20our%20agency",
+    "",
+    ""
+   ],
+   [
+    "privacy.html",
+    "",
+    ""
+   ]
+  ],
+  "media": {
+   "id": "demoVideo",
+   "controls": "",
+   "playsinline": "",
+   "preload": "none",
+   "src": "assets/nasaqvia-demo-ar-v2.mp4",
+   "poster": "assets/nasaqvia-demo-ar-v2.jpg",
+   "data-src-en": "assets/nasaqvia-demo-en-v2.mp4",
+   "data-poster-en": "assets/nasaqvia-demo-en-v2.jpg",
+   "data-src-ar": "assets/nasaqvia-demo-ar-v2.mp4",
+   "data-poster-ar": "assets/nasaqvia-demo-ar-v2.jpg",
+   "aria-label": "فيديو تجريبي لنظام نسقفيا"
+  },
+  "ids": [
+   "agencies",
+   "demo",
+   "demoVideo",
+   "how",
+   "langBtn",
+   "principles",
+   "watch",
+   "yr"
+  ],
+  "headings": [
+   "H1:كل استفسار عقاري، يُرَدّ عليه ويُرتَّب في أقل من دقيقة.",
+   "H2:شاهد استفسارًا واحدًا من البداية للنهاية",
+   "H2:ماذا يحدث لكل استفسار",
+   "H3:الاستقبال",
+   "H3:القراءة بالذكاء الاصطناعي",
+   "H3:الحفظ دون تكرار",
+   "H3:تنبيه الوكيل",
+   "H3:الرد على العميل",
+   "H3:المتابعة",
+   "H3:التقرير",
+   "H2:جرّبه كأنك أحد عملائك",
+   "H2:طريقة عملنا",
+   "H3:حساباتك وبياناتك لك",
+   "H3:الذكاء الاصطناعي يرتّب، والقرار لفريقك",
+   "H3:نبدأ بمسار واحد",
+   "H3:متابعة بعد التشغيل",
+   "H2:تبني أنظمة لعملائك؟",
+   "H2:شاهده يعمل على عملائك أنت."
+  ],
+  "errors": [],
+  "after_toggle": [
+   "en",
+   "ltr",
+   "assets/nasaqvia-demo-en-v2.mp4"
+  ]
+ }
+}
