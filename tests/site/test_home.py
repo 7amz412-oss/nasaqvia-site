@@ -372,3 +372,13 @@ def test_film_is_not_downloaded_before_play(open_page, lang, mobile):
     s.page.wait_for_timeout(800)
     assert not [u for u in s.requests if '.mp4' in u]
     assert s.clean() == CLEAN
+
+
+@pytest.mark.parametrize('page', ['index.html', '404.html', 'book.html', 'privacy.html'])
+def test_lang_in_the_address_decides_the_language(open_page, page):
+    """Audit WEB-13: ?lang=ar opens Arabic for an English browser, ?lang=en opens English for an Arabic one, on all four pages."""
+    s = open_page(path=page + '?lang=ar', lang='en', gl=False)
+    assert s.page.evaluate('[document.documentElement.lang, document.documentElement.dir]') == ['ar', 'rtl']
+    assert s.clean() == CLEAN
+    s = open_page(path=page + '?lang=en', lang='ar', gl=False)
+    assert s.page.evaluate('[document.documentElement.lang, document.documentElement.dir]') == ['en', 'ltr']

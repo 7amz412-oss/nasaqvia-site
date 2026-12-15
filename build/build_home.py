@@ -50,6 +50,12 @@ _NEW_SWITCH = ("if (v.getAttribute('src') !== src) { var started = !v.paused || 
                "v.setAttribute('src', src); v.setAttribute('poster', poster); if (started) v.load(); }")
 assert _OLD_SWITCH in LANG_SCRIPT or _NEW_SWITCH in LANG_SCRIPT, 'the language script changed: review WEB-11 before building'
 LANG_SCRIPT = LANG_SCRIPT.replace(_OLD_SWITCH, _NEW_SWITCH)
+# Audit WEB-13: a link with ?lang=ar opens the home page in Arabic, whatever the visitor's browser says (shared links, ads)
+_OLD_PICK = "set(saved === 'ar' ? 'ar' : 'en');"
+_NEW_PICK = "var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];\n    set(q || (saved === 'ar' ? 'ar' : 'en'));"
+assert _OLD_PICK in LANG_SCRIPT or _NEW_PICK in LANG_SCRIPT, 'the language script changed: review WEB-13 before building'
+if _NEW_PICK not in LANG_SCRIPT:
+    LANG_SCRIPT = LANG_SCRIPT.replace(_OLD_PICK, _NEW_PICK)
 assert '<path d="M10 9v46M22 9v46M10 9l32 46M22 9l32 46M42 9v46M54 9v46"/>' in LIVE  # the logo, reused unchanged
 
 LOGO = '''<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round">
@@ -76,7 +82,7 @@ PRINCIPLES = [(41 + 2 * k, 42 + 2 * k) for k in range(4)]
 EARLY = ("(function(){var d=document.documentElement;"
          "if(self!==top&&/(^|\\.)nasaqvia\\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}"
          "var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}"
-         "if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';if(s==='ar'){d.lang='ar';d.dir='rtl';}"
+         "if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(q)s=q;if(s==='ar'){d.lang='ar';d.dir='rtl';}"
          "var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');})();")
 
 
