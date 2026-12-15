@@ -1,0 +1,113 @@
+"""Regression against the page that was live before the redesign: every sentence, translation,
+link and behaviour it had must still be there, and nothing unexpected may have been added."""
+import pathlib, re
+
+import pytest
+from qa_common import install_routes, serve
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+INVENTORY = r"""
+() => {
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const texts = {en: [], ar: [], both: []};
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => {
+    const p = n.parentElement;
+    if (!p || p.closest('script,style,noscript,template,svg')) return NodeFilter.FILTER_REJECT;
+    return norm(n.textContent) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+  while (walker.nextNode()) {
+    const n = walker.currentNode, c = n.parentElement.closest('.en, .ar');
+    texts[c ? (c.classList.contains('en') ? 'en' : 'ar') : 'both'].push(norm(n.textContent));
+  }
+  const meta = q => (document.querySelector(q) || {}).content || null;
+  const v = document.getElementById('demoVideo');
+  return {
+    texts,
+    links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href').split('?')[0] + ' | ' + (a.target || '') + ' | ' + (a.rel || '')),
+    head: {title: document.title, description: meta('meta[name=description]'), ogTitle: meta('meta[property="og:title"]'),
+           ogDescription: meta('meta[property="og:description"]'), ogUrl: meta('meta[property="og:url"]')},
+    logo: [...document.querySelectorAll('header svg path')].map(p => p.getAttribute('d'))[0],
+    video: v ? ['src', 'poster', 'data-src-en', 'data-src-ar', 'data-poster-en', 'data-poster-ar'].map(a => v.getAttribute(a)) : null,
+    state: {lang: document.documentElement.lang, dir: document.documentElement.dir, title: document.title,
+            wa: [...new Set([...document.querySelectorAll('.js-wa')].map(a => decodeURIComponent(a.href)))], year: document.getElementById('yr').textContent},
+  };
+}
+"""
+# The only visible text the redesign added (everything else must come from the original page).
+ADDED = {
+    'en': {'Watch', 'Process', 'Live demo', 'How we work', 'Agencies', 'Menu', 'Skip to content', 'Chat on Telegram'},
+    'ar': {'شاهد', 'المسار', 'التجربة', 'طريقة عملنا', 'الوكالات', 'القائمة', 'انتقل إلى المحتوى', 'تواصل معنا على تيليغرام'},
+    'both': {'English', 'العربية', '01', '/ 07', 'Download the demo video'},
+}
+SEPARATORS = {'·', '©', '© ', '·'}
+
+
+def inventory(browser, url, lang, toggle=False):
+    ctx = browser.new_context(viewport={'width': 1440, 'height': 900})
+    install_routes(ctx, lang)
+    ctx.route('**/object.js*', lambda r: r.abort())
+    page = ctx.new_page()
+    page.goto(url)
+    page.wait_for_timeout(1200)
+    if toggle:
+        page.click('#langBtn')
+        page.wait_for_timeout(300)
+    data = page.evaluate(INVENTORY)
+    ctx.close()
+    return data
+
+
+@pytest.fixture(scope='module')
+def pages(browser, base):
+    with serve(ROOT / 'content') as old:
+        return {lang: (inventory(browser, old + 'live-baseline.html', lang), inventory(browser, base + 'index.html', lang)) for lang in ('en', 'ar')}
+
+
+@pytest.mark.parametrize('lang', ['en', 'ar'])
+def test_every_original_text_is_still_on_the_page(pages, lang):
+    old, new = pages[lang]
+    for bucket in ('en', 'ar'):
+        missing = [t for t in old['texts'][bucket] if t not in new['texts'][bucket]]
+        assert not missing, (bucket, missing)
+    assert len(old['texts']['en']) == len(old['texts']['ar']) == 59
+    # text outside the language spans (numbers, addresses): compare word by word, the footer line was re-laid as a column
+    words = lambda items: {w for t in items for w in re.split(r'\s+', t) if w and w not in SEPARATORS}
+    everything = words(new['texts']['both']) | words(new['texts']['en']) | words(new['texts']['ar'])
+    assert words(old['texts']['both']) <= everything, words(old['texts']['both']) - everything
+
+
+@pytest.mark.parametrize('lang', ['en', 'ar'])
+def test_no_unexpected_text_was_added(pages, lang):
+    old, new = pages[lang]
+    for bucket in ('en', 'ar'):
+        extra = set(new['texts'][bucket]) - set(old['texts'][bucket]) - ADDED[bucket]
+        assert not extra, (bucket, extra)
+    old_words = {w for t in old['texts']['both'] for w in t.split()}
+    extra = {t for t in new['texts']['both'] if not set(t.split()) <= old_words} - ADDED['both'] - SEPARATORS
+    assert not extra, extra
+
+
+def test_original_links_are_kept(pages):
+    old, new = pages['en']
+    missing = set(old['links']) - set(new['links'])
+    assert not missing, missing
+    added = {l.split(' | ')[0] for l in set(new['links']) - set(old['links'])}
+    assert added == {'#main', '#watch', '#how', '#principles', '#agencies', 'https://t.me/hamzasekher007'}, added
+
+
+def test_head_logo_and_video_are_unchanged(pages):
+    old, new = pages['en']
+    assert new['head'] == old['head']
+    assert new['logo'] == old['logo']
+    assert new['video'] == old['video']
+
+
+@pytest.mark.parametrize('lang', ['en', 'ar'])
+def test_language_behaviour_matches_the_original(browser, base, pages, lang):
+    old, new = pages[lang]
+    assert new['state'] == old['state']
+    with serve(ROOT / 'content') as old_base:
+        a = inventory(browser, old_base + 'live-baseline.html', lang, toggle=True)
+    b = inventory(browser, base + 'index.html', lang, toggle=True)
+    assert b['state'] == a['state'] and b['video'] == a['video']
+    assert a['state']['lang'] != lang
