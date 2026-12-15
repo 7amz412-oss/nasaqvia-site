@@ -1,7 +1,7 @@
 /* NASAQVIA — Sovereign Intelligence: inner pages (booking, privacy, not found).
    Same system as the home page: obsidian, hairlines, square buttons, one gold accent. */
 :root{
-  --obsidian:#090C10; --gold:#C5A66B; --ivory:#EDEBE4; --titanium:#747B84; --midnight:#142131;
+  --obsidian:#090C10; --gold:#C5A66B; --ivory:#EDEBE4; --titanium:#747B84; --midnight:#142131; --laz:#3D5CFF; --laz-hi:#8C9DFF;
   --ink:#EDEBE4; --ink-2:#BFC1BC; --muted:#8E949C; --line:rgba(237,235,228,.10); --line-2:rgba(237,235,228,.21);
   --f:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --wrap:1320px; --pad:max(28px, calc((100vw - var(--wrap))/2)); --top:76px;
@@ -64,12 +64,12 @@ html[dir="rtl"] .facts li{padding:16px 0 0 28px}
 .facts li:last-child{border-inline-end:0; margin-inline-end:0}
 .facts li b{color:var(--gold); font-weight:500}
 .mark{position:relative; width:100%; aspect-ratio:1}
-.mark::before{content:""; position:absolute; inset:0; pointer-events:none; --c:var(--line-2);
+.mark::before{display:none; content:""; position:absolute; inset:0; pointer-events:none; --c:var(--line-2);
   background:linear-gradient(var(--c),var(--c)) 0 0/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 0 0/1px 18px no-repeat,
     linear-gradient(var(--c),var(--c)) 100% 0/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 100% 0/1px 18px no-repeat,
     linear-gradient(var(--c),var(--c)) 0 100%/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 0 100%/1px 18px no-repeat,
     linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px no-repeat}
-.mark{background:url(../object-still.webp) center/contain no-repeat}
+.mark{background:url(../object-still.webp) center/82% no-repeat, url(../astro.svg) center/100% no-repeat}
 .mark svg{width:100%; height:100%; visibility:hidden}
 .no-webp .mark{background:none} .no-webp .mark svg{visibility:visible; transform:scale(1.4)}
 .mark .ring, .mark .ring2{display:none}
