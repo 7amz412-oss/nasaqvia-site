@@ -35,7 +35,7 @@
   /* mobile menu: the same section links, opened as a panel */
   var menuBtn = document.getElementById('menuBtn'), siteNav = document.getElementById('siteNav');
   if (menuBtn && siteNav) {
-    var behind = [].slice.call(document.querySelectorAll('main, .foot, .wa-float'));
+    var behind = [].slice.call(document.querySelectorAll('main, .foot, .wa-float, .tg-float'));
     var setMenu = function (open, focus) {
       root.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');

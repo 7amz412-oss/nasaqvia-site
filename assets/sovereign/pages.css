@@ -87,7 +87,7 @@ html[lang="ar"] .agenda h2{line-height:1.45; letter-spacing:0}
 .agenda li div > span{color:var(--muted)}
 
 .sched{margin:0 0 32px; border:1px solid var(--line-2); background:var(--obsidian)}
-.sched-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:18px 24px; border-bottom:1px solid var(--line-2)}
+.sched-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px; padding:18px 24px; border-bottom:1px solid var(--line-2)}
 .sched-head > span{color:var(--ink); font-weight:600; font-size:18px}
 .sched-head small{color:var(--muted); font-size:14px}
 .sched-frame{position:relative; background:#0e0d0b}
@@ -123,6 +123,16 @@ html[lang="ar"] .nf h1{line-height:1.3; letter-spacing:0}
 .nf p{max-width:30em; margin:24px 0 36px; font-size:18px}
 .nf .cta{display:flex; flex-wrap:wrap; gap:12px}
 
+/* floating contact: Telegram above WhatsApp */
+.wa-float, .tg-float{position:fixed; z-index:60; bottom:22px; inset-inline-end:22px; display:inline-flex; align-items:center; gap:10px; height:50px; padding:0 18px;
+  background:var(--ivory); color:var(--obsidian); font:500 14px/1 var(--f); text-decoration:none; box-shadow:0 12px 30px rgba(0,0,0,.45); transition:background-color .25s, color .25s}
+.wa-float svg, .tg-float svg{width:18px; height:18px; fill:currentColor}
+.wa-float:hover{background:var(--gold)}
+.tg-float{bottom:82px; background:var(--laz); color:#fff}
+.tg-float:hover{background:var(--ivory); color:var(--obsidian)}
+.sched-open{color:var(--ink); font-size:14px; font-weight:500; text-decoration:underline; text-decoration-color:var(--laz-hi); text-underline-offset:4px; white-space:nowrap}
+.sched-open:hover{color:var(--laz-hi)}
+
 /* footer */
 footer{border-top:1px solid var(--line-2); padding:32px var(--pad) 48px; font-size:14px; color:var(--muted)}
 footer .wrap{display:flex; flex-wrap:wrap; gap:12px 32px; justify-content:space-between}
@@ -141,6 +151,8 @@ footer a:hover{color:var(--ink)}
   .facts li{border-inline-end:0; padding-inline-end:0; margin-inline-end:24px}
 }
 @media (max-width:560px){
+  .tg-float{bottom:80px}
+  .wa-float, .tg-float{padding:0 15px} .wa-float .wa-label, .tg-float .wa-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
   .sched-head{flex-direction:column; gap:4px; padding:16px 18px}
   .alt{flex-direction:column; align-items:stretch}
   .policy{padding:48px 0 88px}
