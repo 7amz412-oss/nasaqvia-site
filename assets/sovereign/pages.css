@@ -87,7 +87,8 @@ html[lang="ar"] .agenda h2{line-height:1.45; letter-spacing:0}
 .agenda strong::before{content:""; flex:none; width:10px; height:10px; background:var(--gold); clip-path:var(--khatam); translate:0 -1px}
 .agenda li div > span{color:var(--muted)}
 
-.sched{margin:0 0 32px; border:1px solid var(--line-2); background:var(--obsidian)}
+.sched{position:relative; margin:0 0 32px; border:1px solid var(--line-2); background:var(--obsidian)}
+.sched::after{content:""; position:absolute; inset:-6px; z-index:2; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolygon points='6.00%2C0.00 7.76%2C1.76 10.24%2C1.76 10.24%2C4.24 12.00%2C6.00 10.24%2C7.76 10.24%2C10.24 7.76%2C10.24 6.00%2C12.00 4.24%2C10.24 1.76%2C10.24 1.76%2C7.76 0.00%2C6.00 1.76%2C4.24 1.76%2C1.76 4.24%2C1.76' fill='%23C5A66B'/%3E%3C/svg%3E") 0 0/12px 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolygon points='6.00%2C0.00 7.76%2C1.76 10.24%2C1.76 10.24%2C4.24 12.00%2C6.00 10.24%2C7.76 10.24%2C10.24 7.76%2C10.24 6.00%2C12.00 4.24%2C10.24 1.76%2C10.24 1.76%2C7.76 0.00%2C6.00 1.76%2C4.24 1.76%2C1.76 4.24%2C1.76' fill='%23C5A66B'/%3E%3C/svg%3E") 100% 0/12px 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolygon points='6.00%2C0.00 7.76%2C1.76 10.24%2C1.76 10.24%2C4.24 12.00%2C6.00 10.24%2C7.76 10.24%2C10.24 7.76%2C10.24 6.00%2C12.00 4.24%2C10.24 1.76%2C10.24 1.76%2C7.76 0.00%2C6.00 1.76%2C4.24 1.76%2C1.76 4.24%2C1.76' fill='%23C5A66B'/%3E%3C/svg%3E") 0 100%/12px 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolygon points='6.00%2C0.00 7.76%2C1.76 10.24%2C1.76 10.24%2C4.24 12.00%2C6.00 10.24%2C7.76 10.24%2C10.24 7.76%2C10.24 6.00%2C12.00 4.24%2C10.24 1.76%2C10.24 1.76%2C7.76 0.00%2C6.00 1.76%2C4.24 1.76%2C1.76 4.24%2C1.76' fill='%23C5A66B'/%3E%3C/svg%3E") 100% 100%/12px 12px no-repeat}
 .sched-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:18px 24px; border-bottom:1px solid var(--line-2)}
 .sched-head > span{color:var(--ink); font-weight:600; font-size:18px}
 .sched-head small{color:var(--muted); font-size:14px}
@@ -125,7 +126,8 @@ html[lang="ar"] .nf h1{line-height:1.3; letter-spacing:0}
 .nf .cta{display:flex; flex-wrap:wrap; gap:12px}
 
 /* footer */
-footer{border-top:1px solid var(--line-2); padding:32px var(--pad) 48px; font-size:14px; color:var(--muted)}
+footer{position:relative; border-top:0; padding:32px var(--pad) 48px; font-size:14px; color:var(--muted)}
+footer::before{content:""; position:absolute; inset-inline:0; top:-8px; height:16px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cpath d='M0 8H6.6M17.4 8H24' stroke='%23C5A66B' stroke-opacity='.45' stroke-width='1'/%3E%3Cpolygon points='12.00%2C3.00 13.46%2C4.47 15.54%2C4.46 15.53%2C6.54 17.00%2C8.00 15.53%2C9.46 15.54%2C11.54 13.46%2C11.53 12.00%2C13.00 10.54%2C11.53 8.46%2C11.54 8.47%2C9.46 7.00%2C8.00 8.47%2C6.54 8.46%2C4.46 10.54%2C4.47' fill='none' stroke='%23C5A66B' stroke-opacity='.75' stroke-width='1'/%3E%3C/svg%3E") repeat-x 50% 50%/24px 16px}
 footer .wrap{display:flex; flex-wrap:wrap; gap:12px 32px; justify-content:space-between}
 footer .tagline{color:var(--gold)}
 footer a{color:var(--muted); text-decoration:none}
