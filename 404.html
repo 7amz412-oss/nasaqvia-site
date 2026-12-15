@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Nasaqvia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090c10">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sovereign/pages.css?v=1">
+<script>
+  (function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}
+  if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';if(s==='ar'){d.lang='ar';d.dir='rtl';document.title='الصفحة غير موجودة — نسقفيا';}})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Nasaqvia home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#c9a45c" stroke-width="3.2" stroke-linecap="round">
+        <path d="M10 9v46M22 9v46M10 9l32 46M22 9l32 46M42 9v46M54 9v46"/>
+        <circle cx="10" cy="9" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="22" cy="9" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="42" cy="55" r="3.6" fill="#c9a45c" stroke="none"/>
+        <circle cx="54" cy="55" r="3.6" fill="#c9a45c" stroke="none"/>
+      </svg>
+      <span class="wordmark">NASAQVIA</span>
+    </a>
+    <div class="top-actions">
+      <button class="lang" type="button" id="langBtn" aria-label="Switch language">
+        <span class="en">العربية</span><span class="ar">English</span>
+      </button>
+    </div>
+  </header>
+  <main class="nf">
+    <div>
+      <span class="code">404</span>
+      <h1><span class="en">This page isn't here.</span><span class="ar">هذه الصفحة غير موجودة.</span></h1>
+      <p><span class="en">The link may be old or mistyped. Everything else is one step away.</span><span class="ar">ربما الرابط قديم أو فيه خطأ. كل شيء آخر على بُعد خطوة.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/"><span class="en">Go to the home page</span><span class="ar">اذهب للصفحة الرئيسية</span></a>
+        <a class="btn" href="/book.html"><span class="en">Book a 30-minute call</span><span class="ar">احجز مكالمة 30 دقيقة</span></a>
+      </div>
+    </div>
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 200 200">
+  <circle class="ring2" cx="100" cy="100" r="96"/>
+  <circle class="ring" cx="100" cy="100" r="82"/>
+  <g transform="translate(100 100) scale(2.05) translate(-32 -32)">
+    <g class="lines"><path d="M14 13v38M24 13v38"/><path d="M14 13l26 38M24 13l26 38"/><path d="M40 13v38M50 13v38"/></g>
+    <circle class="dot" cx="14" cy="13" r="3.8"/><circle class="dot" cx="24" cy="13" r="3.8"/><circle class="dot" cx="40" cy="51" r="3.8"/><circle class="dot" cx="50" cy="51" r="3.8"/>
+  </g>
+</svg></div>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Nasaqvia</span>
+    <span class="tagline"><span class="en">Intelligence in every process.</span><span class="ar">ذكاء في كل خطوة.</span></span>
+    <span><a href="/privacy.html"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a> &nbsp;·&nbsp; <a href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a></span>
+  </div>
+</footer>
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('langBtn');
+    btn.addEventListener('click', function(){
+      var l=root.lang==='ar'?'en':'ar'; root.lang=l; root.dir=l==='ar'?'rtl':'ltr';
+      document.title = l==='ar' ? 'الصفحة غير موجودة — نسقفيا' : 'Page not found — Nasaqvia';
+      try{localStorage.setItem('nasaqvia-lang', l);}catch(e){}
+    });
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
