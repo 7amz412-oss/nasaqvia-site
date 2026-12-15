@@ -1,4 +1,4 @@
-/* NASAQVIA — Sovereign Intelligence prototypes: interaction layer.
+/* NASAQVIA — Sovereign Intelligence: interaction layer.
    Visual only: it uses the page's own language button and video, and never
    changes text, links or forms. Everything is visible without it. */
 (function () {
@@ -6,6 +6,8 @@
   var root = document.documentElement;
   var reduce = false;
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function mq(q) { try { return matchMedia(q); } catch (e) { return { matches: false, addListener: function () {} }; } }
+  function onMq(m, fn) { if (m.addEventListener) m.addEventListener('change', fn); else if (m.addListener) m.addListener(fn); }
 
   /* video language switch on the player: drives the page's own language button */
   var langBtn = document.getElementById('langBtn');
@@ -21,6 +23,25 @@
   syncV();
   new MutationObserver(syncV).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
+  /* mobile menu: the same section links, opened as a panel */
+  var menuBtn = document.getElementById('menuBtn'), siteNav = document.getElementById('siteNav');
+  if (menuBtn && siteNav) {
+    var behind = [].slice.call(document.querySelectorAll('main, .foot, .wa-float'));
+    var setMenu = function (open, focus) {
+      root.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      behind.forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+      if (focus) {
+        if (open) { var first = siteNav.querySelector('a'); if (first) first.focus(); }
+        else menuBtn.focus();
+      }
+    };
+    menuBtn.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open'), true); });
+    siteNav.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) setMenu(false, false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) setMenu(false, true); });
+    onMq(mq('(min-width: 921px)'), function (m) { if (m.matches) setMenu(false, false); });
+  }
+
   /* header state */
   var top = document.querySelector('.top');
   function onScroll() {
@@ -28,11 +49,15 @@
     pipe();
   }
 
-  /* the process: progress along the path, and which steps the reader has reached */
+  /* the process */
   var pl = document.getElementById('pipeline');
   var steps = pl ? [].slice.call(pl.children) : [];
+  var how = document.getElementById('how');
+  var diagram = null;
+
+  /* progress along the path, and which steps the reader has reached (list layout) */
   function pipe() {
-    if (!pl) return;
+    if (!pl || (how && how.classList.contains('is-diagram'))) return;
     var vh = innerHeight, r = pl.getBoundingClientRect();
     var horizontal = getComputedStyle(pl).getPropertyValue('--axis').trim() === 'x';
     var line = vh * 0.62, p;
@@ -47,6 +72,162 @@
       li.classList.toggle('on', on);
     });
   }
+
+  /* desktop: the steps as a connected system, with an inspector for the selected step */
+  if (pl && how && pl.hasAttribute('data-diagram') && steps.length > 1) diagram = (function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    function el(tag, cls) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); return e; }
+    var sch = document.createElement('div'); sch.className = 'schematic';
+    var board = document.createElement('div'); board.className = 'board';
+    pl.parentNode.insertBefore(sch, pl);
+    sch.appendChild(board);
+    var svg = el('svg', 'wires'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    var base = el('path', 'base'), prog = el('path', 'prog'), joints = el('g'), packet = el('rect', 'packet');
+    packet.setAttribute('width', '8'); packet.setAttribute('height', '8');
+    svg.appendChild(base); svg.appendChild(prog); svg.appendChild(joints); svg.appendChild(packet);
+    board.appendChild(svg); board.appendChild(pl);
+    var ins = document.createElement('div'); ins.className = 'inspector'; ins.setAttribute('aria-hidden', 'true');
+    var bars = ''; for (var k = 0; k < steps.length; k++) bars += '<i></i>';
+    ins.innerHTML = '<div class="ins-num"><b>01</b><span>/ 0' + steps.length + '</span></div><div class="ins-body"></div><div class="ins-bar">' + bars + '</div>';
+    sch.appendChild(ins);
+    var insNum = ins.querySelector('.ins-num b'), insBody = ins.querySelector('.ins-body'), insBars = [].slice.call(ins.querySelectorAll('.ins-bar i'));
+
+    var picks = steps.map(function (li, i) {
+      var h = li.querySelector('h3'), d = li.querySelector('p');
+      if (h && !h.id) h.id = 'step-t' + (i + 1);
+      if (d && !d.id) d.id = 'step-d' + (i + 1);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pick'; b.tabIndex = i === 0 ? 0 : -1;
+      if (h) b.setAttribute('aria-labelledby', h.id);
+      if (d) b.setAttribute('aria-describedby', d.id);
+      b.addEventListener('click', function () { stopAuto(); select(i, true); });
+      b.addEventListener('keydown', function (e) {
+        var rtl = root.dir === 'rtl', n = null;
+        if (e.key === 'ArrowDown' || e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) n = Math.min(steps.length - 1, i + 1);
+        else if (e.key === 'ArrowUp' || e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) n = Math.max(0, i - 1);
+        else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = steps.length - 1;
+        if (n === null) return;
+        e.preventDefault(); stopAuto(); select(n, true); picks[n].focus();
+      });
+      li.addEventListener('mouseenter', function () { if (on) { stopAuto(); select(i, true); } });
+      li.appendChild(b);
+      return b;
+    });
+
+    var on = false, active = 0, L = [0], total = 1, jointEls = [], anim = 0;
+    function layout() {
+      if (!on) return;
+      /* layout offsets, not on-screen boxes: entrance transforms must not bend the wires */
+      var R = steps.map(function (li) {
+        var x = pl.offsetLeft + li.offsetLeft, y = pl.offsetTop + li.offsetTop, w = li.offsetWidth, h = li.offsetHeight;
+        return { l: x, r: x + w, t: y, b: y + h, cx: x + w / 2, cy: y + h / 2 };
+      });
+      var d = 'M' + R[0].cx.toFixed(1) + ' ' + R[0].cy.toFixed(1);
+      L = [0];
+      for (var i = 1; i < R.length; i++) {
+        d += ' L' + R[i].cx.toFixed(1) + ' ' + R[i].cy.toFixed(1);
+        L.push(L[i - 1] + Math.hypot(R[i].cx - R[i - 1].cx, R[i].cy - R[i - 1].cy));
+      }
+      total = L[L.length - 1] || 1;
+      base.setAttribute('d', d); prog.setAttribute('d', d);
+      base.style.strokeDasharray = total; base.style.setProperty('--len', total);
+      prog.style.strokeDasharray = total;
+      /* solder points where each wire meets a step */
+      while (joints.firstChild) joints.removeChild(joints.firstChild);
+      jointEls = [];
+      for (var s = 0; s < R.length - 1; s++) {
+        var a = R[s], c = R[s + 1], pts;
+        if (Math.abs(a.cy - c.cy) < 2) {
+          var fwd = c.cx > a.cx;
+          pts = [[fwd ? a.r : a.l, a.cy], [fwd ? c.l : c.r, c.cy]];
+        } else pts = [[a.cx, a.b], [c.cx, c.t]];
+        var pair = pts.map(function (p) {
+          var j = el('rect', 'joint'); j.setAttribute('x', (p[0] - 3.5).toFixed(1)); j.setAttribute('y', (p[1] - 3.5).toFixed(1));
+          j.setAttribute('width', '7'); j.setAttribute('height', '7'); joints.appendChild(j); return j;
+        });
+        jointEls.push(pair);
+      }
+      paint(false);
+    }
+    function paint(animate) {
+      prog.style.transition = animate && !reduce ? '' : 'none';
+      prog.style.strokeDashoffset = total - L[active];
+      if (!animate) { prog.getBoundingClientRect(); prog.style.transition = ''; }
+      jointEls.forEach(function (pair, s) { pair.forEach(function (j) { j.classList.toggle('on', s < active); }); });
+    }
+    function travel(from, to) {
+      if (reduce || from === to || !base.getTotalLength) return;
+      cancelAnimationFrame(anim);
+      var a = L[from], b = L[to], t0 = performance.now(), dur = Math.min(1100, 380 + Math.abs(b - a) * 0.9);
+      packet.classList.add('go');
+      (function step(now) {
+        var u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 3);
+        var pt = base.getPointAtLength(a + (b - a) * e);
+        packet.setAttribute('x', (pt.x - 4).toFixed(1)); packet.setAttribute('y', (pt.y - 4).toFixed(1));
+        if (u < 1) anim = requestAnimationFrame(step); else packet.classList.remove('go');
+      })(t0);
+    }
+    var swapT = 0;
+    function fill(i) {
+      var h = steps[i].querySelector('h3'), d = steps[i].querySelector('p');
+      insBody.innerHTML = '';
+      [h, d].forEach(function (n) { if (!n) return; var c = n.cloneNode(true); c.removeAttribute('id'); insBody.appendChild(c); });
+      insNum.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+      insBars.forEach(function (bar, j) { bar.classList.toggle('on', j <= i); });
+    }
+    function select(i, animate) {
+      var prev = active; active = i;
+      steps.forEach(function (li, j) {
+        li.classList.toggle('active', j === i); li.classList.toggle('visited', j < i);
+        if (j === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        picks[j].tabIndex = j === i ? 0 : -1;
+      });
+      paint(animate);
+      if (animate) travel(prev, i);
+      clearTimeout(swapT);
+      if (animate && !reduce && prev !== i) {
+        insBody.classList.add('swap');
+        swapT = setTimeout(function () { fill(i); insBody.classList.remove('swap'); }, 200);
+      } else fill(i);
+    }
+
+    /* one guided pass through the steps when the diagram first comes into view; any touch stops it */
+    var auto = 0, paused = false, ran = false;
+    function stopAuto() { clearInterval(auto); auto = 0; ran = true; }
+    function startAuto() {
+      if (ran || reduce) return; ran = true;
+      auto = setInterval(function () {
+        if (paused) return;
+        if (active >= steps.length - 1) { stopAuto(); return; }
+        select(active + 1, true);
+      }, 3200);
+    }
+    sch.addEventListener('focusin', function () { paused = true; });
+    sch.addEventListener('focusout', function () { paused = false; });
+    if ('IntersectionObserver' in window && !reduce) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          paused = !e.isIntersecting;
+          if (e.isIntersecting && on) { sch.classList.add('in'); setTimeout(startAuto, 1500); }
+        });
+      }, { threshold: 0.35 }).observe(sch);
+    } else sch.classList.add('in');
+
+    var m = mq('(min-width: 1101px)');
+    function apply() {
+      on = !!m.matches;
+      how.classList.toggle('is-diagram', on);
+      if (on) { layout(); select(active, false); }
+      else steps.forEach(function (li) { li.classList.remove('active', 'visited'); li.removeAttribute('aria-current'); });
+      pipe();
+    }
+    onMq(m, apply);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { layout(); }).observe(board);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    new MutationObserver(function () { setTimeout(layout, 30); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    apply();
+    return { select: select, layout: layout };
+  })();
 
   /* current section in the menu */
   var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
@@ -64,7 +245,7 @@
 
   /* quiet entrances, once; content is visible if this never runs */
   if (!reduce && 'IntersectionObserver' in window) {
-    var sel = '.sec-head, .arrange, .stage, .pipeline > li, .demo, .prin, .agencies, .closing > *';
+    var sel = '.sec-head, .arrange, .stage, .pipeline > li, .inspector, .demo, .prin, .agencies, .closing > :not(.closing-mark)';
     var els = [].slice.call(document.querySelectorAll(sel));
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
