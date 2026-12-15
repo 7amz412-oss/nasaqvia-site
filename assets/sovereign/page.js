@@ -23,6 +23,15 @@
   syncV();
   new MutationObserver(syncV).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
+  /* silky scrolling on desktop pointers; native scrolling on touch and when motion is reduced */
+  var lenis = null;
+  if (window.Lenis && !reduce && !mq('(pointer: coarse)').matches) {
+    try {
+      lenis = new window.Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.95, anchors: true });
+      window.NQVScroll = lenis;
+    } catch (e) { lenis = null; }
+  }
+
   /* mobile menu: the same section links, opened as a panel */
   var menuBtn = document.getElementById('menuBtn'), siteNav = document.getElementById('siteNav');
   if (menuBtn && siteNav) {
