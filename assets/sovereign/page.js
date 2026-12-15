@@ -1,9 +1,22 @@
-/* NASAQVIA — Sovereign Intelligence: interaction layer.
+/* NASAQVIA — home page interaction layer.
    Visual only: it uses the page's own language button and video, and never
-   changes text, links or forms. Everything is visible without it. */
+   changes text, links or forms. Everything is readable without it.
+   It makes no network requests except loading its two sibling scripts
+   (object.js: the WebGL object; lenis.js: smooth scrolling) when they are useful. */
 (function () {
   'use strict';
   var root = document.documentElement;
+  var me = document.currentScript;
+  var base = me && me.src ? me.src.replace(/page\.js(\?.*)?$/, '') : 'assets/sovereign/';
+  var ver = me && me.src ? (me.src.match(/\?v=\d+$/) || [''])[0] : '';
+  function load(file, done, failed) {
+    var s = document.createElement('script');
+    s.src = base + file + ver; s.async = true;
+    if (done) s.onload = done;
+    if (failed) s.onerror = failed;
+    document.head.appendChild(s);
+  }
+  function idle(fn) { if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 200); }
   var reduce = false;
   try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function mq(q) { try { return matchMedia(q); } catch (e) { return { matches: false, addListener: function () {} }; } }
@@ -23,26 +36,47 @@
   syncV();
   new MutationObserver(syncV).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
+  /* the hero object: the WebGL bundle is fetched after first paint; on data-saver or 2G connections
+     it is skipped and the still image is shown instead (CSS, .no-webgl) */
+  var hero = document.querySelector('[data-nqv-object]');
+  var net = navigator.connection || {};
+  var lite = net.saveData === true || /(^|-)2g$/.test(net.effectiveType || '');
+  if (hero) {
+    if (lite) hero.classList.add('no-webgl');
+    else idle(function () { load('object.js', null, function () { hero.classList.add('no-webgl'); }); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { hero.classList.toggle('off', !es[0].isIntersecting); }).observe(hero);
+    }
+  }
+
   /* silky scrolling on desktop pointers; native scrolling on touch and when motion is reduced */
   var lenis = null;
-  if (window.Lenis && !reduce && !mq('(pointer: coarse)').matches) {
-    try {
-      lenis = new window.Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.95, anchors: true });
-      window.NQVScroll = lenis;
-    } catch (e) { lenis = null; }
+  if (!reduce && !lite && !mq('(pointer: coarse)').matches) {
+    idle(function () {
+      load('lenis.js', function () {
+        if (!window.Lenis) return;
+        try {
+          lenis = new window.Lenis({ autoRaf: true, lerp: 0.085, wheelMultiplier: 0.95, anchors: true });
+          window.NQVScroll = lenis;
+          if (root.classList.contains('menu-open')) lenis.stop();
+        } catch (e) { lenis = null; }
+      });
+    });
   }
 
   /* mobile menu: the same section links, opened as a panel */
   var menuBtn = document.getElementById('menuBtn'), siteNav = document.getElementById('siteNav');
   if (menuBtn && siteNav) {
-    var behind = [].slice.call(document.querySelectorAll('main, .foot, .wa-float, .tg-float'));
+    var behind = [].slice.call(document.querySelectorAll('main, .foot, .floats'));
     var setMenu = function (open, focus) {
       root.classList.toggle('menu-open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       behind.forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
       if (focus) {
-        if (open) { var first = siteNav.querySelector('a'); if (first) first.focus(); }
-        else menuBtn.focus();
+        /* moving focus must never move the page */
+        var to = open ? siteNav.querySelector('a') : menuBtn;
+        if (to) to.focus({ preventScroll: true });
       }
     };
     menuBtn.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open'), true); });
@@ -62,8 +96,26 @@
       ticking = false;
       if (top) top.classList.toggle('scrolled', scrollY > 8);
       pipe();
+      clearFilm();
     });
   }
+
+  /* the floating contact buttons step aside while they would sit on the film's control bar */
+  var film = document.querySelector('.player');
+  var floats = [].slice.call(document.querySelectorAll('.floats a'));
+  var stage = film ? (film.closest('.stage') || film) : null;
+  function clearFilm() {
+    if (!film || !floats.length) return;
+    var r = film.getBoundingClientRect(), bar = r.bottom - 84, hit = false, slide = 0;
+    /* where the film will rest, not where its entrance slide has it right now */
+    try { slide = new DOMMatrixReadOnly(getComputedStyle(stage).transform).m41 || 0; } catch (e) {}
+    floats.forEach(function (a) {
+      var f = a.getBoundingClientRect();
+      if (f.width && f.bottom > bar && f.top < r.bottom && f.right > r.left - slide && f.left < r.right - slide) hit = true;
+    });
+    root.classList.toggle('floats-aside', hit);
+  }
+  if (film && floats.length && 'ResizeObserver' in window) new ResizeObserver(clearFilm).observe(film);
 
   /* the process */
   var pl = document.getElementById('pipeline');
@@ -104,10 +156,13 @@
     svg.appendChild(base); svg.appendChild(prog); svg.appendChild(joints); svg.appendChild(packet);
     board.appendChild(svg); board.appendChild(pl);
     var ins = document.createElement('div'); ins.className = 'inspector'; ins.setAttribute('aria-hidden', 'true');
-    var bars = ''; for (var k = 0; k < steps.length; k++) bars += '<i></i>';
-    ins.innerHTML = '<div class="ins-num"><b>01</b><span>/ 0' + steps.length + '</span></div><div class="ins-body"></div><div class="ins-bar">' + bars + '</div>';
+    function div(cls, parent) { var d = document.createElement('div'); d.className = cls; parent.appendChild(d); return d; }
+    var numBox = div('ins-num', ins), insNum = document.createElement('b'), numOf = document.createElement('span');
+    insNum.textContent = '01'; numOf.textContent = '/ 0' + steps.length;
+    numBox.appendChild(insNum); numBox.appendChild(numOf);
+    var insBody = div('ins-body', ins), barBox = div('ins-bar', ins), insBars = [];
+    for (var k = 0; k < steps.length; k++) insBars.push(barBox.appendChild(document.createElement('i')));
     sch.appendChild(ins);
-    var insNum = ins.querySelector('.ins-num b'), insBody = ins.querySelector('.ins-body'), insBars = [].slice.call(ins.querySelectorAll('.ins-bar i'));
 
     var picks = steps.map(function (li, i) {
       var h = li.querySelector('h3'), d = li.querySelector('p');
@@ -187,7 +242,7 @@
     var swapT = 0;
     function fill(i) {
       var h = steps[i].querySelector('h3'), d = steps[i].querySelector('p');
-      insBody.innerHTML = '';
+      while (insBody.firstChild) insBody.removeChild(insBody.firstChild);
       [h, d].forEach(function (n) { if (!n) return; var c = n.cloneNode(true); c.removeAttribute('id'); insBody.appendChild(c); });
       insNum.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
       insBars.forEach(function (bar, j) { bar.classList.toggle('on', j <= i); });
@@ -214,7 +269,7 @@
     function startAuto() {
       if (ran || reduce) return; ran = true;
       auto = setInterval(function () {
-        if (paused) return;
+        if (paused || document.hidden) return;
         if (active >= steps.length - 1) { stopAuto(); return; }
         select(active + 1, true);
       }, 3200);
@@ -274,6 +329,7 @@
   }
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', function () { axis = null; pipe(); }, { passive: true });
+  addEventListener('resize', function () { axis = null; pipe(); clearFilm(); }, { passive: true });
+  new MutationObserver(function () { setTimeout(clearFilm, 60); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
   onScroll();
 })();
