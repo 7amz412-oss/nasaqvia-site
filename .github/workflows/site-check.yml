@@ -1,0 +1,41 @@
+# Audit WEB-25 and WEB-03: a page edited by hand without re-stamping its policy loses its styles and scripts in every
+# browser. This check stops such a change before it reaches main: the inline blocks must match their hashes, and the
+# generated files must be exactly what the build makes from the `source` branch.
+name: site-check
+on:
+  push:
+    branches: [main, 'remediation/**', 'redesign/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Site (this branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          path: site
+          persist-credentials: false
+      - name: Build sources (the source branch)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          ref: source
+          path: src
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: '24'
+      - name: Install the pinned build packages (from the lockfile, no install scripts)
+        run: npm ci --ignore-scripts --prefix src
+      - name: Every inline block matches the hash in its page's policy
+        run: NASAQVIA_SITE="$GITHUB_WORKSPACE/site" python3 src/build/csp.py --check
+      - name: Generated files are exactly what the build makes
+        run: |
+          rm -rf /tmp/rebuilt && cp -r site /tmp/rebuilt && rm -rf /tmp/rebuilt/.git
+          python3 src/build/build_home.py --site /tmp/rebuilt
+          node src/build/bundle.mjs /tmp/rebuilt
+          NASAQVIA_SITE=/tmp/rebuilt python3 src/build/csp.py
+          diff -r --exclude=.git site /tmp/rebuilt
