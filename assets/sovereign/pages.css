@@ -1,0 +1,140 @@
+/* NASAQVIA — Sovereign Intelligence: inner pages (booking, privacy, not found).
+   Same system as the home page: obsidian, hairlines, square buttons, one gold accent. */
+:root{
+  --obsidian:#090C10; --gold:#C5A66B; --ivory:#EDEBE4; --titanium:#747B84; --midnight:#142131;
+  --ink:#EDEBE4; --ink-2:#BFC1BC; --muted:#8E949C; --line:rgba(237,235,228,.10); --line-2:rgba(237,235,228,.21);
+  --f:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --wrap:1320px; --pad:max(28px, calc((100vw - var(--wrap))/2)); --top:76px;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+html[lang="ar"]{--f:"IBM Plex Sans Arabic","Schibsted Grotesk",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--obsidian); scroll-behavior:smooth}
+body{margin:0; background:var(--obsidian); color:var(--ink-2); font:400 17px/1.65 var(--f); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:clip}
+html[lang="ar"] body{font-size:17.5px; line-height:1.9}
+html[lang="en"] .ar, html[lang="ar"] .en{display:none !important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f); color:var(--ink); margin:0; font-weight:600; text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--gold); color:var(--obsidian)}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+
+.wrap{padding:0 var(--pad)}
+footer .wrap{padding:0}
+
+/* header */
+.top{position:sticky; top:0; z-index:20; height:var(--top); display:flex; align-items:center; justify-content:space-between; gap:24px;
+  margin:0 calc(-1 * var(--pad)); padding:0 var(--pad); background:rgba(9,12,16,.92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.brand{display:flex; align-items:center; gap:14px; text-decoration:none}
+.brand svg{width:30px; height:30px}
+.wordmark{font:600 14px/1 "Schibsted Grotesk",Arial,sans-serif; letter-spacing:.34em; color:var(--ink)}
+.top-actions{display:flex; align-items:center; gap:24px}
+.back{white-space:nowrap; color:var(--muted); font-size:14px; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:color .2s}
+.back::before{content:""; width:7px; height:7px; border:solid currentColor; border-width:0 0 1.5px 1.5px; rotate:45deg}
+html[dir="rtl"] .back::before{rotate:-135deg}
+.back:hover{color:var(--ink)}
+.lang{background:none; border:0; border-bottom:1px solid var(--line-2); color:var(--ink); font:500 14px/1 var(--f); padding:8px 0; cursor:pointer}
+.lang:hover{border-color:var(--gold)}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; gap:12px; height:52px; padding:0 24px; font:500 15px/1 var(--f); text-decoration:none; border:1px solid var(--line-2);
+  color:var(--ink); background:transparent; transition:border-color .25s, color .25s, background-color .25s}
+.btn:hover{border-color:var(--ink)}
+.btn svg, svg.wa{width:18px; height:18px; fill:currentColor; flex:none}
+.btn-primary{background:var(--gold); border-color:var(--gold); color:#0A0C0F}
+.btn-primary::after{content:""; width:7px; height:7px; background:currentColor}
+.btn-primary:hover{background:var(--ivory); border-color:var(--ivory)}
+
+/* ---------- booking ---------- */
+.book-hero{display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:64px; align-items:center; padding:72px 0 64px; border-bottom:1px solid var(--line-2)}
+.book-hero h1{font-size:clamp(40px,4.6vw,72px); line-height:1; letter-spacing:-.035em; max-width:13ch}
+.book-hero h1::before{content:""; display:block; width:56px; height:2px; background:var(--gold); margin-bottom:36px}
+html[lang="ar"] .book-hero h1{line-height:1.3; letter-spacing:0; max-width:15ch}
+.lede{max-width:34em; margin:28px 0 0; font-size:18.5px; color:var(--ink-2)}
+.facts{display:flex; flex-wrap:wrap; margin:40px 0 0; padding:0; list-style:none; border-top:1px solid var(--line-2)}
+.facts li{padding:16px 28px 0 0; margin-inline-end:28px; border-inline-end:1px solid var(--line); font-size:15px; color:var(--ink-2)}
+html[dir="rtl"] .facts li{padding:16px 0 0 28px}
+.facts li:last-child{border-inline-end:0; margin-inline-end:0}
+.facts li b{color:var(--gold); font-weight:500}
+.mark{position:relative; width:100%; aspect-ratio:1}
+.mark::before{content:""; position:absolute; inset:0; pointer-events:none; --c:var(--line-2);
+  background:linear-gradient(var(--c),var(--c)) 0 0/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 0 0/1px 18px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 0/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 100% 0/1px 18px no-repeat,
+    linear-gradient(var(--c),var(--c)) 0 100%/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 0 100%/1px 18px no-repeat,
+    linear-gradient(var(--c),var(--c)) 100% 100%/18px 1px no-repeat, linear-gradient(var(--c),var(--c)) 100% 100%/1px 18px no-repeat}
+.mark svg{width:100%; height:100%; transform:scale(1.4)}
+.mark .ring, .mark .ring2{display:none}
+.mark .lines{fill:none; stroke:var(--titanium); stroke-width:2.6; stroke-linecap:round}
+.mark .dot{fill:var(--gold)}
+
+.agenda{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; padding:64px 0 72px}
+.agenda h2{grid-column:1 / span 4; font-size:clamp(28px,2.6vw,40px); line-height:1.1; letter-spacing:-.025em}
+html[lang="ar"] .agenda h2{line-height:1.45; letter-spacing:0}
+.agenda ul{grid-column:6 / -1; margin:0; padding:0; list-style:none; border-top:1px solid var(--line-2)}
+.agenda li{padding:22px 0; border-bottom:1px solid var(--line)}
+.agenda li div{display:grid; grid-template-columns:minmax(0,15em) minmax(0,1fr); gap:8px 32px}
+.agenda strong{color:var(--ink); font-weight:600; font-size:18px; display:flex; gap:14px; align-items:baseline}
+.agenda strong::before{content:""; flex:none; width:7px; height:7px; background:var(--gold); translate:0 -2px}
+.agenda li div > span{color:var(--muted)}
+
+.sched{margin:0 0 32px; border:1px solid var(--line-2); background:var(--obsidian)}
+.sched-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:18px 24px; border-bottom:1px solid var(--line-2)}
+.sched-head > span{color:var(--ink); font-weight:600; font-size:18px}
+.sched-head small{color:var(--muted); font-size:14px}
+.sched-frame{position:relative; background:#fff}
+.sched-mark{display:none}
+.sched iframe{display:block; width:100%; height:1100px; border:0; background:#fff}
+.sched-foot{display:flex; align-items:center; justify-content:center; gap:12px; padding:14px 18px; border-top:1px solid var(--line-2); color:var(--muted); font-size:13px}
+.sched-foot svg{width:18px; height:18px}
+.sched-foot b{color:var(--ink); font-weight:600; letter-spacing:.3em; font-family:"Schibsted Grotesk",Arial,sans-serif}
+.alt{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:24px 0 96px}
+.alt p{margin:0; color:var(--ink-2); font-size:18px}
+
+/* ---------- privacy ---------- */
+.policy{max-width:46em; padding:72px 0 112px}
+.policy h1{font-size:clamp(40px,4.6vw,68px); line-height:1; letter-spacing:-.035em}
+.policy h1::before{content:""; display:block; width:56px; height:2px; background:var(--gold); margin-bottom:36px}
+html[lang="ar"] .policy h1{line-height:1.3; letter-spacing:0}
+.policy .meta{margin:20px 0 40px; color:var(--muted); font-size:14px}
+.policy h2{font-size:22px; line-height:1.3; letter-spacing:-.012em; margin:48px 0 14px; padding-top:24px; border-top:1px solid var(--line-2)}
+html[lang="ar"] .policy h2{letter-spacing:0; line-height:1.5}
+.policy p{margin:0 0 16px}
+.policy ul{margin:0 0 18px; padding:0; list-style:none}
+.policy li{position:relative; padding-inline-start:24px; margin:0 0 10px}
+.policy li::before{content:""; position:absolute; inset-inline-start:2px; top:.72em; width:6px; height:6px; background:var(--gold)}
+.policy strong{color:var(--ink); font-weight:600}
+.policy a{color:var(--ink); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:4px}
+.policy a:hover{color:var(--gold)}
+
+/* ---------- not found ---------- */
+.nf{min-height:calc(100svh - var(--top) - 120px); display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:64px; align-items:center; padding:72px 0}
+.nf h1{font-size:clamp(44px,5.4vw,84px); line-height:1; letter-spacing:-.037em}
+html[lang="ar"] .nf h1{line-height:1.3; letter-spacing:0}
+.nf .code{display:block; margin-bottom:28px; color:var(--gold); font:500 15px/1 "Schibsted Grotesk",Arial,sans-serif; letter-spacing:.3em}
+.nf p{max-width:30em; margin:24px 0 36px; font-size:18px}
+.nf .cta{display:flex; flex-wrap:wrap; gap:12px}
+
+/* footer */
+footer{border-top:1px solid var(--line-2); padding:32px var(--pad) 48px; font-size:14px; color:var(--muted)}
+footer .wrap{display:flex; flex-wrap:wrap; gap:12px 32px; justify-content:space-between}
+footer .tagline{color:var(--gold)}
+footer a{color:var(--muted); text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:880px){
+  :root{--top:64px}
+  .book-hero, .nf{grid-template-columns:1fr; gap:32px; padding:40px 0 48px}
+  .mark{order:-1; width:150px}
+  .agenda{grid-template-columns:1fr; row-gap:24px; padding:48px 0 56px}
+  .agenda h2, .agenda ul{grid-column:1}
+  .agenda li div{grid-template-columns:1fr}
+  .sched iframe{height:1180px}
+  .facts li{border-inline-end:0; padding-inline-end:0; margin-inline-end:24px}
+}
+@media (max-width:560px){
+  .sched-head{flex-direction:column; gap:4px; padding:16px 18px}
+  .alt{flex-direction:column; align-items:stretch}
+  .policy{padding:48px 0 88px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important; transition:none !important} html{scroll-behavior:auto}}
+@media print{.top, footer, .sched{display:none} body{background:#fff; color:#111} .policy h1,.policy h2,.policy strong,.policy a{color:#111}}
