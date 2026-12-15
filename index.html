@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rLANrLIGNehNl1ew0aO+DMpjYdmNQR2vGRGoC8XuG1A=' 'sha256-13BChsY3Pyr/SMfZBFnQO0Yo60UPzS+9saBqDk6Rw5o='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SJVjAg1pMxIh314MMWcEYYFCOuZlGDfg4/Zbnmqx/xg=' 'sha256-iKTiP6Sm7O07Fyu9x0MprlIl1BBfl8YUNc1DHWoa2Jo='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasaqvia — AI lead systems for real-estate teams</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script>(function(){var d=document.documentElement;if(self!==top&&/(^|\.)nasaqvia\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';if(s==='ar'){d.lang='ar';d.dir='rtl';}var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');})();</script>
+<script>(function(){var d=document.documentElement;if(self!==top&&/(^|\.)nasaqvia\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(q)s=q;if(s==='ar'){d.lang='ar';d.dir='rtl';}var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');})();</script>
 <style>
 :root{
 --obsidian:#090C10; --gold:#C5A66B; --ivory:#EDEBE4; --titanium:#747B84; --midnight:#142131; --laz:#3D5CFF; --laz-hi:#8C9DFF;
@@ -610,7 +610,8 @@ html{scroll-behavior:auto}
     var saved = null;
     try { saved = localStorage.getItem('nasaqvia-lang'); } catch(e) {}
     if (!saved && (navigator.language || '').slice(0,2) === 'ar') saved = 'ar';
-    set(saved === 'ar' ? 'ar' : 'en');
+    var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
+    set(q || (saved === 'ar' ? 'ar' : 'en'));
     btn.addEventListener('click', function(){ set(root.lang === 'ar' ? 'en' : 'ar'); });
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
