@@ -44,22 +44,30 @@
 
   /* header state */
   var top = document.querySelector('.top');
+  /* scroll work runs at most once per frame */
+  var ticking = false;
   function onScroll() {
-    if (top) top.classList.toggle('scrolled', scrollY > 8);
-    pipe();
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      if (top) top.classList.toggle('scrolled', scrollY > 8);
+      pipe();
+    });
   }
 
   /* the process */
   var pl = document.getElementById('pipeline');
   var steps = pl ? [].slice.call(pl.children) : [];
   var how = document.getElementById('how');
-  var diagram = null;
+  var diagram = null, axis = null;
 
   /* progress along the path, and which steps the reader has reached (list layout) */
   function pipe() {
     if (!pl || (how && how.classList.contains('is-diagram'))) return;
     var vh = innerHeight, r = pl.getBoundingClientRect();
-    var horizontal = getComputedStyle(pl).getPropertyValue('--axis').trim() === 'x';
+    if (axis === null) axis = getComputedStyle(pl).getPropertyValue('--axis').trim();
+    var horizontal = axis === 'x';
     var line = vh * 0.62, p;
     if (horizontal) p = Math.min(1, Math.max(0, (line - r.top) / (vh * 0.45)));
     else p = Math.min(1, Math.max(0, (line - r.top) / r.height));
@@ -257,6 +265,6 @@
   }
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', pipe, { passive: true });
+  addEventListener('resize', function () { axis = null; pipe(); }, { passive: true });
   onScroll();
 })();
