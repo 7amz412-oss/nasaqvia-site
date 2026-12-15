@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rLANrLIGNehNl1ew0aO+DMpjYdmNQR2vGRGoC8XuG1A=' 'sha256-UdyGy+1mqXlS8ojL2ju47U/PuYuzpD91OwbCuJVS2CI='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rLANrLIGNehNl1ew0aO+DMpjYdmNQR2vGRGoC8XuG1A=' 'sha256-13BChsY3Pyr/SMfZBFnQO0Yo60UPzS+9saBqDk6Rw5o='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasaqvia — AI lead systems for real-estate teams</title>
@@ -603,7 +603,7 @@ html{scroll-behavior:auto}
       var v = document.getElementById('demoVideo');
       if (v) {
         var src = v.getAttribute('data-src-' + lang), poster = v.getAttribute('data-poster-' + lang);
-        if (v.getAttribute('src') !== src) { v.pause(); v.setAttribute('src', src); v.setAttribute('poster', poster); v.load(); }
+        if (v.getAttribute('src') !== src) { var started = !v.paused || v.currentTime > 0; v.pause(); v.setAttribute('src', src); v.setAttribute('poster', poster); if (started) v.load(); }
         v.setAttribute('aria-label', lang === 'ar' ? 'فيديو تجريبي لنظام نسقفيا' : 'Nasaqvia demo video');
       }
     }
