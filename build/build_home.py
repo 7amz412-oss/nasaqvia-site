@@ -23,6 +23,13 @@ TELEGRAM = 'https://t.me/hamzasekher007'
 _pairs = re.findall(r'<span class="en">(.*?)</span>\s*<span class="ar">(.*?)</span>', LIVE, re.S)
 assert len(_pairs) == 59, len(_pairs)
 P = [(e.strip(), a.strip()) for e, a in _pairs]
+# Texts the owner approved changing (claims register BIZ-02). Each change names the exact text it replaces, so a change
+# to the baseline, or a change nobody approved, stops the build instead of slipping through.
+APPROVED = json.loads((ROOT / 'content/approved-text-changes.json').read_text(encoding='utf-8'))
+for _c in APPROVED['changes']:
+    _e, _a = P[_c['pair']]
+    assert (' '.join(_e.split()), ' '.join(_a.split())) == (_c['en_before'], _c['ar_before']), ('approved change no longer matches', _c['pair'])
+    P[_c['pair']] = (_c['en_after'], _c['ar_after'])
 
 
 def b(i):

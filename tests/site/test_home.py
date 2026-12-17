@@ -163,7 +163,7 @@ def test_diagram_click_keyboard_and_hover(open_page):
     p.keyboard.press('Home')
     p.hover('#pipeline li:nth-child(3)')
     p.wait_for_timeout(500)
-    assert p.evaluate(DIAGRAM)['title'] == 'Saved once'
+    assert p.evaluate(DIAGRAM)['title'] == 'Saved first'  # owner-approved wording, content/approved-text-changes.json
     assert s.clean() == CLEAN
 
 

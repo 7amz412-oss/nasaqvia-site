@@ -1,6 +1,6 @@
 """Regression against the page that was live before the redesign: every sentence, translation,
 link and behaviour it had must still be there, and nothing unexpected may have been added."""
-import pathlib, re
+import json, pathlib, re
 
 import pytest
 from qa_common import install_routes, serve
@@ -40,6 +40,9 @@ ADDED = {
     'both': {'English', 'العربية', '01', '/ 07', 'Download the demo video'},
 }
 SEPARATORS = {'·', '©', '© ', '·'}
+# Texts the owner approved changing (claims register BIZ-02): the page must carry the new wording and none of the old.
+CHANGES = json.loads((ROOT / 'content/approved-text-changes.json').read_text(encoding='utf-8'))['changes']
+RENAMED = {'en': {c['en_before']: c['en_after'] for c in CHANGES}, 'ar': {c['ar_before']: c['ar_after'] for c in CHANGES}}
 
 
 def inventory(browser, url, lang, toggle=False):
@@ -67,7 +70,7 @@ def pages(browser, base):
 def test_every_original_text_is_still_on_the_page(pages, lang):
     old, new = pages[lang]
     for bucket in ('en', 'ar'):
-        missing = [t for t in old['texts'][bucket] if t not in new['texts'][bucket]]
+        missing = [t for t in old['texts'][bucket] if RENAMED[bucket].get(t, t) not in new['texts'][bucket]]
         assert not missing, (bucket, missing)
     assert len(old['texts']['en']) == len(old['texts']['ar']) == 59
     # text outside the language spans (numbers, addresses): compare word by word, the footer line was re-laid as a column
@@ -80,7 +83,7 @@ def test_every_original_text_is_still_on_the_page(pages, lang):
 def test_no_unexpected_text_was_added(pages, lang):
     old, new = pages[lang]
     for bucket in ('en', 'ar'):
-        extra = set(new['texts'][bucket]) - set(old['texts'][bucket]) - ADDED[bucket]
+        extra = set(new['texts'][bucket]) - {RENAMED[bucket].get(t, t) for t in old['texts'][bucket]} - ADDED[bucket]
         assert not extra, (bucket, extra)
     old_words = {w for t in old['texts']['both'] for w in t.split()}
     extra = {t for t in new['texts']['both'] if not set(t.split()) <= old_words} - ADDED['both'] - SEPARATORS
@@ -111,3 +114,13 @@ def test_language_behaviour_matches_the_original(browser, base, pages, lang):
     b = inventory(browser, base + 'index.html', lang, toggle=True)
     assert b['state'] == a['state'] and b['video'] == a['video']
     assert a['state']['lang'] != lang
+
+
+@pytest.mark.parametrize('lang', ['en', 'ar'])
+def test_approved_text_changes_are_applied_and_nothing_else_changed(pages, lang):
+    old, new = pages[lang]
+    for bucket in ('en', 'ar'):
+        for before, after in RENAMED[bucket].items():
+            assert before in old['texts'][bucket], ('the approved change names a text the original page did not have', before)
+            assert after in new['texts'][bucket] and before not in new['texts'][bucket], (bucket, before)
+    assert len(CHANGES) == 5
