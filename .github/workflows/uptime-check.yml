@@ -1,0 +1,39 @@
+# Outside check of the two things a client touches: the lead form on n8n Cloud and the home page.
+# UptimeRobot (free plan) watches the site and n8n's health endpoint, but n8n Cloud answers UptimeRobot's
+# checker with 401 on the form itself, so the form is checked from here. A failed run emails the repository owner.
+# It holds no secret and changes nothing: two GET requests, with three tries each before it fails.
+name: uptime-check
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: ['monitor/**']
+permissions: {}
+concurrency:
+  group: uptime-check
+  cancel-in-progress: false
+jobs:
+  form-and-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: The lead form loads and shows its first field
+        run: |
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sS -o form.html -w '%{http_code}' --max-time 20 -A 'Mozilla/5.0 (Nasaqvia uptime check)' \
+              https://nasaqvia.app.n8n.cloud/form/lead-intake) || code=000
+            if [ "$code" = 200 ] && grep -q 'Full name' form.html; then echo "form ok (try $i)"; exit 0; fi
+            echo "try $i: HTTP $code"; sleep 30
+          done
+          echo "::error::The lead form is not loading (last answer: HTTP $code)"; exit 1
+      - name: The home page loads with its booking link
+        run: |
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sS -o home.html -w '%{http_code}' --max-time 20 https://nasaqvia.com/) || code=000
+            if [ "$code" = 200 ] && grep -q 'book.html' home.html; then echo "site ok (try $i)"; exit 0; fi
+            echo "try $i: HTTP $code"; sleep 30
+          done
+          echo "::error::nasaqvia.com is not loading (last answer: HTTP $code)"; exit 1
