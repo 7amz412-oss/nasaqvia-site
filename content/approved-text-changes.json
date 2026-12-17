@@ -1,0 +1,41 @@
+{
+  "_comment": "Texts changed on purpose, approved by the owner on 17 Dec 2026 (claims register BIZ-02, items 2 to 5): the old wording described channels and features that are not built, or behaviour that release 8 changed. The generator and the content tests apply exactly these changes and no others.",
+  "approved": "owner, 2026-12-17, BIZ-02 items 2-5",
+  "changes": [
+    {
+      "pair": 17,
+      "en_before": "Agent alerted on WhatsApp",
+      "ar_before": "وصل تنبيه للوكيل على واتساب",
+      "en_after": "Agent alerted on WhatsApp or Telegram",
+      "ar_after": "وصل تنبيه للوكيل على واتساب أو تيليغرام"
+    },
+    {
+      "pair": 23,
+      "en_before": "From your website form, landing pages or portal emails, every inquiry lands in one place.",
+      "ar_before": "من نموذج موقعك أو صفحات الإعلانات أو إيميلات البوابات العقارية، تصل كل الاستفسارات إلى مكان واحد.",
+      "en_after": "From your website form, every inquiry lands in one place. Portal emails can be added for your team.",
+      "ar_after": "من نموذج موقعك تصل كل الاستفسارات إلى مكان واحد، ويمكن إضافة إيميلات البوابات العقارية لفريقك."
+    },
+    {
+      "pair": 26,
+      "en_before": "Saved once",
+      "ar_before": "الحفظ دون تكرار",
+      "en_after": "Saved first",
+      "ar_after": "الحفظ أولًا"
+    },
+    {
+      "pair": 27,
+      "en_before": "Into your CRM or sheet. A repeat inquiry updates the same record instead of creating a duplicate.",
+      "ar_before": "في نظام إدارة العملاء أو جدولك. إذا تواصل العميل مرة ثانية يُحدَّث سجله نفسه بدل إنشاء سجل مكرر.",
+      "en_after": "Into one table, before anything else happens. A repeat inquiry is kept as its own entry, linked to the first by the address and marked as a repeat. Your CRM can be connected for your team.",
+      "ar_after": "في جدول واحد، قبل أي خطوة أخرى. الاستفسار المتكرر يُحفظ كسجل مستقل مرتبط بالأول عن طريق البريد ومعلَّم كمتكرر. ويمكن ربط نظام إدارة العملاء لديكم."
+    },
+    {
+      "pair": 29,
+      "en_before": "Hot leads reach the right agent straight away on WhatsApp, with the summary and phone number. Telegram works too, and steps in as a backup if WhatsApp ever fails.",
+      "ar_before": "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا على واتساب، مع الملخص ورقم الهاتف. ويعمل تيليغرام أيضًا، ويتولى التنبيه احتياطيًا إذا تعطّل واتساب.",
+      "en_after": "Hot leads reach the right agent straight away, with the summary and phone number: on WhatsApp where your account supports it, otherwise on Telegram, with email as a last resort.",
+      "ar_after": "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا مع الملخص ورقم الهاتف: على واتساب إن كان حسابكم يدعمه، وإلا على تيليغرام، والبريد كخيار أخير."
+    }
+  ]
+}
