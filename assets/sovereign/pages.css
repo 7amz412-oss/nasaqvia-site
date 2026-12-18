@@ -167,3 +167,12 @@ footer a:hover{color:var(--ink)}
 .jump{margin-top:28px}
 @media (max-width:560px){.book-hero .mark{order:2; width:min(72%,260px); justify-self:center} .book-hero{padding-top:32px}}
 #times{scroll-margin-top:calc(var(--top, 76px) + 12px)}
+/* WEB-18 (owner-approved look, 18/12): the same round floating buttons as the home page */
+@media (min-width:561px){
+  .wa-float, .tg-float{width:48px; height:48px; padding:0; justify-content:center; inset-inline-end:14px; border-radius:50%}
+  .tg-float{bottom:78px}
+  .wa-float{bottom:22px}
+  .wa-float .wa-label, .tg-float .wa-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .wa-float:hover, .wa-float:focus-visible, .tg-float:hover, .tg-float:focus-visible{width:auto; padding:0 18px; border-radius:24px}
+  .wa-float:hover .wa-label, .wa-float:focus-visible .wa-label, .tg-float:hover .wa-label, .tg-float:focus-visible .wa-label{position:static; width:auto; height:auto; clip:auto}
+}
