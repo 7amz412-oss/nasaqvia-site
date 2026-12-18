@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="assets/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="assets/sovereign/pages.css?v=3">
+<link rel="stylesheet" href="assets/sovereign/pages.css?v=4">
 <script>(function(){var d=document.documentElement;if(self!==top&&/(^|\.)nasaqvia\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(q)s=q;else if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';if(s==='ar'){d.lang='ar';d.dir='rtl';}})();</script>
 </head>
 <body>
@@ -57,6 +57,7 @@
           <li><b>Google Meet</b> &nbsp;<span class="en">link sent after booking</span><span class="ar">يصلك الرابط بعد الحجز</span></li>
           <li><b><span class="en">Free</span><span class="ar">مجانية</span></b> &nbsp;<span class="en">no obligation</span><span class="ar">دون أي التزام</span></li>
         </ul>
+        <a class="btn btn-primary jump" href="#times"><span class="en">Choose a time</span><span class="ar">اختر موعدك</span></a>
       </div>
       <div class="mark"><svg viewBox="0 0 200 200" role="img" aria-label="Nasaqvia">
   <circle class="ring2" cx="100" cy="100" r="96"/>
@@ -77,7 +78,7 @@
       </ul>
     </section>
 
-    <div class="sched">
+    <div class="sched" id="times">
       <div class="sched-head">
         <span><span class="en">Choose a time</span><span class="ar">اختر موعدك</span></span>
         <small><span class="en">Times show in your time zone</span><span class="ar">المواعيد تظهر بتوقيتك</span></small>
