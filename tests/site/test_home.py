@@ -21,12 +21,12 @@ def test_language_switch_round_trip(open_page):
     en = s.page.evaluate(STATE)
     assert en == {'lang': 'en', 'dir': 'ltr', 'title': 'Nasaqvia — AI lead systems for real-estate teams',
                   'video': 'assets/nasaqvia-demo-en-v2.mp4', 'poster': 'assets/nasaqvia-demo-en-v2.jpg',
-                  'wa': ["https://wa.me/970593430107?text=Hi Nasaqvia, I'd like to know more about your lead system."], 'pressed': ['en']}
+                  'wa': ["https://wa.me/972593430107?text=Hi Nasaqvia, I'd like to know more about your lead system."], 'pressed': ['en']}
     s.page.click('#langBtn')
     ar = s.page.evaluate(STATE)
     assert ar['lang'] == 'ar' and ar['dir'] == 'rtl' and ar['title'].startswith('نسقفيا')
     assert ar['video'] == 'assets/nasaqvia-demo-ar-v2.mp4' and ar['poster'] == 'assets/nasaqvia-demo-ar-v2.jpg'
-    assert ar['wa'] == ['https://wa.me/970593430107?text=مرحبًا نسقفيا، أريد معرفة المزيد عن نظام إدارة العملاء.'] and ar['pressed'] == ['ar']
+    assert ar['wa'] == ['https://wa.me/972593430107?text=مرحبًا نسقفيا، أريد معرفة المزيد عن نظام إدارة العملاء.'] and ar['pressed'] == ['ar']
     assert s.page.evaluate("localStorage.getItem('nasaqvia-lang')") == 'ar'
     hidden = s.page.evaluate("[...document.querySelectorAll('.en')].filter(e => getComputedStyle(e).display !== 'none').length")
     assert hidden == 0, 'no English text may show in Arabic mode'
@@ -347,7 +347,7 @@ def test_floating_contact_links(open_page):
     s = open_page(gl=False)
     links = s.page.evaluate("[...document.querySelectorAll('.floats a')].map(a => [a.className.split(' ')[0], a.getAttribute('href').split('?')[0], a.target, a.rel, a.innerText.trim()])")
     assert links == [['tg-float', 'https://t.me/nasaqvia', '_blank', 'noopener', 'Chat on Telegram'],
-                     ['wa-float', 'https://wa.me/970593430107', '_blank', 'noopener', 'Chat on WhatsApp']]
+                     ['wa-float', 'https://wa.me/972593430107', '_blank', 'noopener', 'Chat on WhatsApp']]
     assert s.page.evaluate("document.querySelector('.floats').tagName") == 'ASIDE'
     # the company channel's direct-messages chat, not a personal account
     assert s.page.evaluate("document.querySelector('.tg-float').getAttribute('href')") == 'https://t.me/nasaqvia?direct'

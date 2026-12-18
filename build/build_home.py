@@ -73,6 +73,11 @@ _TRACK = ("var tr = v.querySelector('track');\n"
 assert LANG_SCRIPT.count(_ARIA) == 1, 'the language script changed: review WEB-04 before building'
 if _TRACK not in LANG_SCRIPT:
     LANG_SCRIPT = LANG_SCRIPT.replace(_ARIA, _ARIA + '\n        ' + _TRACK)
+# WhatsApp: the company's number on the WhatsApp Cloud API (+972 59 343 0107) answers by itself (WF-12, 18/12/2026, approved by
+# the owner). The baseline script still points at +970, the same digits on the owner's own WhatsApp app.
+WA_OLD, WA_NEW = 'https://wa.me/970593430107', 'https://wa.me/972593430107'
+assert LANG_SCRIPT.count(WA_OLD) + LANG_SCRIPT.count(WA_NEW) == 1, 'the language script changed: review the WhatsApp link before building'
+LANG_SCRIPT = LANG_SCRIPT.replace(WA_OLD, WA_NEW)
 assert '<path d="M10 9v46M22 9v46M10 9l32 46M22 9l32 46M42 9v46M54 9v46"/>' in LIVE  # the logo, reused unchanged
 
 LOGO = '''<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round">
@@ -330,7 +335,7 @@ def page(version):
     <p class="intro">{b(53)}</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="book.html">{b(54)}</a>
-      <a class="btn btn-secondary js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">{WA_ICON}</svg>{b(55)}</a>
+      <a class="btn btn-secondary js-wa" href="https://wa.me/972593430107" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true">{WA_ICON}</svg>{b(55)}</a>
       <a class="btn btn-secondary" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>
     </div>
   </section>
@@ -345,7 +350,7 @@ def page(version):
     <div class="foot-links">
       <a class="wa-link" href="privacy.html">{b(57)}</a>
       <a class="mail" href="mailto:hello@nasaqvia.com">hello@nasaqvia.com</a>
-      <a class="wa-link js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener" dir="ltr">WhatsApp +970 59 343 0107</a>
+      <a class="wa-link js-wa" href="https://wa.me/972593430107" target="_blank" rel="noopener" dir="ltr">WhatsApp +972 59 343 0107</a>
     </div>
     <span class="copy">© <span id="yr">2026</span> Nasaqvia</span>
   </div>
@@ -353,7 +358,7 @@ def page(version):
 
 <aside class="floats">
 <a class="tg-float" href="{TELEGRAM}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{TG_ICON}</svg><span class="wa-label"><span class="en">Chat on Telegram</span><span class="ar">تواصل معنا على تيليغرام</span></span></a>
-<a class="wa-float js-wa" href="https://wa.me/970593430107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{WA_ICON}</svg><span class="wa-label">{b(58)}</span></a>
+<a class="wa-float js-wa" href="https://wa.me/972593430107" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{WA_ICON}</svg><span class="wa-label">{b(58)}</span></a>
 </aside>
 
 {LANG_SCRIPT}
