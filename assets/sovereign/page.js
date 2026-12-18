@@ -42,7 +42,7 @@
   var labels = [
     ['#siteNav', 'Sections', 'الأقسام'],
     ['.ops', 'Example: a customer message turned into a sorted lead', 'مثال: رسالة عميل تتحول إلى طلب مصنّف'],
-    ['.top .brand, .top a[aria-label="Nasaqvia home"]', 'Nasaqvia home', 'نسقفيا — الصفحة الرئيسية']
+    ['.top .brand, .top a[aria-label="Nasaqvia home"]', 'Nasaqvia home', 'Nasaqvia — الصفحة الرئيسية']   /* keeps the visible word in the name (WCAG 2.5.3) */
   ].map(function (l) { return [document.querySelector(l[0]), l[1], l[2]]; }).filter(function (l) { return l[0]; });
   function syncLabels() { labels.forEach(function (l) { l[0].setAttribute('aria-label', root.lang === 'ar' ? l[2] : l[1]); }); }
   syncLabels();
@@ -107,6 +107,7 @@
     requestAnimationFrame(function () {
       ticking = false;
       if (top) top.classList.toggle('scrolled', scrollY > 8);
+      atEnd();
       pipe();
       clearFilm();
     });
@@ -302,6 +303,8 @@
       }, 3200);
     }
     sch.addEventListener('focusin', function () { paused = true; });
+    /* a reader moving with the keyboard gets no moving content at all */
+    document.addEventListener('keydown', function (e) { if (e.key === 'Tab' && !ran) ran = true; else if (e.key === 'Tab' && auto) stopAuto(); });
     sch.addEventListener('focusout', function () { paused = false; });
     if ('IntersectionObserver' in window && !reduce) {
       new IntersectionObserver(function (es) {
@@ -336,6 +339,7 @@
   })();
 
   /* current section in the menu */
+  var atEnd = function () {};
   var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   if ('IntersectionObserver' in window && links.length) {
     var map = {};
@@ -347,8 +351,16 @@
         links.forEach(function (x) { if (x !== a) x.removeAttribute('aria-current'); });
         if (a) a.setAttribute('aria-current', 'true');
       });
+      atEnd();
     }, { rootMargin: '-45% 0px -50% 0px' });
-    [].slice.call(document.querySelectorAll('main > section, .foot')).forEach(function (el) { io.observe(el); });
+    /* sections and the opening screens; the closing part belongs to the last section until the very end of the page */
+    [].slice.call(document.querySelectorAll('main > section:not(.closing)')).forEach(function (el) { io.observe(el); });
+    var chosen = 0;
+    links.forEach(function (a) { a.addEventListener('click', function () { chosen = Date.now(); }); });
+    atEnd = function () {
+      if (Date.now() - chosen < 2500) return;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) links.forEach(function (x) { x.removeAttribute('aria-current'); });
+    };
   }
 
   /* quiet entrances, once; content is visible if this never runs */
