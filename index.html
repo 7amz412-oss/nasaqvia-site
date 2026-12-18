@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SJVjAg1pMxIh314MMWcEYYFCOuZlGDfg4/Zbnmqx/xg=' 'sha256-KD3bH58tlCJjGXyhimqneeXDprJtw5k9FwwQZnqGizQ='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-GXdo5+b6zMfW8nHXDHxiijPj6LNOqPGUfDIxZzM7yj0=' 'sha256-KD3bH58tlCJjGXyhimqneeXDprJtw5k9FwwQZnqGizQ='; style-src 'self' https://fonts.googleapis.com 'sha256-fkHvZ8r1g4RAuainxrbd7/onkDT14abpWpssY1t7/2k='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasaqvia — AI lead systems for real-estate teams</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script>(function(){var d=document.documentElement;if(self!==top&&/(^|\.)nasaqvia\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(q)s=q;if(s==='ar'){d.lang='ar';d.dir='rtl';}var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');})();</script>
+<script>(function(){var d=document.documentElement;if(self!==top&&/(^|\.)nasaqvia\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(q)s=q;if(s==='ar'){d.lang='ar';d.dir='rtl';}var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');setTimeout(function(){if(!d.classList.contains('pjs'))d.classList.add('nopjs');},4000);})();</script>
 <style>
 :root{
 --obsidian:#090C10; --gold:#C5A66B; --ivory:#EDEBE4; --titanium:#747B84; --midnight:#142131; --laz:#3D5CFF; --laz-hi:#8C9DFF;
@@ -120,7 +120,7 @@ html.motion .astro .star{animation:twinkle 5s ease-in-out infinite}
 html.motion .astro .star:nth-of-type(2n){animation-delay:-2.5s}
 @keyframes twinkle{50%{opacity:.45}}
 .obj-still{position:absolute; inset:0; z-index:1; display:none; background:center/contain no-repeat}
-.hero-object.no-webgl .obj-still, html:not(.js) .obj-still{display:block; background-image:url(assets/object-still.webp)}
+.hero-object.no-webgl .obj-still, html:not(.js) .obj-still, html.nopjs .obj-still{display:block; background-image:url(assets/object-still.webp)}
 .hero-object.no-webgl canvas{display:none !important}
 .hero-object.off .astro .rete, .hero-object.off .astro .star{animation-play-state:paused}
 section{padding:128px var(--pad)}
@@ -315,16 +315,16 @@ html[dir="rtl"] .pipeline::after{transform-origin:top}
 :root{--top:64px}
 .top{grid-template-columns:auto 1fr; gap:16px}
 .top-actions{justify-self:end; gap:16px}
-html.js .menu-btn{display:inline-flex}
+html.pjs .menu-btn{display:inline-flex}
 .nav{display:none}
-html.js .nav{position:fixed; top:var(--top); inset-inline:0; bottom:0; z-index:49; flex-direction:column; justify-content:flex-start; gap:0;
+html.pjs .nav{position:fixed; top:var(--top); inset-inline:0; bottom:0; z-index:49; flex-direction:column; justify-content:flex-start; gap:0;
 padding:28px var(--pad) 40px; background:var(--obsidian); border-top:1px solid var(--line); overflow-y:auto}
 html.menu-open .nav{display:flex}
 html.menu-open body{overflow:hidden}
 html.menu-open .wa-float, html.menu-open .tg-float{display:none}
-html.js .nav a{display:block; height:auto; padding:20px 0; font-size:26px; font-weight:500; color:var(--ink); border-bottom:1px solid var(--line); letter-spacing:-.015em}
-html.js .nav a::after{display:none}
-html.js .nav a[aria-current]{color:var(--gold)}
+html.pjs .nav a{display:block; height:auto; padding:20px 0; font-size:26px; font-weight:500; color:var(--ink); border-bottom:1px solid var(--line); letter-spacing:-.015em}
+html.pjs .nav a::after{display:none}
+html.pjs .nav a[aria-current]{color:var(--gold)}
 .hero{grid-template-columns:1fr; min-height:auto; padding-top:24px}
 .hero-text, .hero-object{grid-column:1; grid-row:auto}
 .hero-object{height:46vh; min-height:300px; max-height:460px; order:-1; margin-bottom:12px}
@@ -369,6 +369,28 @@ html{scroll-behavior:auto}
 #how:not(.is-diagram) .schematic{display:block}
 #how:not(.is-diagram) .inspector, #how:not(.is-diagram) .wires, #how:not(.is-diagram) .pick{display:none}
 #how:not(.is-diagram) .board{padding:0}
+.sr-hint{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0}
+.tour-stop{grid-column:1 / -1; justify-self:start; margin-top:-28px; padding:8px 0; background:none; border:0; border-bottom:1px solid var(--line-2);
+color:var(--muted); font:500 13px/1.2 var(--f); letter-spacing:.02em; cursor:pointer}
+.tour-stop:hover, .tour-stop:focus-visible{color:var(--ink); border-color:var(--gold)}
+.tour-stop[hidden], #how:not(.is-diagram) .tour-stop{display:none}
+@media print{
+html, body{background:#fff !important; color:#111 !important}
+body{padding-top:0}
+.top, .floats, .wa-float, .tg-float, .hero-object, .player, .vlang, .tour-stop, .menu-btn, .skip{display:none !important}
+.rv, .rv.in, html.motion .rv{opacity:1 !important; transform:none !important; filter:none !important}
+html.motion .arrange dd, html.motion .arrange .done p, .pipeline > li{opacity:1 !important; transform:none !important}
+*{color:#111 !important; background:transparent !important; box-shadow:none !important; text-shadow:none !important; transition:none !important; animation:none !important}
+a{text-decoration:underline}
+section{break-inside:auto; padding-top:24px !important; padding-bottom:24px !important; min-height:0 !important}
+h2, h3{break-after:avoid}
+.pipeline > li, .prin{break-inside:avoid}
+#how .schematic, #how .board{display:block !important}
+#how .inspector, #how .wires, #how .pick{display:none !important}
+.pipeline, #how.is-diagram .pipeline{display:block !important}
+#how.is-diagram .pipeline li{display:block !important; min-height:0 !important; margin-bottom:14px}
+#how.is-diagram .pipeline p{position:static !important; width:auto !important; height:auto !important; overflow:visible !important; clip:auto !important}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nasaqvia","url":"https://nasaqvia.com/","logo":"https://nasaqvia.com/assets/apple-touch-icon.png","image":"https://nasaqvia.com/assets/og-image.jpg","description":"Nasaqvia builds AI lead systems for real-estate teams in the UAE: every inquiry is read, answered in the customer's language, routed to the right agent and followed up until they book.","email":"hello@nasaqvia.com","areaServed":{"@type":"Country","name":"United Arab Emirates"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"hello@nasaqvia.com","url":"https://nasaqvia.com/book.html","availableLanguage":["English","Arabic"]}}</script>
 </head>
@@ -619,6 +641,6 @@ html{scroll-behavior:auto}
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
-<script src="assets/sovereign/page.js?v=7" defer></script>
+<script src="assets/sovereign/page.js?v=8" defer></script>
 </body>
 </html>

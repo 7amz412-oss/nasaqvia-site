@@ -6,6 +6,8 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  root.classList.add('pjs');          /* audit WEB-15: the mobile menu and the hero depend on this script, not on the head script */
+  root.classList.remove('nopjs');
   var me = document.currentScript;
   var base = me && me.src ? me.src.replace(/page\.js(\?.*)?$/, '') : 'assets/sovereign/';
   var ver = me && me.src ? (me.src.match(/\?v=\d+$/) || [''])[0] : '';
@@ -35,6 +37,16 @@
   });
   syncV();
   new MutationObserver(syncV).observe(root, { attributes: true, attributeFilter: ['lang'] });
+
+  /* audit WEB-20: labels that only screen readers hear follow the page language too */
+  var labels = [
+    ['#siteNav', 'Sections', 'الأقسام'],
+    ['.ops', 'Example: a customer message turned into a sorted lead', 'مثال: رسالة عميل تتحول إلى طلب مصنّف'],
+    ['.top .brand, .top a[aria-label="Nasaqvia home"]', 'Nasaqvia home', 'نسقفيا — الصفحة الرئيسية']
+  ].map(function (l) { return [document.querySelector(l[0]), l[1], l[2]]; }).filter(function (l) { return l[0]; });
+  function syncLabels() { labels.forEach(function (l) { l[0].setAttribute('aria-label', root.lang === 'ar' ? l[2] : l[1]); }); }
+  syncLabels();
+  new MutationObserver(syncLabels).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
   /* the hero object: the WebGL bundle is fetched after first paint; on data-saver or 2G connections
      it is skipped and the still image is shown instead (CSS, .no-webgl) */
@@ -147,8 +159,20 @@
     var NS = 'http://www.w3.org/2000/svg';
     function el(tag, cls) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); return e; }
     var sch = document.createElement('div'); sch.className = 'schematic';
+    sch.setAttribute('role', 'group');
+    var hint = document.createElement('p'); hint.className = 'sr-hint'; hint.id = 'steps-hint';
+    var stopBtn = document.createElement('button'); stopBtn.type = 'button'; stopBtn.className = 'tour-stop'; stopBtn.hidden = true;
+    function words() {
+      var ar = root.lang === 'ar';
+      sch.setAttribute('aria-label', ar ? 'المسار بسبع خطوات' : 'The process in seven steps');
+      hint.textContent = ar ? 'استخدم الأسهم للتنقل بين الخطوات.' : 'Use the arrow keys to move between the steps.';
+      stopBtn.textContent = ar ? 'إيقاف الجولة' : 'Stop the tour';
+    }
+    words();
+    new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ['lang'] });
     var board = document.createElement('div'); board.className = 'board';
     pl.parentNode.insertBefore(sch, pl);
+    sch.appendChild(hint);
     sch.appendChild(board);
     var svg = el('svg', 'wires'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
     var base = el('path', 'base'), prog = el('path', 'prog'), joints = el('g'), packet = el('rect', 'packet');
@@ -163,6 +187,7 @@
     var insBody = div('ins-body', ins), barBox = div('ins-bar', ins), insBars = [];
     for (var k = 0; k < steps.length; k++) insBars.push(barBox.appendChild(document.createElement('i')));
     sch.appendChild(ins);
+    sch.appendChild(stopBtn);
 
     var picks = steps.map(function (li, i) {
       var h = li.querySelector('h3'), d = li.querySelector('p');
@@ -171,7 +196,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'pick'; b.tabIndex = i === 0 ? 0 : -1;
       if (h) b.setAttribute('aria-labelledby', h.id);
-      if (d) b.setAttribute('aria-describedby', d.id);
+      b.setAttribute('aria-describedby', (d ? d.id + ' ' : '') + 'steps-hint');
       b.addEventListener('click', function () { stopAuto(); select(i, true); });
       b.addEventListener('keydown', function (e) {
         var rtl = root.dir === 'rtl', n = null;
@@ -265,9 +290,11 @@
 
     /* one guided pass through the steps when the diagram first comes into view; any touch stops it */
     var auto = 0, paused = false, ran = false;
-    function stopAuto() { clearInterval(auto); auto = 0; ran = true; }
+    function stopAuto() { clearInterval(auto); auto = 0; ran = true; stopBtn.hidden = true; }
+    stopBtn.addEventListener('click', function () { stopAuto(); if (picks[active]) picks[active].focus(); });
     function startAuto() {
-      if (ran || reduce) return; ran = true;
+      if (ran || reduce || !on) return; ran = true;
+      stopBtn.hidden = false;
       auto = setInterval(function () {
         if (paused || document.hidden) return;
         if (active >= steps.length - 1) { stopAuto(); return; }
@@ -286,11 +313,18 @@
     } else sch.classList.add('in');
 
     var m = mq('(min-width: 1101px)');
+    function inView() { var r = sch.getBoundingClientRect(); return r.bottom > innerHeight * 0.35 && r.top < innerHeight * 0.65; }
     function apply() {
       on = !!m.matches;
       how.classList.toggle('is-diagram', on);
-      if (on) { layout(); select(active, false); }
-      else steps.forEach(function (li) { li.classList.remove('active', 'visited'); li.removeAttribute('aria-current'); });
+      if (on) {
+        layout(); select(active, false);
+        if (inView()) { sch.classList.add('in'); setTimeout(startAuto, 1500); }
+      }
+      else {
+        clearInterval(auto); auto = 0; stopBtn.hidden = true;
+        steps.forEach(function (li) { li.classList.remove('active', 'visited'); li.removeAttribute('aria-current'); });
+      }
       pipe();
     }
     onMq(m, apply);
@@ -308,11 +342,13 @@
     links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) map[s.id] = a; });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        var a = map[e.target.id]; if (!a) return;
-        if (e.isIntersecting) { links.forEach(function (x) { x.removeAttribute('aria-current'); }); a.setAttribute('aria-current', 'true'); }
+        if (!e.isIntersecting) return;
+        var a = map[e.target.id] || null;
+        links.forEach(function (x) { if (x !== a) x.removeAttribute('aria-current'); });
+        if (a) a.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+    [].slice.call(document.querySelectorAll('main > section, .foot')).forEach(function (el) { io.observe(el); });
   }
 
   /* quiet entrances, once; content is visible if this never runs */
