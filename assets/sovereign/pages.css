@@ -163,3 +163,7 @@ footer a:hover{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important; transition:none !important} html{scroll-behavior:auto}}
 @media print{.top, footer, .sched{display:none} body{background:#fff; color:#111} .policy h1,.policy h2,.policy strong,.policy a{color:#111}}
+/* proposal WEB-19: a way to the calendar from the first screen; on phones the text and that button come before the picture */
+.jump{margin-top:28px}
+@media (max-width:560px){.book-hero .mark{order:2; width:min(72%,260px); justify-self:center} .book-hero{padding-top:32px}}
+#times{scroll-margin-top:calc(var(--top, 76px) + 12px)}
