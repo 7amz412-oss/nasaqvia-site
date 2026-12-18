@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SJVjAg1pMxIh314MMWcEYYFCOuZlGDfg4/Zbnmqx/xg=' 'sha256-iKTiP6Sm7O07Fyu9x0MprlIl1BBfl8YUNc1DHWoa2Jo='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SJVjAg1pMxIh314MMWcEYYFCOuZlGDfg4/Zbnmqx/xg=' 'sha256-KD3bH58tlCJjGXyhimqneeXDprJtw5k9FwwQZnqGizQ='; style-src 'self' https://fonts.googleapis.com 'sha256-sCjp3AjE6ve9QUlTLNDhkvpEB3Ar381scF1oZtWjq/I='; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasaqvia — AI lead systems for real-estate teams</title>
@@ -462,6 +462,7 @@ html{scroll-behavior:auto}
           data-src-en="assets/nasaqvia-demo-en-v2.mp4" data-poster-en="assets/nasaqvia-demo-en-v2.jpg"
           data-src-ar="assets/nasaqvia-demo-ar-v2.mp4" data-poster-ar="assets/nasaqvia-demo-ar-v2.jpg"
           aria-label="Nasaqvia demo video">
+          <track kind="captions" src="assets/nasaqvia-demo-en-v2.vtt" srclang="en" label="English">
           <a href="assets/nasaqvia-demo-en-v2.mp4">Download the demo video</a>
         </video>
       </div>
@@ -605,6 +606,8 @@ html{scroll-behavior:auto}
         var src = v.getAttribute('data-src-' + lang), poster = v.getAttribute('data-poster-' + lang);
         if (v.getAttribute('src') !== src) { var started = !v.paused || v.currentTime > 0; v.pause(); v.setAttribute('src', src); v.setAttribute('poster', poster); if (started) v.load(); }
         v.setAttribute('aria-label', lang === 'ar' ? 'فيديو تجريبي لنظام نسقفيا' : 'Nasaqvia demo video');
+        var tr = v.querySelector('track');
+        if (tr && tr.getAttribute('srclang') !== lang) { var showing = tr.track && tr.track.mode === 'showing'; tr.setAttribute('src', 'assets/nasaqvia-demo-' + lang + '-v2.vtt'); tr.setAttribute('srclang', lang); tr.setAttribute('label', lang === 'ar' ? 'العربية' : 'English'); if (showing && tr.track) tr.track.mode = 'showing'; }
       }
     }
     var saved = null;
