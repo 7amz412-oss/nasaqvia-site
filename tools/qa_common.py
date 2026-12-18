@@ -12,7 +12,6 @@ PAGES = ['index.html', 'book.html', 'privacy.html', '404.html']
 GL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 
 # Local stand-ins for third-party hosts, so tests are hermetic and send nothing outside.
-FONT_DIR = pathlib.Path(os.environ.get('NASAQVIA_FONTS', '/home/claude/devtools/fonts'))
 BLOCKED = []  # every request to an unexpected outside host, across the run
 SCHED_STUB = ('<!doctype html><html><body style="margin:0;height:100vh;display:grid;place-items:center;'
               'font:15px system-ui;color:#555;background:#fff"><div>Google Calendar booking widget (stubbed in tests)</div></body></html>')
@@ -53,11 +52,6 @@ def serve(site=None):
         httpd.shutdown()
 
 
-def font_css():
-    f = FONT_DIR / 'local-fonts-all.css'
-    return f.read_text() if f.exists() else ''
-
-
 def install_routes(ctx, lang=None, desktop_tier=True, sync=True):
     """Route third-party hosts to local stand-ins and preset the language (sync Playwright API)."""
     init = ''
@@ -68,18 +62,6 @@ def install_routes(ctx, lang=None, desktop_tier=True, sync=True):
                  "Object.defineProperty(navigator,'deviceMemory',{get:()=>8});")
     if init:
         ctx.add_init_script(init)
-    css = font_css()
-
-    def fonts(route):
-        route.fulfill(status=200, content_type='text/css', body=css)
-
-    def font_file(route):
-        m = re.search(r'/__local(v?)/([^/]+)/files/([^?]+)', route.request.url)
-        if not m:
-            return route.abort()
-        base = FONT_DIR / 'node_modules' / ('@fontsource-variable' if m.group(1) else '@fontsource')
-        route.fulfill(status=200, content_type='font/woff2', path=str(base / m.group(2) / 'files' / m.group(3)))
-
     def sched(route):
         route.fulfill(status=200, content_type='text/html', body=SCHED_STUB)
 
@@ -89,6 +71,4 @@ def install_routes(ctx, lang=None, desktop_tier=True, sync=True):
 
     # Registered first, so the specific stand-ins below win; anything else that is not localhost is refused.
     ctx.route(re.compile(r'^(?!https?://127\.0\.0\.1[:/])https?://'), outside)
-    ctx.route('https://fonts.googleapis.com/**', fonts)
-    ctx.route('https://fonts.gstatic.com/**', font_file)
     ctx.route('https://calendar.google.com/**', sched)

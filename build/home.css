@@ -106,7 +106,7 @@
   /* the still image stands in when WebGL is unavailable or lost, on data-saver connections, and without scripts;
      the file is only fetched in those cases */
   .obj-still{position:absolute; inset:0; z-index:1; display:none; background:center/contain no-repeat}
-  .hero-object.no-webgl .obj-still, html:not(.js) .obj-still{display:block; background-image:url(assets/object-still.webp)}
+  .hero-object.no-webgl .obj-still, html:not(.js) .obj-still, html.nopjs .obj-still{display:block; background-image:url(assets/object-still.webp)}
   .hero-object.no-webgl canvas{display:none !important}
   /* nothing animates behind the fold */
   .hero-object.off .astro .rete, .hero-object.off .astro .star{animation-play-state:paused}
@@ -325,16 +325,16 @@
     :root{--top:64px}
     .top{grid-template-columns:auto 1fr; gap:16px}
     .top-actions{justify-self:end; gap:16px}
-    html.js .menu-btn{display:inline-flex}
+    html.pjs .menu-btn{display:inline-flex}
     .nav{display:none}
-    html.js .nav{position:fixed; top:var(--top); inset-inline:0; bottom:0; z-index:49; flex-direction:column; justify-content:flex-start; gap:0;
+    html.pjs .nav{position:fixed; top:var(--top); inset-inline:0; bottom:0; z-index:49; flex-direction:column; justify-content:flex-start; gap:0;
       padding:28px var(--pad) 40px; background:var(--obsidian); border-top:1px solid var(--line); overflow-y:auto}
     html.menu-open .nav{display:flex}
     html.menu-open body{overflow:hidden}
     html.menu-open .wa-float, html.menu-open .tg-float{display:none}
-    html.js .nav a{display:block; height:auto; padding:20px 0; font-size:26px; font-weight:500; color:var(--ink); border-bottom:1px solid var(--line); letter-spacing:-.015em}
-    html.js .nav a::after{display:none}
-    html.js .nav a[aria-current]{color:var(--gold)}
+    html.pjs .nav a{display:block; height:auto; padding:20px 0; font-size:26px; font-weight:500; color:var(--ink); border-bottom:1px solid var(--line); letter-spacing:-.015em}
+    html.pjs .nav a::after{display:none}
+    html.pjs .nav a[aria-current]{color:var(--gold)}
     .hero{grid-template-columns:1fr; min-height:auto; padding-top:24px}
     .hero-text, .hero-object{grid-column:1; grid-row:auto}
     .hero-object{height:46vh; min-height:300px; max-height:460px; order:-1; margin-bottom:12px}
@@ -381,3 +381,46 @@
   #how:not(.is-diagram) .schematic{display:block}
   #how:not(.is-diagram) .inspector, #how:not(.is-diagram) .wires, #how:not(.is-diagram) .pick{display:none}
   #how:not(.is-diagram) .board{padding:0}
+
+  /* audit WEB-20: the step hint is for screen readers; the stop button shows only while the guided pass runs */
+  .sr-hint{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0}
+  .tour-stop{grid-column:1 / -1; justify-self:start; margin-top:-28px; padding:8px 0; background:none; border:0; border-bottom:1px solid var(--line-2);
+    color:var(--muted); font:500 13px/1.2 var(--f); letter-spacing:.02em; cursor:pointer}
+  .tour-stop:hover, .tour-stop:focus-visible{color:var(--ink); border-color:var(--gold)}
+  .tour-stop[hidden], #how:not(.is-diagram) .tour-stop{display:none}
+
+  /* audit WEB-14: printing or saving as PDF gives the whole page, readable on white */
+  @media print{
+    html, body{background:#fff !important; color:#111 !important}
+    body{padding-top:0}
+    .top, .floats, .wa-float, .tg-float, .hero-object, .player, .vlang, .tour-stop, .menu-btn, .skip{display:none !important}
+    .rv, .rv.in, html.motion .rv{opacity:1 !important; transform:none !important; filter:none !important}
+    html.motion .arrange dd, html.motion .arrange .done p, .pipeline > li{opacity:1 !important; transform:none !important}
+    *{color:#111 !important; background:transparent !important; box-shadow:none !important; text-shadow:none !important; transition:none !important; animation:none !important}
+    a{text-decoration:underline}
+    section{break-inside:auto; padding-top:24px !important; padding-bottom:24px !important; min-height:0 !important}
+    h2, h3{break-after:avoid}
+    .pipeline > li, .prin{break-inside:avoid}
+    #how .schematic, #how .board{display:block !important}
+    #how .inspector, #how .wires, #how .pick{display:none !important}
+    .pipeline, #how.is-diagram .pipeline{display:block !important}
+    #how.is-diagram .pipeline li{display:block !important; min-height:0 !important; margin-bottom:14px}
+    #how.is-diagram .pipeline p{position:static !important; width:auto !important; height:auto !important; overflow:visible !important; clip:auto !important}
+  }
+
+  /* proposal WEB-18 (owner to approve the look): the two floating buttons stay, as round icons that open their label
+     on hover or focus, so they no longer cover the ends of text lines */
+  @media (min-width:561px){
+    .wa-float, .tg-float{width:48px; height:48px; padding:0; justify-content:center; inset-inline-end:14px; border-radius:50%}
+    .tg-float{bottom:78px}
+    .wa-float{bottom:22px}
+    .wa-float .wa-label, .tg-float .wa-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+    .wa-float:hover, .wa-float:focus-visible, .tg-float:hover, .tg-float:focus-visible{width:auto; padding:0 18px; border-radius:24px}
+    .wa-float:hover .wa-label, .wa-float:focus-visible .wa-label, .tg-float:hover .wa-label, .tg-float:focus-visible .wa-label{position:static; width:auto; height:auto; clip:auto}
+  }
+
+  /* proposal WEB-19 (owner to approve the look): on phones the headline and the main button come first, the object after */
+  @media (max-width:560px){
+    .hero-object{order:0; height:32vh; min-height:220px; max-height:300px; margin:8px 0 0}
+    .hero{padding-top:16px}
+  }

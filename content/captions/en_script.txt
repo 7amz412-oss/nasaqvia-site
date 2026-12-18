@@ -1,0 +1,26 @@
+It's eleven-oh-four at night, and a buyer messages your agency.
+Most agencies reply the next morning.
+With Nasaqvia, they get an answer within a minute.
+Here's how it works.
+The buyer fills in your inquiry form, in Arabic,
+with their budget, their timing, and what they want to see.
+Within seconds, AI reads the message and sorts it.
+Intent: a viewing. Priority: high. The budget, the language, and a one-line summary.
+Anything unclear or suspicious goes to a person, never to an auto-reply.
+At the same moment, the right agent gets the summary on Telegram,
+before the buyer has even put their phone down.
+The buyer gets an instant reply, in Arabic, from your agency's email,
+with a link to book a call.
+When they book, the lead record updates itself.
+Nobody copies anything by hand.
+And it keeps working, around the clock.
+Polite follow-ups if the buyer goes quiet.
+A report every morning.
+And an alert the moment anything fails.
+Before launch, we tested it on twenty-four sample inquiries,
+in Gulf, Egyptian and Levantine Arabic, English, Russian, and French.
+It classified all twenty-four correctly,
+and sent every spam, phishing, and manipulation attempt to a person.
+It runs on your own accounts, so you own the data.
+AI sorts. Your team decides.
+Nasaqvia. Book a thirty-minute call at nasaqvia dot com.

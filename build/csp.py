@@ -15,7 +15,9 @@ import base64, hashlib, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = pathlib.Path(os.environ.get('NASAQVIA_SITE', ROOT.parent / 'nasaqvia-site')).resolve()
-PAGES = {'index.html': None, 'book.html': 'https://calendar.google.com', 'privacy.html': None, '404.html': None}
+FRAMES = {'book.html': 'https://calendar.google.com'}   # the only page that embeds another site
+# audit WEB-23: every page in the site folder is stamped, so a new page cannot ship without a policy
+PAGES = {p.name: FRAMES.get(p.name) for p in sorted(SITE.glob('*.html'))}
 META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">\n?')
 JS_TYPES = {'', 'text/javascript', 'application/javascript', 'module'}
 
@@ -27,13 +29,14 @@ def _hash(text):
 def inline_blocks(html):
     """(executable inline scripts, inline styles) as written between the tags."""
     scripts = []
-    for attrs, body in re.findall(r'<script\b([^>]*)>(.*?)</script>', html, re.S):
-        if re.search(r'\bsrc\s*=', attrs):
+    # audit WEB-23: tags in any letter case; only an attribute named exactly src (not data-src) makes a script external
+    for attrs, body in re.findall(r'<script\b([^>]*)>(.*?)</script\s*>', html, re.S | re.I):
+        if re.search(r'(?:^|\s)src\s*=', attrs, re.I):
             continue
-        m = re.search(r'\btype\s*=\s*"([^"]*)"', attrs)
+        m = re.search(r'(?:^|\s)type\s*=\s*"([^"]*)"', attrs, re.I)
         if (m.group(1).strip().lower() if m else '') in JS_TYPES:  # JSON-LD and other data blocks never execute
             scripts.append(body)
-    styles = re.findall(r'<style\b[^>]*>(.*?)</style>', html, re.S)
+    styles = re.findall(r'<style\b[^>]*>(.*?)</style\s*>', html, re.S | re.I)
     return scripts, styles
 
 
@@ -42,8 +45,8 @@ def policy(html, frame_src=None):
     parts = [
         "default-src 'none'",
         ' '.join(["script-src 'self'"] + [_hash(s) for s in scripts]),
-        ' '.join(["style-src 'self' https://fonts.googleapis.com"] + [_hash(s) for s in styles]),
-        "font-src https://fonts.gstatic.com",
+        ' '.join(["style-src 'self'"] + [_hash(s) for s in styles]),
+        "font-src 'self'",  # self-hosted since audit WEB-05
         "img-src 'self'",
         "media-src 'self'",
     ]

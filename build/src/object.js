@@ -210,14 +210,39 @@ export function mount(el) {
   if (!reduce) addEventListener('scroll', () => { sy = Math.min(1, scrollY / Math.max(1, innerHeight)); }, { passive: true });
 
   let lastNow = 0, slow = 0, sampled = 0, lowered = false;
+  /* audit WEB-06: the first frames decide whether this device can carry the object at all. If their median is slower
+     than about 25 fps (18 fps under the touch cap), the canvas gives way to the still image for good. */
+  const probe = [], PROBE = 27, LIMIT = coarse ? 55 : 40;
+  let lastDraw = 0;
+  function giveUp() {
+    lost = true;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    el.setAttribute('data-nqv-quality', 'still');
+    fallback();
+    try { renderer.dispose(); renderer.forceContextLoss(); } catch (e) { /* the still is already showing */ }
+  }
   function frame(now) {
     raf = 0;
     if (lost) return;
+    /* touch screens: at most 30 frames a second, to spare the battery */
+    if (coarse && lastDraw && now - lastDraw < 30) { raf = requestAnimationFrame(frame); return; }
+    lastDraw = now;
+    if (lastNow && probe.length < PROBE && !document.hidden) {
+      const gap = now - lastNow;
+      if (gap < 1000) probe.push(gap);               /* longer gaps are pauses (hidden tab, scrolled away), not slowness */
+      if (probe.length === PROBE) {
+        const s = probe.slice(3).sort((a, b) => a - b), median = s[s.length >> 1]; /* the first frames compile shaders */
+        el.setAttribute('data-nqv-frame', median.toFixed(1));
+        /* window.NQV_KEEP_OBJECT: set only by the site's own browser tests, which run WebGL in software */
+        if (median > LIMIT && !window.NQV_KEEP_OBJECT) { giveUp(); return; }
+      }
+    }
     const t = (now - t0) / 1000;
     /* adaptive quality: if frames run slow, drop resolution and the mirror pass */
     if (lastNow && !lowered && !document.hidden) {
       const dt = now - lastNow;
-      if (dt < 250) { sampled++; if (dt > 24) slow++; }
+      if (dt < 250) { sampled++; if (dt > (coarse ? 45 : 24)) slow++; }
       if (sampled >= 90) {
         if (slow / sampled > 0.35) {
           lowered = true;

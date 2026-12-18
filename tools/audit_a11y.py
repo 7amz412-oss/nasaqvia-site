@@ -7,12 +7,9 @@ import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 from qa_common import GL_ARGS, PAGES, ROOT, install_routes, serve
 
-AXE = None
-for cand in [ROOT / 'node_modules/axe-core/axe.min.js', pathlib.Path('/home/claude/devtools/qa/node_modules/axe-core/axe.min.js')]:
-    if cand.exists():
-        AXE = cand.read_text()
-        break
-assert AXE, 'axe-core not installed (npm i)'
+AXE_FILE = ROOT / 'node_modules/axe-core/axe.min.js'   # pinned in package.json (audit WEB-22: nothing from outside the clone)
+assert AXE_FILE.exists(), 'axe-core not installed: run npm ci'
+AXE = AXE_FILE.read_text()
 TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 
 

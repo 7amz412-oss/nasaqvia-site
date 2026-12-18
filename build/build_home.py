@@ -16,7 +16,7 @@ import csp  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIVE = (ROOT / 'content/live-baseline.html').read_text(encoding='utf-8')
-FONTS = 'family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600'
+# fonts: self-hosted in assets/fonts (audit WEB-05; tools/make_fonts.py)
 TELEGRAM = 'https://t.me/hamzasekher007'
 
 # ---------- content, verbatim from the original page ----------
@@ -63,6 +63,16 @@ _NEW_PICK = "var q = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];\n    
 assert _OLD_PICK in LANG_SCRIPT or _NEW_PICK in LANG_SCRIPT, 'the language script changed: review WEB-13 before building'
 if _NEW_PICK not in LANG_SCRIPT:
     LANG_SCRIPT = LANG_SCRIPT.replace(_OLD_PICK, _NEW_PICK)
+# Audit WEB-04: the film's captions follow the film. The track is switched with the source; it is fetched only when the
+# visitor turns captions on, and a caption that was showing keeps showing in the new language.
+_ARIA = "v.setAttribute('aria-label', lang === 'ar' ? 'فيديو تجريبي لنظام نسقفيا' : 'Nasaqvia demo video');"
+_TRACK = ("var tr = v.querySelector('track');\n"
+          "        if (tr && tr.getAttribute('srclang') !== lang) { var showing = tr.track && tr.track.mode === 'showing'; "
+          "tr.setAttribute('src', 'assets/nasaqvia-demo-' + lang + '-v2.vtt'); tr.setAttribute('srclang', lang); "
+          "tr.setAttribute('label', lang === 'ar' ? 'العربية' : 'English'); if (showing && tr.track) tr.track.mode = 'showing'; }")
+assert LANG_SCRIPT.count(_ARIA) == 1, 'the language script changed: review WEB-04 before building'
+if _TRACK not in LANG_SCRIPT:
+    LANG_SCRIPT = LANG_SCRIPT.replace(_ARIA, _ARIA + '\n        ' + _TRACK)
 assert '<path d="M10 9v46M22 9v46M10 9l32 46M22 9l32 46M42 9v46M54 9v46"/>' in LIVE  # the logo, reused unchanged
 
 LOGO = '''<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round">
@@ -90,7 +100,9 @@ EARLY = ("(function(){var d=document.documentElement;"
          "if(self!==top&&/(^|\\.)nasaqvia\\.com$/.test(location.hostname)){d.style.display='none';try{top.location.replace(location.href);}catch(e){}}"
          "var s=null;try{s=localStorage.getItem('nasaqvia-lang');}catch(e){}"
          "if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];if(q)s=q;if(s==='ar'){d.lang='ar';d.dir='rtl';}"
-         "var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');})();")
+         "var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}d.classList.add('js');if(!rm)d.classList.add('motion');"
+         # audit WEB-15: if page.js never runs (blocked, failed), show the still object after a moment
+         "setTimeout(function(){if(!d.classList.contains('pjs'))d.classList.add('nopjs');},4000);})();")
 
 
 def astrolabe():
@@ -180,9 +192,7 @@ def page(version):
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{FONTS}&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <script>{EARLY}</script>
 <style>
 {css}
@@ -265,6 +275,7 @@ def page(version):
           data-src-en="assets/nasaqvia-demo-en-v2.mp4" data-poster-en="assets/nasaqvia-demo-en-v2.jpg"
           data-src-ar="assets/nasaqvia-demo-ar-v2.mp4" data-poster-ar="assets/nasaqvia-demo-ar-v2.jpg"
           aria-label="Nasaqvia demo video">
+          <track kind="captions" src="assets/nasaqvia-demo-en-v2.vtt" srclang="en" label="English">
           <a href="assets/nasaqvia-demo-en-v2.mp4">Download the demo video</a>
         </video>
       </div>
