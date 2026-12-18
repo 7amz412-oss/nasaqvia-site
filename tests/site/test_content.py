@@ -62,6 +62,12 @@ def inventory(browser, url, lang, toggle=False):
     return data
 
 
+# 18/12/2026, approved by the owner: WhatsApp moved to the company's Cloud API number (+972 59 343 0107), which answers by itself.
+NUMBER = {'+970': '+972'}
+moved = lambda link: link.replace('wa.me/970593430107', 'wa.me/972593430107')
+state = lambda st: {**st, 'wa': [moved(x) for x in st.get('wa') or []]} if 'wa' in st else st
+
+
 @pytest.fixture(scope='module')
 def pages(browser, base):
     with serve(ROOT / 'content') as old:
@@ -78,7 +84,8 @@ def test_every_original_text_is_still_on_the_page(pages, lang):
     # text outside the language spans (numbers, addresses): compare word by word, the footer line was re-laid as a column
     words = lambda items: {w for t in items for w in re.split(r'\s+', t) if w and w not in SEPARATORS}
     everything = words(new['texts']['both']) | words(new['texts']['en']) | words(new['texts']['ar'])
-    assert words(old['texts']['both']) <= everything, words(old['texts']['both']) - everything
+    kept = {NUMBER.get(w, w) for w in words(old['texts']['both'])}
+    assert kept <= everything, kept - everything
 
 
 @pytest.mark.parametrize('lang', ['en', 'ar'])
@@ -87,16 +94,17 @@ def test_no_unexpected_text_was_added(pages, lang):
     for bucket in ('en', 'ar'):
         extra = set(new['texts'][bucket]) - {RENAMED[bucket].get(t, t) for t in old['texts'][bucket]} - ADDED[bucket]
         assert not extra, (bucket, extra)
-    old_words = {w for t in old['texts']['both'] for w in t.split()}
+    old_words = {NUMBER.get(w, w) for t in old['texts']['both'] for w in t.split()}
     extra = {t for t in new['texts']['both'] if not set(t.split()) <= old_words} - ADDED['both'] - SEPARATORS
     assert not extra, extra
 
 
 def test_original_links_are_kept(pages):
     old, new = pages['en']
-    missing = set(old['links']) - set(new['links'])
+    old_links = {moved(l) for l in old['links']}
+    missing = old_links - set(new['links'])
     assert not missing, missing
-    added = {l.split(' | ')[0] for l in set(new['links']) - set(old['links'])}
+    added = {l.split(' | ')[0] for l in set(new['links']) - old_links}
     assert added == {'#main', '#watch', '#how', '#principles', '#agencies', 'https://t.me/nasaqvia'}, added
 
 
@@ -110,11 +118,11 @@ def test_head_logo_and_video_are_unchanged(pages):
 @pytest.mark.parametrize('lang', ['en', 'ar'])
 def test_language_behaviour_matches_the_original(browser, base, pages, lang):
     old, new = pages[lang]
-    assert new['state'] == old['state']
+    assert new['state'] == state(old['state'])
     with serve(ROOT / 'content') as old_base:
         a = inventory(browser, old_base + 'live-baseline.html', lang, toggle=True)
     b = inventory(browser, base + 'index.html', lang, toggle=True)
-    assert b['state'] == a['state'] and b['video'] == a['video']
+    assert b['state'] == state(a['state']) and b['video'] == a['video']
     assert a['state']['lang'] != lang
 
 

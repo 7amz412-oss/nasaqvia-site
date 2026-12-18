@@ -182,7 +182,7 @@ def test_external_hosts_are_the_known_ones(site):
 def test_contact_links_are_consistent(site):
     for name in PAGES:
         text = html(site, name)
-        assert set(re.findall(r'href="(https://wa\.me/[^"?]*)', text)) <= {'https://wa.me/970593430107'}
+        assert set(re.findall(r'href="(https://wa\.me/[^"?]*)', text)) <= {'https://wa.me/972593430107'}
         assert set(re.findall(r'href="(https://t\.me/[^"]*)"', text)) == {'https://t.me/nasaqvia?direct'}
         assert set(re.findall(r'href="mailto:([^"?]+)', text)) <= {'hello@nasaqvia.com'}
     assert 'href="https://nasaqvia.app.n8n.cloud/form/lead-intake" target="_blank" rel="noopener"' in html(site, 'index.html')

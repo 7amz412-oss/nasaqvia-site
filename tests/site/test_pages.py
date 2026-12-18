@@ -20,10 +20,10 @@ def test_booking_calendar_follows_the_language(open_page):
     assert p.get_attribute('#sched', 'src') == SCHED + '&hl=ar' and p.title() == 'احجز استشارة مجانية — نسقفيا'
     assert p.evaluate("localStorage.getItem('nasaqvia-lang')") == 'ar'
     wa = p.evaluate("[...new Set([...document.querySelectorAll('.js-wa')].map(a => decodeURIComponent(a.href)))]")
-    assert wa == ['https://wa.me/970593430107?text=مرحبًا نسقفيا، أريد ترتيب موعد للاستشارة.']
+    assert wa == ['https://wa.me/972593430107?text=مرحبًا نسقفيا، أريد ترتيب موعد للاستشارة.']
     p.click('#langBtn')
     wa = p.evaluate("[...new Set([...document.querySelectorAll('.js-wa')].map(a => decodeURIComponent(a.href)))]")
-    assert wa == ["https://wa.me/970593430107?text=Hi Nasaqvia, I'd like to arrange a time for the consultation."]
+    assert wa == ["https://wa.me/972593430107?text=Hi Nasaqvia, I'd like to arrange a time for the consultation."]
     assert s.clean() == CLEAN
 
 
@@ -69,7 +69,7 @@ def test_privacy_policy_says_the_same_in_both_languages(open_page):
     en, ar = shape
     assert en['h1'] == ar['h1'] == 1 and en['h2'] == ar['h2'] == 11
     assert en['p'] == ar['p'] and en['li'] == ar['li'] and en['links'] == ar['links']
-    assert set(en['links']) == {'mailto:hello@nasaqvia.com', 'https://wa.me/970593430107'}
+    assert set(en['links']) == {'mailto:hello@nasaqvia.com', 'https://wa.me/972593430107'}
     text = s.page.inner_text('main > div.en')
     for promise in ['24 months', 'at most two follow-up emails', 'reply STOP', 'within 30 days', 'does not use advertising or tracking cookies', 'not your name, email or phone number']:
         assert promise in text, promise
