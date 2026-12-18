@@ -346,9 +346,11 @@ def test_requests_stay_on_known_hosts_and_nothing_is_stored(open_page):
 def test_floating_contact_links(open_page):
     s = open_page(gl=False)
     links = s.page.evaluate("[...document.querySelectorAll('.floats a')].map(a => [a.className.split(' ')[0], a.getAttribute('href').split('?')[0], a.target, a.rel, a.innerText.trim()])")
-    assert links == [['tg-float', 'https://t.me/hamzasekher007', '_blank', 'noopener', 'Chat on Telegram'],
+    assert links == [['tg-float', 'https://t.me/nasaqvia', '_blank', 'noopener', 'Chat on Telegram'],
                      ['wa-float', 'https://wa.me/970593430107', '_blank', 'noopener', 'Chat on WhatsApp']]
     assert s.page.evaluate("document.querySelector('.floats').tagName") == 'ASIDE'
+    # the company channel's direct-messages chat, not a personal account
+    assert s.page.evaluate("document.querySelector('.tg-float').getAttribute('href')") == 'https://t.me/nasaqvia?direct'
 
 
 def test_footer_year_is_current(open_page):

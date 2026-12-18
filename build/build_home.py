@@ -17,7 +17,7 @@ import csp  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LIVE = (ROOT / 'content/live-baseline.html').read_text(encoding='utf-8')
 # fonts: self-hosted in assets/fonts (audit WEB-05; tools/make_fonts.py)
-TELEGRAM = 'https://t.me/hamzasekher007'
+TELEGRAM = 'https://t.me/nasaqvia?direct'
 
 # ---------- content, verbatim from the original page ----------
 _pairs = re.findall(r'<span class="en">(.*?)</span>\s*<span class="ar">(.*?)</span>', LIVE, re.S)
