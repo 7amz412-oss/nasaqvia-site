@@ -97,7 +97,7 @@ def test_original_links_are_kept(pages):
     missing = set(old['links']) - set(new['links'])
     assert not missing, missing
     added = {l.split(' | ')[0] for l in set(new['links']) - set(old['links'])}
-    assert added == {'#main', '#watch', '#how', '#principles', '#agencies', 'https://t.me/hamzasekher007'}, added
+    assert added == {'#main', '#watch', '#how', '#principles', '#agencies', 'https://t.me/nasaqvia'}, added
 
 
 def test_head_logo_and_video_are_unchanged(pages):
