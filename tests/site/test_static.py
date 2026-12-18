@@ -11,7 +11,6 @@ INDEXABLE = {'index.html': 'https://nasaqvia.com/', 'book.html': 'https://nasaqv
 TEXT_EXT = {'.html', '.js', '.css', '.txt', '.xml', '.svg', '.md', '.json', ''}
 EXTERNAL_HOSTS = {  # every host the site may link to or load from
     'nasaqvia.com', 'wa.me', 't.me', 'nasaqvia.app.n8n.cloud', 'calendar.google.com',
-    'fonts.googleapis.com', 'fonts.gstatic.com',
     'schema.org', 'www.w3.org', 'www.sitemaps.org',  # the last three are namespace identifiers, never requested
 }
 SECRET_PATTERNS = {
@@ -64,7 +63,7 @@ def test_no_secrets_in_git_history(site):
 
 
 def test_only_expected_file_types_are_published(site):
-    allowed = {'.html', '.js', '.css', '.txt', '.xml', '.svg', '.ico', '.png', '.jpg', '.webp', '.mp4', '.md', ''}
+    allowed = {'.html', '.js', '.css', '.txt', '.xml', '.svg', '.ico', '.png', '.jpg', '.webp', '.mp4', '.vtt', '.woff2', '.md', ''}
     # the site-check workflow lives on main so that GitHub runs it; it holds no secret and the repository is public anyway
     odd = [str(f.relative_to(site)) for f in site_files(site) if f.suffix.lower() not in allowed
            and not (f.suffix.lower() == '.yml' and f.relative_to(site).parts[:2] == ('.github', 'workflows'))]
@@ -279,3 +278,12 @@ def test_bundles_carry_their_licence_notices(site):
     obj = (site / 'assets/sovereign/object.js').read_text(); lenis = (site / 'assets/sovereign/lenis.js').read_text()
     assert 'Three.js Authors' in obj and 'SPDX-License-Identifier: MIT' in obj
     assert lenis.startswith('/*! Lenis') and 'MIT License' in lenis
+
+
+def test_policy_stamper_edge_cases():
+    """Audit WEB-23: upper-case tags are hashed, data-src does not make a script external, data blocks are skipped."""
+    import csp
+    scripts, styles = csp.inline_blocks('<SCRIPT data-src="x">a()</SCRIPT><script src="y"></script><Style>b{}</STYLE>'
+                                        '<script type="application/ld+json">{}</script>')
+    assert scripts == ['a()'] and styles == ['b{}']
+    assert set(csp.PAGES) >= {'index.html', 'book.html', 'privacy.html', '404.html'} and csp.PAGES['book.html']

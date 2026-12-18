@@ -1,5 +1,5 @@
 """Shared fixtures. The suite is hermetic: it serves the site folder on localhost, stubs the
-three third-party hosts the pages use (Google Fonts, Google Calendar) and blocks everything else."""
+one third-party host the pages use (Google Calendar, on the booking page) and blocks everything else."""
 import pathlib, sys
 
 import pytest
@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'build'))
 from qa_common import GL_ARGS, SITE, install_routes, serve  # noqa: E402
 
 VIEWPORTS = [(360, 740), (390, 844), (414, 896), (768, 1024), (834, 1194), (1024, 768), (1180, 820), (1280, 800), (1440, 900), (1920, 1080)]
-ALLOWED_HOSTS = {'127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com', 'calendar.google.com'}
+ALLOWED_HOSTS = {'127.0.0.1', 'calendar.google.com'}
 
 CSP_SPY = """
 window.__csp = [];
@@ -90,7 +90,7 @@ def browser_nogl(pw):
 def open_page(browser, base):
     made = []
 
-    def _open(path='index.html', lang='en', viewport=(1440, 900), mobile=False, gl=True, wait=900, on=None, **ctx_kw):
+    def _open(path='index.html', lang='en', viewport=(1440, 900), mobile=False, gl=True, wait=900, on=None, init=None, **ctx_kw):
         kw = dict(viewport={'width': viewport[0], 'height': viewport[1]})
         if mobile:
             kw.update(is_mobile=True, has_touch=True, device_scale_factor=2)
@@ -98,6 +98,8 @@ def open_page(browser, base):
         ctx = (on or browser).new_context(**kw)
         install_routes(ctx, lang, desktop_tier=not mobile)
         ctx.add_init_script(CSP_SPY)
+        if init:
+            ctx.add_init_script(init)
         if not gl:  # skip the heavy WebGL bundle: the page must fall back to the still image
             ctx.route('**/object.js*', lambda r: r.abort())
         page = ctx.new_page()

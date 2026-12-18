@@ -37,7 +37,9 @@ INVENTORY = r"""
 ADDED = {
     'en': {'Watch', 'Process', 'Live demo', 'How we work', 'Agencies', 'Menu', 'Skip to content', 'Chat on Telegram'},
     'ar': {'شاهد', 'المسار', 'التجربة', 'طريقة عملنا', 'الوكالات', 'القائمة', 'انتقل إلى المحتوى', 'تواصل معنا على تيليغرام'},
-    'both': {'English', 'العربية', '01', '/ 07', 'Download the demo video'},
+    'both': {'English', 'العربية', '01', '/ 07', 'Download the demo video',
+             # interface words the diagram script writes in the page language (audit WEB-20)
+             'Stop the tour', 'Use the arrow keys to move between the steps.', 'إيقاف الجولة', 'استخدم الأسهم للتنقل بين الخطوات.'},
 }
 SEPARATORS = {'·', '©', '© ', '·'}
 # Texts the owner approved changing (claims register BIZ-02): the page must carry the new wording and none of the old.

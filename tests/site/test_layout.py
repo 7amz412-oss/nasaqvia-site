@@ -57,7 +57,11 @@ def test_floating_buttons_step_aside_for_the_video_controls(open_page, viewport,
     # put the film's control bar exactly where the buttons live
     s.jump(p.evaluate("(() => { const r = document.querySelector('.player').getBoundingClientRect(); return Math.round(scrollY + r.bottom - innerHeight + 30); })()"))
     p.wait_for_timeout(700)
-    assert p.evaluate(shown) == ['hidden:0', 'hidden:0'], 'the buttons leave the control bar free'
+    # either the buttons step aside, or (round buttons, proposal WEB-18) they sit clear of the film entirely
+    clear = p.evaluate("""(() => { const v = document.querySelector('.player').getBoundingClientRect();
+        return [...document.querySelectorAll('.floats a')].every(a => { const f = a.getBoundingClientRect();
+            return getComputedStyle(a).visibility === 'hidden' || f.right <= v.left || f.left >= v.right || f.bottom <= v.bottom - 84 || f.top >= v.bottom; }); })()""")
+    assert clear, 'the buttons leave the control bar free'
     assert p.evaluate("(() => { const v = document.getElementById('demoVideo').getBoundingClientRect(); const x = document.documentElement.dir === 'rtl' ? v.left + 40 : v.right - 40; const h = document.elementFromPoint(x, v.bottom - 20); return h && h.id; })()") == 'demoVideo'
     s.jump(0)
     p.wait_for_timeout(700)

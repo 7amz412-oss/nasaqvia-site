@@ -240,7 +240,7 @@ def test_entrances_never_leave_content_hidden(open_page):
 # ---------- the hero object ----------
 @pytest.mark.slow
 def test_webgl_object_loads_after_first_paint(open_page):
-    s = open_page(wait=5500)
+    s = open_page(wait=5500, init='window.NQV_KEEP_OBJECT = true')
     p = s.page
     assert 'object.js' not in (p.content().split('</head>')[1].split('<script src')[0]), 'not a static script tag'
     hero = p.evaluate("""() => ({cls: document.querySelector('[data-nqv-object]').className, canvas: document.querySelectorAll('.hero-object canvas').length,
@@ -253,7 +253,7 @@ def test_webgl_object_loads_after_first_paint(open_page):
 
 @pytest.mark.slow
 def test_lost_gpu_context_falls_back_to_the_still(open_page):
-    s = open_page(wait=5000)
+    s = open_page(wait=5000, init='window.NQV_KEEP_OBJECT = true')
     p = s.page
     p.evaluate("(() => { const c = document.querySelector('.hero-object canvas'); const gl = c.getContext('webgl2') || c.getContext('webgl'); gl.getExtension('WEBGL_lose_context').loseContext(); })()")
     p.wait_for_timeout(700)
@@ -382,3 +382,40 @@ def test_lang_in_the_address_decides_the_language(open_page, page):
     assert s.clean() == CLEAN
     s = open_page(path=page + '?lang=en', lang='ar', gl=False)
     assert s.page.evaluate('[document.documentElement.lang, document.documentElement.dir]') == ['en', 'ltr']
+
+
+# ---------- captions (audit WEB-04) ----------
+TRACK = "(() => { const t = document.querySelector('#demoVideo track'); return [t.kind, t.getAttribute('src'), t.srclang, t.label, t.track.mode]; })()"
+
+
+def test_film_has_captions_in_the_page_language(open_page):
+    s = open_page(gl=False)
+    assert s.page.evaluate(TRACK) == ['captions', 'assets/nasaqvia-demo-en-v2.vtt', 'en', 'English', 'disabled']
+    s.page.evaluate("document.querySelector('#demoVideo track').track.mode = 'showing'")
+    s.page.click('#langBtn')
+    assert s.page.evaluate(TRACK) == ['captions', 'assets/nasaqvia-demo-ar-v2.vtt', 'ar', 'العربية', 'showing']
+    for _ in range(40):
+        if s.page.evaluate("document.querySelector('#demoVideo track').readyState") == 2:
+            break
+        s.page.wait_for_timeout(125)
+    first = s.page.evaluate("document.querySelector('#demoVideo track').track.cues[0].text")
+    assert first.startswith('الساعة الحادية عشرة')
+    s.page.click('#langBtn')
+    assert s.page.evaluate(TRACK) == ['captions', 'assets/nasaqvia-demo-en-v2.vtt', 'en', 'English', 'showing']
+    assert not [u for u in s.requests if '.mp4' in u], 'turning captions on must not fetch the film'
+    assert s.clean() == CLEAN
+
+
+@pytest.mark.parametrize('lang', ['en', 'ar'])
+def test_caption_files_cover_the_whole_voice_over(site, lang):
+    import re
+    text = (site / 'assets' / f'nasaqvia-demo-{lang}-v2.vtt').read_text(encoding='utf-8')
+    assert text.startswith('WEBVTT\n')
+    times = re.findall(r'^(\d\d):(\d\d):(\d\d)\.(\d{3}) --> (\d\d):(\d\d):(\d\d)\.(\d{3})$', text, re.M)
+    secs = [(int(h) * 3600 + int(m) * 60 + int(x) + int(ms) / 1000, int(h2) * 3600 + int(m2) * 60 + int(x2) + int(ms2) / 1000)
+            for h, m, x, ms, h2, m2, x2, ms2 in times]
+    assert len(secs) == 26
+    assert all(a < b for a, b in secs) and all(b <= c for (_, b), (c, _) in zip(secs, secs[1:]))
+    assert secs[-1][1] <= {'en': 96.87, 'ar': 119.33}[lang]
+    claim = {'en': 'twenty-four sample inquiries', 'ar': 'استفسارًا تجريبيًا'}[lang]
+    assert claim in text, 'the captions say what the film now says (BIZ-02 claim 6)'
