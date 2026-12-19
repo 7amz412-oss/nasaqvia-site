@@ -67,11 +67,12 @@ def test_privacy_policy_says_the_same_in_both_languages(open_page):
         return {h1: d.querySelectorAll('h1').length, h2: d.querySelectorAll('h2').length, p: d.querySelectorAll('p').length, li: d.querySelectorAll('li').length,
           links: [...d.querySelectorAll('a')].map(a => a.getAttribute('href')), strong: d.querySelectorAll('strong').length}; })""")
     en, ar = shape
-    assert en['h1'] == ar['h1'] == 1 and en['h2'] == ar['h2'] == 11
+    assert en['h1'] == ar['h1'] == 1 and en['h2'] == ar['h2'] == 12
     assert en['p'] == ar['p'] and en['li'] == ar['li'] and en['links'] == ar['links']
     assert set(en['links']) == {'mailto:hello@nasaqvia.com', 'https://wa.me/972593430107'}
     text = s.page.inner_text('main > div.en')
-    for promise in ['24 months', 'at most two follow-up emails', 'reply STOP', 'within 30 days', 'does not use advertising or tracking cookies', 'not your name, email or phone number']:
+    for promise in ['24 months', 'at most two follow-up emails', 'reply STOP', 'within 30 days', 'does not use advertising or tracking cookies', 'not your name, email or phone number',
+                    'Automatic replies on WhatsApp and Telegram', 'not your name or phone number', 'last ten messages for 30 days']:
         assert promise in text, promise
     dates = s.page.evaluate("[...document.querySelectorAll('.meta')].map(m => m.textContent)")
     assert re.fullmatch(r'Last updated: \d{1,2} \w+ 20\d\d', dates[0]) and dates[1].startswith('آخر تحديث: ')
