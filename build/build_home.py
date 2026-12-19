@@ -45,6 +45,10 @@ def _one(pattern, flags=0):
 
 TITLE = _one(r'<title>(.*?)</title>')
 DESCRIPTION = _one(r'<meta name="description" content="(.*?)">')
+# Global positioning (owner, 19/12/2026): Nasaqvia serves real-estate teams in every country, not only the UAE.
+GLOBAL_OLD, GLOBAL_NEW = 'real-estate teams in the UAE:', 'real-estate teams worldwide:'
+assert DESCRIPTION.count(GLOBAL_OLD) == 1, 'the description changed: review the global wording before building'
+DESCRIPTION = DESCRIPTION.replace(GLOBAL_OLD, GLOBAL_NEW)
 OG_TITLE = _one(r'<meta property="og:title" content="(.*?)">')
 OG_DESCRIPTION = _one(r'<meta property="og:description" content="(.*?)">')
 BUBBLE = _one(r'<p dir="rtl" lang="ar">(.*?)</p>')
@@ -151,7 +155,7 @@ def structured_data():
         '@context': 'https://schema.org', '@type': 'Organization', 'name': 'Nasaqvia', 'url': 'https://nasaqvia.com/',
         'logo': 'https://nasaqvia.com/assets/apple-touch-icon.png', 'image': 'https://nasaqvia.com/assets/og-image.jpg',
         'description': DESCRIPTION.replace('&#39;', "'").replace('&amp;', '&'), 'email': 'hello@nasaqvia.com',
-        'areaServed': {'@type': 'Country', 'name': 'United Arab Emirates'},
+        'areaServed': 'Worldwide',
         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'hello@nasaqvia.com',
                          'url': 'https://nasaqvia.com/book.html', 'availableLanguage': ['English', 'Arabic']},
     }
@@ -188,6 +192,8 @@ def page(version):
 <meta property="og:url" content="https://nasaqvia.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nasaqvia">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:image" content="https://nasaqvia.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

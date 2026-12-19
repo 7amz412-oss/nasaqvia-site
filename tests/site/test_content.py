@@ -108,9 +108,13 @@ def test_original_links_are_kept(pages):
     assert added == {'#main', '#watch', '#how', '#principles', '#agencies', 'https://t.me/nasaqvia'}, added
 
 
+# 19/12/2026, owner: Nasaqvia serves real-estate teams in every country. The description says "worldwide" instead of "in the UAE".
+GLOBAL = lambda head: {**head, 'description': head['description'].replace('real-estate teams in the UAE:', 'real-estate teams worldwide:')}
+
+
 def test_head_logo_and_video_are_unchanged(pages):
     old, new = pages['en']
-    assert new['head'] == old['head']
+    assert new['head'] == GLOBAL(old['head']) and 'UAE' not in new['head']['description']
     assert new['logo'] == old['logo']
     assert new['video'] == old['video']
 
@@ -133,4 +137,4 @@ def test_approved_text_changes_are_applied_and_nothing_else_changed(pages, lang)
         for before, after in RENAMED[bucket].items():
             assert before in old['texts'][bucket], ('the approved change names a text the original page did not have', before)
             assert after in new['texts'][bucket] and before not in new['texts'][bucket], (bucket, before)
-    assert len(CHANGES) == 5
+    assert len(CHANGES) == 6

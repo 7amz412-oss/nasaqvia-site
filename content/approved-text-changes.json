@@ -36,6 +36,14 @@
       "ar_before": "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا على واتساب، مع الملخص ورقم الهاتف. ويعمل تيليغرام أيضًا، ويتولى التنبيه احتياطيًا إذا تعطّل واتساب.",
       "en_after": "Hot leads reach the right agent straight away, with the summary and phone number: on WhatsApp where your account supports it, otherwise on Telegram, with email as a last resort.",
       "ar_after": "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا مع الملخص ورقم الهاتف: على واتساب إن كان حسابكم يدعمه، وإلا على تيليغرام، والبريد كخيار أخير."
+    },
+    {
+      "pair": 3,
+      "en_before": "We build lead systems for real-estate teams in the UAE. AI reads each inquiry, replies to the customer in their language, alerts the right agent and follows up until they book a viewing.",
+      "ar_before": "نبني أنظمة استقبال العملاء لفرق العقارات في الإمارات. يقرأ الذكاء الاصطناعي كل استفسار، ويرد على العميل بلغته، وينبّه الوكيل المناسب، ويتابع حتى يحجز العميل موعد المعاينة.",
+      "en_after": "We build lead systems for real-estate teams worldwide. AI reads each inquiry, replies to the customer in their language, alerts the right agent and follows up until they book a viewing.",
+      "ar_after": "نبني أنظمة استقبال العملاء لفرق العقارات حول العالم. يقرأ الذكاء الاصطناعي كل استفسار، ويرد على العميل بلغته، وينبّه الوكيل المناسب، ويتابع حتى يحجز العميل موعد المعاينة.",
+      "why": "Global positioning (owner, 19/12/2026: Nasaqvia serves every country, not only the UAE). PREVIEW: not approved for publishing yet."
     }
   ]
 }

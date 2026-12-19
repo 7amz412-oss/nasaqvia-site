@@ -211,6 +211,17 @@ def test_structured_data_is_valid_and_truthful(site):
     assert data['@type'] == 'Organization' and data['name'] == 'Nasaqvia' and data['url'] == 'https://nasaqvia.com/'
     assert data['email'] == 'hello@nasaqvia.com'
     assert not {'aggregateRating', 'review', 'address', 'telephone'} & set(data), 'only facts that are on the site'
+    assert data['areaServed'] == 'Worldwide' and 'UAE' not in data['description']  # global positioning, 19/12/2026
+
+
+def test_positioning_is_global(site):
+    """19/12/2026, owner: Nasaqvia serves every country. No page limits the service to one country. (The demo card and film
+    still show one example buyer in Dubai Marina: an example, not a limit.)"""
+    for name in PAGES:
+        text = html(site, name)
+        for word in ('in the UAE', 'United Arab Emirates', 'في الإمارات'):
+            assert word not in text, (name, word)
+    assert 'real-estate teams worldwide' in html(site, 'index.html') and 'لفرق العقارات حول العالم' in html(site, 'index.html')
 
 
 def test_images_and_icons(site):
