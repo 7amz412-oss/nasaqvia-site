@@ -9,7 +9,7 @@
 }
 html[lang="ar"]{--f:"IBM Plex Sans Arabic","Schibsted Grotesk",Arial,sans-serif}
 *{box-sizing:border-box}
-html{background:var(--obsidian); scroll-behavior:smooth; scroll-padding-top:calc(var(--top) + 12px)}
+html{background:var(--obsidian); scroll-padding-top:calc(var(--top) + 12px)}  /* no smooth scrolling: keyboard focus lands on screen at once (WCAG 2.4.11), 19/12/2026 */
 body{margin:0; padding-top:var(--top); background:var(--obsidian); color:var(--ink-2); font:400 17px/1.65 var(--f); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:clip}
 html[lang="ar"] body{font-size:17.5px; line-height:1.9}
 html[lang="en"] .ar, html[lang="ar"] .en{display:none !important}
