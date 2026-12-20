@@ -9,6 +9,8 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
+// '../' on the Arabic documents under /ar/ (audit WEB-13): the assets and the English pages are one level up
+const ROOT = H.dataset.root === '../' ? '../' : '';
 let stopTour = () => {};
 let tourActive = () => false;
 
@@ -24,11 +26,11 @@ function setV(l) {
   if (!vidNear) return;
   const playing = vid.currentTime > 0 && !vid.paused;
   vid.pause();
-  vid.poster = 'assets/nasaqvia-demo-' + l + '-v2.jpg';
-  vid.src = 'assets/nasaqvia-demo-' + l + '-v2.mp4';
+  vid.poster = ROOT + 'assets/nasaqvia-demo-' + l + '-v2.jpg';
+  vid.src = ROOT + 'assets/nasaqvia-demo-' + l + '-v2.mp4';
   vid.querySelectorAll('track').forEach(x => x.remove());
   const tr = D.createElement('track');
-  tr.kind = 'captions'; tr.src = 'assets/nasaqvia-demo-' + l + '-v2.vtt'; tr.srclang = l;
+  tr.kind = 'captions'; tr.src = ROOT + 'assets/nasaqvia-demo-' + l + '-v2.vtt'; tr.srclang = l;
   tr.label = l === 'ar' ? 'العربية' : 'English';
   vid.append(tr);
   if (playing) vid.play().catch(() => {});
@@ -45,7 +47,7 @@ function setLang(l, save) {
   if (H.lang !== l) H.lang = l;
   if (H.dir !== dir) H.dir = dir;
   if (save) store.set('nasaqvia-lang', l);
-  const book = 'book.html' + (l === 'ar' ? '?lang=ar' : '');
+  const book = 'book.html' + (l === 'ar' && !ROOT ? '?lang=ar' : '');   // in ar/ the booking page is Arabic already
   $$('a.bk').forEach(a => { if (a.getAttribute('href') !== book) a.setAttribute('href', book); });
   // screen-reader labels follow the language
   $$('[data-ar-label]').forEach(e => {
@@ -69,8 +71,14 @@ function setLang(l, save) {
   const wa = 'https://wa.me/972593430107?text=' + encodeURIComponent(waText);
   $$('.js-wa').forEach(a => { if (a.getAttribute('href') !== wa) a.setAttribute('href', wa); });
 }
-setLang(H.lang === 'ar' ? 'ar' : 'en', false);
+// an Arabic document counts as the visitor's choice, so the English pages, the privacy page and a later visit follow it
+setLang(H.lang === 'ar' ? 'ar' : 'en', !!ROOT);
 $('#langBtn').addEventListener('click', () => {
+  if (ROOT) {   // the Arabic document: English is the same page one level up
+    store.set('nasaqvia-lang', 'en');
+    location.href = ROOT + (sched ? 'book.html' : '') + '?lang=en' + location.hash;
+    return;
+  }
   const was = tourActive();
   setLang(H.lang === 'ar' ? 'en' : 'ar', true);
   if (was) stopTour();

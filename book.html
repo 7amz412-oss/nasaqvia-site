@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ec0YRidhTtVQIg5oeuhzL5DoyWARTLa/OwmTDK3yni4='; style-src 'self' 'sha256-Z9yTK0PCL8R5ofMtDqZoYGq0xB392w93TEbB4gJMNMs='; font-src 'self'; img-src 'self'; media-src 'self'; frame-src https://calendar.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fbQVWMZr7A85d2Ax3PJgUtR8K4D2ZfiJ3ylUvXtqL0w='; style-src 'self' 'sha256-Z9yTK0PCL8R5ofMtDqZoYGq0xB392w93TEbB4gJMNMs='; font-src 'self'; img-src 'self'; media-src 'self'; frame-src https://calendar.google.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a free consultation — Nasaqvia</title>
@@ -13,11 +13,16 @@
 <meta name="theme-color" content="#090c10">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nasaqvia">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:image" content="https://nasaqvia.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nasaqvia.com/book.html">
+<link rel="alternate" hreflang="en" href="https://nasaqvia.com/book.html">
+<link rel="alternate" hreflang="ar" href="https://nasaqvia.com/ar/book.html">
+<link rel="alternate" hreflang="x-default" href="https://nasaqvia.com/book.html">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,7 +34,7 @@
   try{s=localStorage.getItem('nasaqvia-lang')}catch(e){}
   var q=(location.search.match(/[?&]lang=(ar|en)/)||[])[1];
   if(q)s=q;else if(!s&&(navigator.language||'').slice(0,2)==='ar')s='ar';
-  if(s==='ar'){d.lang='ar';d.dir='rtl';var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2';document.head.appendChild(l)}
+  if(s==='ar'||d.lang==='ar'){d.lang='ar';d.dir='rtl';var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href='assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2';document.head.appendChild(l)}
   addEventListener('load',function(){requestAnimationFrame(function(){setTimeout(function(){d.classList.add('fa')},350)})});
   var rm=false;
   try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
@@ -663,6 +668,6 @@ body{background:#fff!important;color:#111!important;padding-top:0!important}
   <button type="button" id="pSpd"><span id="pSpv">1×</span><span class="sr"><span class="en"> build speed</span><span class="ar"> سرعة البناء</span></span></button>
 </aside>
 
-<script src="assets/site/site.js?v=1aeea4114f" integrity="sha384-52lRXX8KR771nz1FKu5JnpqQ7l+wgQdoMdKv6rLxl3AFNciaTMDQczGst0/OUE16" defer></script>
+<script src="assets/site/site.js?v=4d494ff6d4" integrity="sha384-14oJdNvzwucVec/xU1wCc+hBGbEIDQBHRWYW9Jb+bF/Blp6w7zO2TN2vmLprWFc3" defer></script>
 </body>
 </html>
