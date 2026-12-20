@@ -1,0 +1,837 @@
+{
+ "approved": "2026-12-20, by the owner in chat (\"تمام انشر بشكل رسمي\")",
+ "pages": {
+  "index.html": [
+   [
+    "Skip to content",
+    "انتقل إلى المحتوى"
+   ],
+   [
+    "Watch",
+    "شاهد"
+   ],
+   [
+    "Process",
+    "المسار"
+   ],
+   [
+    "Live demo",
+    "التجربة"
+   ],
+   [
+    "How we work",
+    "طريقة عملنا"
+   ],
+   [
+    "Agencies",
+    "الوكالات"
+   ],
+   [
+    "العربية",
+    "English"
+   ],
+   [
+    "Book a call",
+    "احجز مكالمة"
+   ],
+   [
+    "Menu",
+    "القائمة"
+   ],
+   [
+    "AI &amp; automation agency<b>Real estate · Worldwide</b>",
+    "وكالة ذكاء اصطناعي وأتمتة<b>العقارات · حول العالم</b>"
+   ],
+   [
+    "Booking 30-minute calls, in your time zone",
+    "نستقبل حجوزات مكالمات 30 دقيقة بتوقيتك"
+   ],
+   [
+    "Hello, we are",
+    "أهلًا، نحن"
+   ],
+   [
+    "AI lead systems<br>&amp; automation",
+    "أنظمة استقبال العملاء<br>والأتمتة بالذكاء الاصطناعي"
+   ],
+   [
+    "<strong>Every property inquiry, answered and sorted in under a minute.</strong> AI reads it, replies to the customer in their language, alerts the right agent and follows up until they book a viewing.",
+    "<strong>كل استفسار عقاري، يُرَدّ عليه ويُرتَّب في أقل من دقيقة.</strong> يقرأه الذكاء الاصطناعي، ويرد على العميل بلغته، وينبّه الوكيل المناسب، ويتابع حتى يحجز موعد المعاينة."
+   ],
+   [
+    "Try the live demo",
+    "جرّب النظام بنفسك"
+   ],
+   [
+    "Remote · real-estate teams worldwide",
+    "عن بُعد · لفرق العقارات حول العالم"
+   ],
+   [
+    "Every repeated step.<br>One workflow.",
+    "كل خطوة متكررة.<br>مسار واحد."
+   ],
+   [
+    "steps on every inquiry",
+    "خطوات لكل استفسار"
+   ],
+   [
+    "See one inquiry from the inside",
+    "شاهد استفسارًا من الداخل"
+   ],
+   [
+    "Agent / WhatsApp",
+    "الوكيل / واتساب"
+   ],
+   [
+    "The system / 7 steps",
+    "النظام / 7 خطوات"
+   ],
+   [
+    "The path",
+    "المسار"
+   ],
+   [
+    "What happens to each inquiry",
+    "ماذا يحدث لكل استفسار"
+   ],
+   [
+    "The same path, every time, whether it arrives at 3 pm or 3 am.",
+    "المسار نفسه في كل مرة، سواء وصل الاستفسار الساعة 3 عصرًا أو 3 فجرًا."
+   ],
+   [
+    "Try the live demo",
+    "جرّب النظام بنفسك"
+   ],
+   [
+    "All",
+    "الكل"
+   ],
+   [
+    "AI",
+    "الذكاء الاصطناعي"
+   ],
+   [
+    "Your team",
+    "فريقك"
+   ],
+   [
+    "Customer",
+    "العميل"
+   ],
+   [
+    "Data",
+    "البيانات"
+   ],
+   [
+    "Search the steps",
+    "ابحث في الخطوات"
+   ],
+   [
+    "Website form",
+    "نموذج الموقع"
+   ],
+   [
+    "Portal email",
+    "إيميل البوابة"
+   ],
+   [
+    "One inbox",
+    "مكان واحد"
+   ],
+   [
+    "Captured",
+    "الاستقبال"
+   ],
+   [
+    "Data",
+    "البيانات"
+   ],
+   [
+    "From your website form, every inquiry lands in one place. Portal emails can be added for your team.",
+    "من نموذج موقعك تصل كل الاستفسارات إلى مكان واحد، ويمكن إضافة إيميلات البوابات العقارية لفريقك."
+   ],
+   [
+    "Intent",
+    "النية"
+   ],
+   [
+    "Viewing",
+    "معاينة"
+   ],
+   [
+    "Priority",
+    "الأولوية"
+   ],
+   [
+    "High",
+    "عالية"
+   ],
+   [
+    "Language",
+    "اللغة"
+   ],
+   [
+    "Arabic",
+    "العربية"
+   ],
+   [
+    "Read by AI",
+    "القراءة بالذكاء الاصطناعي"
+   ],
+   [
+    "AI",
+    "الذكاء الاصطناعي"
+   ],
+   [
+    "Intent, priority and a one-line summary. Unclear or suspicious messages go to a person, never to an automatic reply.",
+    "النية والأولوية وملخص من سطر واحد. الرسائل غير الواضحة أو المشبوهة تذهب إلى شخص من فريقك، ولا يُرسل لها رد آلي."
+   ],
+   [
+    "Intent",
+    "النية"
+   ],
+   [
+    "Status",
+    "الحالة"
+   ],
+   [
+    "Viewing",
+    "معاينة"
+   ],
+   [
+    "New",
+    "جديد"
+   ],
+   [
+    "Viewing",
+    "معاينة"
+   ],
+   [
+    "Repeat of #1",
+    "متكرر من #1"
+   ],
+   [
+    "Question",
+    "استفسار"
+   ],
+   [
+    "New",
+    "جديد"
+   ],
+   [
+    "Saved first",
+    "الحفظ أولًا"
+   ],
+   [
+    "Data",
+    "البيانات"
+   ],
+   [
+    "Into one table, before anything else happens. A repeat inquiry is kept as its own entry, linked to the first by the address and marked as a repeat. Your CRM can be connected for your team.",
+    "في جدول واحد، قبل أي خطوة أخرى. الاستفسار المتكرر يُحفظ كسجل مستقل مرتبط بالأول عن طريق البريد ومعلَّم كمتكرر. ويمكن ربط نظام إدارة العملاء لديكم."
+   ],
+   [
+    "Hot lead · Dubai Marina",
+    "عميل جاهز · دبي مارينا"
+   ],
+   [
+    "2-bed · cash buyer · AED 1.5M",
+    "غرفتان · شراء كاش · 1.5 مليون درهم"
+   ],
+   [
+    "WhatsApp → Telegram → Email",
+    "واتساب ← تيليغرام ← البريد"
+   ],
+   [
+    "Agent alerted",
+    "تنبيه الوكيل"
+   ],
+   [
+    "Your team",
+    "فريقك"
+   ],
+   [
+    "Hot leads reach the right agent straight away, with the summary and phone number: on WhatsApp where your account supports it, otherwise on Telegram, with email as a last resort.",
+    "العملاء الجاهزون يصلون إلى الوكيل المناسب فورًا مع الملخص ورقم الهاتف: على واتساب إن كان حسابكم يدعمه، وإلا على تيليغرام، والبريد كخيار أخير."
+   ],
+   [
+    "Customer answered",
+    "الرد على العميل"
+   ],
+   [
+    "Customer",
+    "العميل"
+   ],
+   [
+    "A reply in their language with your booking link, before a competitor calls them.",
+    "رد بلغته مع رابط الحجز، قبل أن يتصل به منافسك."
+   ],
+   [
+    "Reply sent",
+    "أُرسل الرد"
+   ],
+   [
+    "Follow-up 1",
+    "متابعة 1"
+   ],
+   [
+    "if quiet",
+    "إن لم يرد"
+   ],
+   [
+    "Follow-up 2",
+    "متابعة 2"
+   ],
+   [
+    "Stops on reply",
+    "تتوقف عند الرد"
+   ],
+   [
+    "Followed up",
+    "المتابعة"
+   ],
+   [
+    "Customer",
+    "العميل"
+   ],
+   [
+    "Two polite follow-ups if they go quiet. It stops the moment they reply or ask you to stop.",
+    "رسالتا متابعة لطيفتان إذا لم يرد العميل، وتتوقف فور رده أو طلبه التوقف."
+   ],
+   [
+    "Morning report",
+    "تقرير الصباح"
+   ],
+   [
+    "New leads",
+    "العملاء الجدد"
+   ],
+   [
+    "Bookings",
+    "الحجوزات"
+   ],
+   [
+    "Replies",
+    "الردود"
+   ],
+   [
+    "Anything that failed",
+    "أي خطأ حصل"
+   ],
+   [
+    "In your time zone",
+    "بتوقيتك"
+   ],
+   [
+    "Reported",
+    "التقرير"
+   ],
+   [
+    "Your team",
+    "فريقك"
+   ],
+   [
+    "A summary every morning: new leads, bookings, replies, and anything that failed.",
+    "ملخص كل صباح: العملاء الجدد والحجوزات والردود وأي خطأ حصل."
+   ],
+   [
+    "No step matches that search.",
+    "لا توجد خطوة تطابق البحث."
+   ],
+   [
+    "Under the hood",
+    "من الداخل"
+   ],
+   [
+    "From draft.<br><em>To live.</em>",
+    "من المسودة.<br><em>إلى التشغيل.</em>"
+   ],
+   [
+    "One screen, every decision. Drag to watch the draft in grey boxes turn into what runs on every inquiry.",
+    "شاشة واحدة، وكل القرارات فيها. اسحب لترى المسودة بالمربعات الرمادية تتحوّل إلى ما يعمل على كل استفسار."
+   ],
+   [
+    "Lead intake · AI reply · Agent alert",
+    "استقبال العميل · رد بالذكاء الاصطناعي · تنبيه الوكيل"
+   ],
+   [
+    "Inquiry · 11:04 pm",
+    "استفسار · 11:04 مساءً"
+   ],
+   [
+    "Live",
+    "مباشر"
+   ],
+   [
+    "Customer",
+    "العميل"
+   ],
+   [
+    "Website form · reply in Arabic",
+    "نموذج الموقع · رد بالعربية"
+   ],
+   [
+    "AI record",
+    "سجل الذكاء الاصطناعي"
+   ],
+   [
+    "Intent",
+    "النية"
+   ],
+   [
+    "Viewing",
+    "معاينة"
+   ],
+   [
+    "Priority",
+    "الأولوية"
+   ],
+   [
+    "High",
+    "عالية"
+   ],
+   [
+    "Budget",
+    "الميزانية"
+   ],
+   [
+    "Language",
+    "اللغة"
+   ],
+   [
+    "Arabic",
+    "العربية"
+   ],
+   [
+    "Summary",
+    "الملخص"
+   ],
+   [
+    "Cash buyer, wants to view a 2-bed in Dubai Marina next week.",
+    "مشترٍ نقدًا، يريد معاينة شقة بغرفتين في دبي مارينا الأسبوع القادم."
+   ],
+   [
+    "Your team",
+    "فريقك"
+   ],
+   [
+    "Hot lead",
+    "عميل جاهز"
+   ],
+   [
+    "Cash buyer, 2-bed, Dubai Marina, next week.",
+    "شراء كاش، غرفتان، دبي مارينا، الأسبوع القادم."
+   ],
+   [
+    "Saved first",
+    "الحفظ أولًا"
+   ],
+   [
+    "Agent alerted on WhatsApp",
+    "تنبيه الوكيل على واتساب"
+   ],
+   [
+    "Follow-up if no reply",
+    "متابعة إن لم يرد"
+   ],
+   [
+    "agent's draft",
+    "مسودة الوكيل"
+   ],
+   [
+    "Drag to compare",
+    "اسحب للمقارنة"
+   ],
+   [
+    "Sample inquiry",
+    "استفسار تجريبي"
+   ],
+   [
+    "Try it as one of your customers",
+    "جرّبه كأنك أحد عملائك"
+   ],
+   [
+    "Send an inquiry as if you were looking for a property. You'll receive the same reply your customers would, from hello@nasaqvia.com.",
+    "أرسل استفسارًا كأنك تبحث عن عقار، وسيصلك الرد نفسه الذي سيصل لعملائك، من hello@nasaqvia.com."
+   ],
+   [
+    "Open the demo form",
+    "افتح نموذج التجربة"
+   ],
+   [
+    "Use an email you can check. The demo is for testing only.",
+    "استخدم إيميلًا تستطيع فتحه. النموذج للتجربة فقط."
+   ],
+   [
+    "Watch",
+    "شاهد"
+   ],
+   [
+    "Watch one inquiry, start to finish",
+    "شاهد استفسارًا واحدًا من البداية للنهاية"
+   ],
+   [
+    "A buyer writes at 11:04 pm. Follow the message from the form to a booked call, in about two minutes.",
+    "مشترٍ يراسل وكالتك الساعة 11:04 ليلًا. تابع رسالته من النموذج حتى حجز المكالمة، في دقيقتين تقريبًا."
+   ],
+   [
+    "About 1 min 37 s · captions on the player",
+    "حوالي دقيقة و37 ثانية · الترجمة من المشغّل"
+   ],
+   [
+    "Principles",
+    "مبادئنا"
+   ],
+   [
+    "How we work",
+    "طريقة عملنا"
+   ],
+   [
+    "Your accounts, your data",
+    "حساباتك وبياناتك لك"
+   ],
+   [
+    "The system runs on your own automation and AI accounts. You pay usage directly and keep everything if we stop working together.",
+    "يعمل النظام على حسابات الأتمتة والذكاء الاصطناعي الخاصة بك. تدفع الاستهلاك مباشرة، ويبقى كل شيء لك إن توقف تعاوننا."
+   ],
+   [
+    "AI sorts, people decide",
+    "الذكاء الاصطناعي يرتّب، والقرار لفريقك"
+   ],
+   [
+    "The AI never quotes prices or availability. It classifies; your team answers anything that needs judgement.",
+    "لا يعطي الذكاء الاصطناعي أسعارًا ولا يؤكد توفر عقارات. هو يصنّف فقط، وفريقك يرد على كل ما يحتاج تقديرًا."
+   ],
+   [
+    "Start with one workflow",
+    "نبدأ بمسار واحد"
+   ],
+   [
+    "We put the inquiry flow live first, tune it on your real leads, then add follow-ups, bookings and reports when you need them.",
+    "نشغّل مسار الاستفسارات أولًا، ونضبطه على عملائك الحقيقيين، ثم نضيف المتابعة والحجوزات والتقارير عندما تحتاجها."
+   ],
+   [
+    "Watched after launch",
+    "متابعة بعد التشغيل"
+   ],
+   [
+    "If a step fails, we get an alert with the details, so we can fix it before your customers notice.",
+    "إذا فشلت أي خطوة يصلنا تنبيه بالتفاصيل، فنصلحها قبل أن يلاحظ عملاؤك."
+   ],
+   [
+    "Agencies",
+    "الوكالات"
+   ],
+   [
+    "Building for your own clients?",
+    "تبني أنظمة لعملائك؟"
+   ],
+   [
+    "We build, test and document n8n workflows for agencies, delivered under your brand.",
+    "نبني مسارات n8n للوكالات ونختبرها ونوثّقها، وتُسلَّم باسم وكالتك."
+   ],
+   [
+    "Email us about a project",
+    "راسلنا بخصوص مشروع"
+   ],
+   [
+    "<b>Nasaq</b> is Arabic for order: every step in its place, in every market we serve.",
+    "<b>نَسَق</b>: كل خطوة في مكانها، وكل استفسار في مساره، في أي سوق نخدمه."
+   ],
+   [
+    "See it running on your <em>own leads.</em>",
+    "شاهده يعمل على <em>عملائك أنت.</em>"
+   ],
+   [
+    "In 30 minutes we look at where your inquiries come from today and what the first workflow should do.",
+    "في 30 دقيقة نراجع من أين تصلك الاستفسارات اليوم، وماذا يجب أن يفعل أول مسار."
+   ],
+   [
+    "Book a 30-minute call",
+    "احجز مكالمة 30 دقيقة"
+   ],
+   [
+    "Chat on WhatsApp",
+    "تواصل معنا على واتساب"
+   ],
+   [
+    "New message from your website",
+    "رسالة جديدة من موقعك"
+   ],
+   [
+    "Read by AI",
+    "القراءة بالذكاء الاصطناعي"
+   ],
+   [
+    "Intent",
+    "النية"
+   ],
+   [
+    "Viewing",
+    "معاينة"
+   ],
+   [
+    "Priority",
+    "الأولوية"
+   ],
+   [
+    "High",
+    "عالية"
+   ],
+   [
+    "Budget",
+    "الميزانية"
+   ],
+   [
+    "Language",
+    "اللغة"
+   ],
+   [
+    "Arabic",
+    "العربية"
+   ],
+   [
+    "Summary",
+    "الملخص"
+   ],
+   [
+    "Cash buyer, wants to view a 2-bed in Dubai Marina next week.",
+    "مشترٍ نقدًا، يريد معاينة شقة بغرفتين في دبي مارينا الأسبوع القادم."
+   ],
+   [
+    "Reply sent to the customer in Arabic, with your booking link",
+    "أُرسل رد للعميل بالعربية مع رابط الحجز"
+   ],
+   [
+    "Agent alerted on WhatsApp or Telegram",
+    "وصل تنبيه للوكيل على واتساب أو تيليغرام"
+   ],
+   [
+    "Sample inquiry",
+    "استفسار تجريبي"
+   ],
+   [
+    "Intelligence in every process.",
+    "ذكاء في كل خطوة."
+   ],
+   [
+    "Privacy",
+    "الخصوصية"
+   ],
+   [
+    "Chat on Telegram",
+    "تواصل معنا على تيليغرام"
+   ],
+   [
+    "Chat on WhatsApp",
+    "تواصل معنا على واتساب"
+   ],
+   [
+    "agents",
+    "وكيل"
+   ],
+   [
+    "layers",
+    "طبقة"
+   ],
+   [
+    "Skip",
+    "تخطَّ"
+   ],
+   [
+    "Replay",
+    "أعِد البناء"
+   ],
+   [
+    "build speed",
+    "سرعة البناء"
+   ]
+  ],
+  "book.html": [
+   [
+    "Skip to content",
+    "انتقل إلى المحتوى"
+   ],
+   [
+    "Watch",
+    "شاهد"
+   ],
+   [
+    "Process",
+    "المسار"
+   ],
+   [
+    "Live demo",
+    "التجربة"
+   ],
+   [
+    "How we work",
+    "طريقة عملنا"
+   ],
+   [
+    "Agencies",
+    "الوكالات"
+   ],
+   [
+    "العربية",
+    "English"
+   ],
+   [
+    "Choose a time",
+    "اختر موعدك"
+   ],
+   [
+    "Menu",
+    "القائمة"
+   ],
+   [
+    "Free consultation<b>30 minutes · Google Meet</b>",
+    "استشارة مجانية<b>30 دقيقة · Google Meet</b>"
+   ],
+   [
+    "Times show in your time zone",
+    "المواعيد تظهر بتوقيتك"
+   ],
+   [
+    "Your free",
+    "استشارتك المجانية،"
+   ],
+   [
+    "30-minute consultation.",
+    "30 دقيقة."
+   ],
+   [
+    "One-to-one<br>on Google Meet",
+    "مكالمة فردية<br>على Google Meet"
+   ],
+   [
+    "Pick a time below. We look at how inquiries reach your team today, how fast they get an answer, and what the first workflow should do for you.",
+    "اختر الموعد المناسب لك من الأسفل. نراجع معًا كيف تصل الاستفسارات إلى فريقك اليوم، وكم تتأخر في الرد، وما الذي يجب أن يفعله أول مسار لك."
+   ],
+   [
+    "Choose a time",
+    "اختر موعدك"
+   ],
+   [
+    "Remote · real-estate teams worldwide",
+    "عن بُعد · لفرق العقارات حول العالم"
+   ],
+   [
+    "Free.<br>No obligation.",
+    "مجانية.<br>دون أي التزام."
+   ],
+   [
+    "minutes, one-to-one",
+    "دقيقة، مكالمة فردية"
+   ],
+   [
+    "Pick a time below",
+    "اختر موعدك من الأسفل"
+   ],
+   [
+    "Google Meet / link sent after booking",
+    "Google Meet / يصلك الرابط بعد الحجز"
+   ],
+   [
+    "The call / 3 points",
+    "المكالمة / 3 نقاط"
+   ],
+   [
+    "The call",
+    "المكالمة"
+   ],
+   [
+    "What we'll cover",
+    "ماذا سنناقش"
+   ],
+   [
+    "Where your leads come from",
+    "من أين يأتي عملاؤك"
+   ],
+   [
+    "Your website, portals, WhatsApp and ads, and where inquiries get lost today.",
+    "موقعك والبوابات العقارية وواتساب والإعلانات، وأين تضيع الاستفسارات اليوم."
+   ],
+   [
+    "Your reply time",
+    "سرعة الرد عندك"
+   ],
+   [
+    "How long a new inquiry waits before someone answers, and what that costs you.",
+    "كم ينتظر الاستفسار الجديد قبل أن يرد عليه أحد، وكم يكلّفك ذلك."
+   ],
+   [
+    "The first workflow",
+    "أول مسار نبنيه"
+   ],
+   [
+    "A clear plan for what we would build first, and what it would cost.",
+    "خطة واضحة لما نبنيه أولًا، وكم سيكلّف."
+   ],
+   [
+    "Book",
+    "الحجز"
+   ],
+   [
+    "Choose a <em>time.</em>",
+    "اختر <em>موعدك.</em>"
+   ],
+   [
+    "Times show in your time zone.",
+    "المواعيد تظهر بتوقيتك."
+   ],
+   [
+    "Open in a new tab",
+    "افتح في صفحة جديدة"
+   ],
+   [
+    "Loading the calendar…",
+    "جارٍ تحميل التقويم…"
+   ],
+   [
+    "No time that suits you? Message us and we'll find one.",
+    "لا يناسبك أي موعد؟ راسلنا ونرتّب وقتًا آخر."
+   ],
+   [
+    "Chat on WhatsApp",
+    "تواصل معنا على واتساب"
+   ],
+   [
+    "Intelligence in every process.",
+    "ذكاء في كل خطوة."
+   ],
+   [
+    "Privacy",
+    "الخصوصية"
+   ],
+   [
+    "Chat on Telegram",
+    "تواصل معنا على تيليغرام"
+   ],
+   [
+    "Chat on WhatsApp",
+    "تواصل معنا على واتساب"
+   ],
+   [
+    "agents",
+    "وكيل"
+   ],
+   [
+    "layers",
+    "طبقة"
+   ],
+   [
+    "Skip",
+    "تخطَّ"
+   ],
+   [
+    "Replay",
+    "أعِد البناء"
+   ],
+   [
+    "build speed",
+    "سرعة البناء"
+   ]
+  ]
+ }
+}

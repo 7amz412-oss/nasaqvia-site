@@ -1,12 +1,17 @@
 # nasaqvia.com — build sources
 
-This branch holds what builds the site on `main`: the home-page generator (`build/build_home.py`), the bundler for the
-two pinned packages (`build/bundle.mjs`), the policy stamper (`build/csp.py`) and the browser test suite (`tests/`).
-It is never served. Test evidence stays with the owner's backups, not here.
+This branch holds what builds the site on `main`: the page builder (`build/build_home.py`, which writes the home and
+booking pages from `build/pages/`), the bundler for the two pinned packages (`build/bundle.mjs`), the policy stamper
+(`build/csp.py`) and the browser test suite (`tests/`). It is never served. Test evidence stays with the owner's backups, not here.
+
+Since 20/12/2026 the home and booking pages are the "agents build" design the owner approved in chat. Their texts are
+fixed in `content/approved-pages.json` (`python3 tools/snapshot_text.py ../site` after a new approval). Their script is
+`assets/site/site.js` on `main`. The 3D object and its bundles are no longer used by any page but are still built, so
+the site-check stays exact; they can be retired together with `bundle.mjs` later.
 
 ```
 npm ci --ignore-scripts                       # pinned packages from package-lock.json
-python3 build/build_home.py --site ../site     # writes index.html
+python3 build/build_home.py --site ../site     # writes index.html and book.html from build/pages/
 node build/bundle.mjs ../site                  # writes assets/sovereign/object.js and lenis.js
 python3 build/csp.py                           # stamps the hashes of every inline block into each page's policy
 python3 build/csp.py --check                   # what the site-check workflow on main runs

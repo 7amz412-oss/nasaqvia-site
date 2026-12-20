@@ -52,12 +52,15 @@ def test_lang_parameter_opens_a_page_in_that_language(open_page, page):
 def test_booking_page_content(open_page):
     s = open_page('book.html')
     p = s.page
-    assert p.inner_text('h1') == 'Your free 30-minute consultation.'
-    assert p.locator('.facts li').count() == 3 and p.locator('.agenda li').count() == 3
-    assert p.get_attribute('.brand', 'href') == '/' and p.get_attribute('.back', 'href') == '/'
+    h1 = "() => document.querySelector('h1').innerText.replace(/\\s+/g, ' ').trim()"
+    assert p.evaluate(h1) == 'Your free 30-minute consultation.'
+    assert p.locator('.cv li').count() == 3, 'the three points of the call'
+    assert p.get_attribute('.brand', 'href') == '/'
+    assert set(p.evaluate("[...document.querySelectorAll('.nav a')].map(a => a.getAttribute('href'))")) == {'/#watch', '/#how', '/#demo', '/#principles', '/#agencies'}
+    assert p.evaluate("[...document.querySelectorAll('a.btn-p')].every(a => a.getAttribute('href') === '#times')"), 'every gold button opens the calendar'
     assert p.inner_text('#yr') == str(datetime.date.today().year)
     s.page.click('#langBtn')
-    assert p.inner_text('h1') == 'استشارتك المجانية، 30 دقيقة.'
+    assert p.evaluate(h1) == 'استشارتك المجانية، 30 دقيقة.'
 
 
 # ---------- privacy ----------

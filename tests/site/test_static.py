@@ -118,7 +118,7 @@ def test_frame_guard_is_the_first_script(site, name):
 
 
 def test_scripts_do_not_use_eval_or_html_sinks(site):
-    own = (site / 'assets/sovereign/page.js').read_text(encoding='utf-8')
+    own = (site / 'assets/sovereign/page.js').read_text(encoding='utf-8') + (site / 'assets/site/site.js').read_text(encoding='utf-8')
     for name in PAGES:
         own += '\n'.join(csp.inline_blocks(html(site, name))[0])
     for sink in ['eval(', 'new Function', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'setTimeout("', "setTimeout('"]:
@@ -172,7 +172,7 @@ def test_in_page_anchors_resolve(site, name):
 
 def test_external_hosts_are_the_known_ones(site):
     seen = set()
-    for f in [site / n for n in PAGES] + [site / 'assets/sovereign/page.js', site / 'assets/sovereign/pages.css', site / 'robots.txt', site / 'sitemap.xml']:
+    for f in [site / n for n in PAGES] + [site / 'assets/site/site.js', site / 'assets/sovereign/page.js', site / 'assets/sovereign/pages.css', site / 'robots.txt', site / 'sitemap.xml']:
         seen |= set(re.findall(r'https?://([A-Za-z0-9.-]+)', f.read_text(encoding='utf-8')))
     assert seen <= EXTERNAL_HOSTS, seen - EXTERNAL_HOSTS
     for name in PAGES:
@@ -249,8 +249,10 @@ def test_no_stale_or_preview_pages(site):
 
 
 # ---------- size budgets ----------
+# 20/12/2026: the home and booking pages carry their whole stylesheet, their fonts' @font-face rules and the giant word as
+# inline SVG, so the first screen paints from one request (about 24 KB and 19 KB over the wire, gzip).
 @pytest.mark.parametrize('path,limit_kb', [
-    ('index.html', 70), ('book.html', 20), ('privacy.html', 30), ('404.html', 12),
+    ('index.html', 110), ('book.html', 90), ('privacy.html', 30), ('404.html', 12), ('assets/site/site.js', 32),
     ('assets/sovereign/page.js', 24), ('assets/sovereign/pages.css', 16), ('assets/sovereign/lenis.js', 30),
     ('assets/sovereign/object.js', 600), ('assets/object-still.webp', 60), ('assets/og-image.jpg', 140),
     ('assets/nasaqvia-demo-en-v2.jpg', 80), ('assets/nasaqvia-demo-ar-v2.jpg', 80),
@@ -265,7 +267,7 @@ def test_scripts_parse(site):
     if not node:
         pytest.skip('node not installed')
     with tempfile.TemporaryDirectory() as tmp:
-        files = [site / 'assets/sovereign/page.js', site / 'assets/sovereign/object.js', site / 'assets/sovereign/lenis.js']
+        files = [site / 'assets/site/site.js', site / 'assets/sovereign/page.js', site / 'assets/sovereign/object.js', site / 'assets/sovereign/lenis.js']
         for name in PAGES:
             for i, body in enumerate(csp.inline_blocks(html(site, name))[0]):
                 f = pathlib.Path(tmp) / f'{name}.{i}.js'

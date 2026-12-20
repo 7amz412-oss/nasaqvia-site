@@ -38,12 +38,19 @@ def test_axe_with_the_mobile_menu_open(open_page, lang):
     assert not violations, violations
 
 
-def test_axe_on_the_interactive_diagram(open_page):
+def test_axe_on_the_step_filter_and_the_compare_slider(open_page):
     s = open_page(gl=False)
+    s.page.evaluate("document.getElementById('pAct').click()")
     s.page.evaluate("document.getElementById('how').scrollIntoView({block: 'center'})")
-    s.page.click('#pipeline li:nth-child(5) .pick')
-    s.page.wait_for_timeout(900)
+    s.page.click('.tabs button[data-c="ai"]')
+    s.page.fill('#q', 'reply')
+    s.page.wait_for_timeout(400)
     violations, _ = axe(s, "document.getElementById('how')")
+    assert not violations, violations
+    s.page.evaluate("document.getElementById('demo').scrollIntoView({block: 'center'})")
+    s.page.focus('#cmpR')
+    s.page.keyboard.press('ArrowLeft')
+    violations, _ = axe(s, "document.getElementById('demo')")
     assert not violations, violations
 
 
@@ -159,7 +166,7 @@ TARGETS = """() => [...document.querySelectorAll('a, button')].map(e => { const 
       const grow = k => Math.max(0, -parseFloat(ps[k]) || 0);
       w = Math.max(w, r.width + grow('left') + grow('right')); h = Math.max(h, r.height + grow('top') + grow('bottom'));
     }
-    const primary = e.matches('.btn, .menu-btn, .lang, .wa-float, .tg-float, .back');
+    const primary = e.matches('.btn, .menu-btn, .menu, .lang, .wa-float, .tg-float, .back');
     return {el: e.outerHTML.replace(/\\s+/g, ' ').slice(0, 70), w: Math.round(w), h: Math.round(h), need: primary ? 44 : 24};
   }).filter(Boolean)"""
 
