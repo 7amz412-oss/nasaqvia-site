@@ -12,7 +12,7 @@ pairs of the first site into the previous design, is in this branch's history (b
 
 Usage:  python3 build/build_home.py [--site DIR] [--version N]
 """
-import argparse, json, os, pathlib, re, sys
+import argparse, base64, hashlib, json, os, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import csp  # noqa: E402
@@ -34,10 +34,19 @@ def structured_data(description):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def page(name, version):
+def sri(site):
+    """Audit WEB-12: Subresource Integrity for the page script. The browser refuses assets/site/site.js unless its bytes
+    match the hash in the page, so a changed or half-deployed script can never run; CI rebuilds the pages, so a script
+    edited without a rebuild fails the site check."""
+    data = (pathlib.Path(site) / 'assets/site/site.js').read_bytes()
+    return 'sha384-' + base64.b64encode(hashlib.sha384(data).digest()).decode()
+
+
+def page(name, version, site):
     html = (PAGES / name).read_text(encoding='utf-8')
     assert html.count('{{VERSION}}') == 1, f'{name}: the page script must be loaded once, with the version'
-    html = html.replace('{{VERSION}}', str(version))
+    assert html.count('{{SITE_JS_SRI}}') == 1, f'{name}: the page script must carry its integrity hash'
+    html = html.replace('{{VERSION}}', str(version)).replace('{{SITE_JS_SRI}}', sri(site))
     if '{{STRUCTURED_DATA}}' in html:
         description = re.search(r'<meta name="description" content="(.*?)">', html).group(1)
         html = html.replace('{{STRUCTURED_DATA}}', structured_data(description))
@@ -48,10 +57,13 @@ def page(name, version):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--site', default=os.environ.get('NASAQVIA_SITE', str(ROOT.parent / 'nasaqvia-site')))
-    ap.add_argument('--version', default=(ROOT / 'build/VERSION').read_text().strip(), help='cache-busting number for the page script')
+    ap.add_argument('--version', default=None, help='cache-busting value for the page script (default: from its content)')
     a = ap.parse_args()
+    # The address of the page script changes whenever its bytes do, so a browser never pairs a cached old copy with
+    # the new integrity hash (which would block the script).
+    a.version = a.version or hashlib.sha256((pathlib.Path(a.site) / 'assets/site/site.js').read_bytes()).hexdigest()[:10]
     for name in TARGETS:
-        html = page(name, a.version)
+        html = page(name, a.version, a.site)
         out = pathlib.Path(a.site) / name
         out.write_text(html, encoding='utf-8')
         print('wrote', out, len(html), 'bytes')

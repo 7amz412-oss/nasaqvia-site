@@ -1,5 +1,5 @@
 """Static checks on the deployable files: nothing here needs a browser."""
-import datetime, json, pathlib, re, shutil, subprocess, sys, tempfile
+import base64, datetime, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile
 
 import pytest
 
@@ -115,6 +115,36 @@ def test_frame_guard_is_the_first_script(site, name):
     assert first and 'self!==top' in first.group(1) and 'nasaqvia' in first.group(1)
     assert text.index(first.group(0)) < text.index('</head>')
     assert '<meta name="referrer" content="strict-origin-when-cross-origin">' in text
+
+
+# Audit WEB-12: the policy trusts every file on the site ('self'), so the scripts each page may run are pinned here.
+SCRIPTS = {  # page: (inline scripts that execute, external scripts)
+    'index.html': (1, ['assets/site/site.js']),
+    'book.html': (1, ['assets/site/site.js']),
+    'privacy.html': (2, []),
+    '404.html': (2, []),
+}
+
+
+def test_every_html_file_is_a_known_page(site):
+    """A new page must be added to the pinned lists (and is then stamped and checked like the others)."""
+    found = sorted(str(f.relative_to(site)) for f in site.rglob('*.html') if '.git' not in f.parts)
+    assert found == sorted(PAGES) == sorted(SCRIPTS)
+
+
+@pytest.mark.parametrize('name', PAGES)
+def test_each_page_runs_only_its_pinned_scripts(site, name):
+    text = html(site, name)
+    inline, external = SCRIPTS[name]
+    assert len(csp.inline_blocks(text)[0]) == inline
+    srcs = re.findall(r'<script\b[^>]*\ssrc="([^"]+)"[^>]*>', text)
+    assert [s.split('?')[0] for s in srcs] == external
+    digest = 'sha384-' + base64.b64encode(hashlib.sha384((site / 'assets/site/site.js').read_bytes()).digest()).decode()
+    for tag in re.findall(r'<script\b[^>]*\ssrc="[^"]+"[^>]*>', text):
+        assert re.search(r'\sintegrity="([^"]+)"', tag).group(1) == digest, 'stale or missing integrity hash on ' + tag
+    # dynamic script loading would bypass the pinned list
+    own = text + (site / 'assets/site/site.js').read_text(encoding='utf-8') if external else text
+    assert "createElement('script')" not in own and 'createElement("script")' not in own
 
 
 def test_scripts_do_not_use_eval_or_html_sinks(site):

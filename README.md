@@ -6,7 +6,10 @@ booking pages from `build/pages/`), the bundler for the two pinned packages (`bu
 
 Since 20/12/2026 the home and booking pages are the "agents build" design the owner approved in chat. Their texts are
 fixed in `content/approved-pages.json` (`python3 tools/snapshot_text.py ../site` after a new approval). Their script is
-`assets/site/site.js` on `main`. The 3D object and its bundles are no longer used by any page but are still built, so
+`assets/site/site.js` on `main`, edited there directly. The builder loads it with an integrity hash (SRI) and a
+`?v=` taken from its content, so after any edit to `site.js` rebuild both pages, or the browser blocks the script
+(the tests and the site-check catch a stale hash). Each page's list of scripts is pinned in `tests/site/test_static.py`
+(audit WEB-12): a new page or script needs a line there. The 3D object and its bundles are no longer used by any page but are still built, so
 the site-check stays exact; they can be retired together with `bundle.mjs` later.
 
 ```
