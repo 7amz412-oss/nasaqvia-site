@@ -29,6 +29,19 @@ def test_axe_finds_no_violations(open_page, page, lang, view):
     assert len(res['passes']) >= 20
 
 
+@pytest.mark.parametrize('view', VIEWS, ids=[v[0] for v in VIEWS])
+@pytest.mark.parametrize('page', ['ar/', 'ar/book.html'])
+def test_axe_finds_no_violations_on_the_arabic_documents(open_page, page, view):
+    """Audit WEB-13: the documents under /ar/ (Arabic from their first byte, whatever the visitor chose before)."""
+    s = open_page(page, lang='en', viewport=view[1], mobile=view[2], gl=False, wait=1200)
+    assert s.page.evaluate('document.documentElement.lang') == 'ar'
+    s.scroll_through()
+    s.page.wait_for_timeout(1500)
+    violations, res = axe(s)
+    assert not violations, violations
+    assert len(res['passes']) >= 20
+
+
 @pytest.mark.parametrize('lang', ['en', 'ar'])
 def test_axe_with_the_mobile_menu_open(open_page, lang):
     s = open_page(lang=lang, viewport=(390, 844), mobile=True, gl=False)

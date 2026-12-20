@@ -16,8 +16,10 @@ import base64, hashlib, os, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = pathlib.Path(os.environ.get('NASAQVIA_SITE', ROOT.parent / 'nasaqvia-site')).resolve()
 FRAMES = {'book.html': 'https://calendar.google.com'}   # the only page that embeds another site
-# audit WEB-23: every page in the site folder is stamped, so a new page cannot ship without a policy
-PAGES = {p.name: FRAMES.get(p.name) for p in sorted(SITE.glob('*.html'))}
+# audit WEB-23: every page in the site folder is stamped, so a new page cannot ship without a policy; since WEB-13 the
+# folders too (the Arabic documents in ar/). Keys are paths from the site folder, frames go by file name.
+PAGES = {p.relative_to(SITE).as_posix(): FRAMES.get(p.name) for p in sorted(SITE.rglob('*.html'))
+         if not any(part.startswith('.') for part in p.relative_to(SITE).parts)}
 META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">\n?')
 JS_TYPES = {'', 'text/javascript', 'application/javascript', 'module'}
 

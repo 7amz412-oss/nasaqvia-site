@@ -9,6 +9,7 @@ import contextlib, functools, http.server, os, pathlib, re, socket, threading
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = pathlib.Path(os.environ.get('NASAQVIA_SITE', ROOT.parent / 'nasaqvia-site')).resolve()
 PAGES = ['index.html', 'book.html', 'privacy.html', '404.html']
+AR_PAGES = ['ar/index.html', 'ar/book.html']   # audit WEB-13: the Arabic documents (same markup, Arabic head)
 GL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 
 # Local stand-ins for third-party hosts, so tests are hermetic and send nothing outside.

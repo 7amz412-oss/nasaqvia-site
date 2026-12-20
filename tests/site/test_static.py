@@ -6,8 +6,10 @@ import pytest
 import csp
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PAGES = ['index.html', 'book.html', 'privacy.html', '404.html']
-INDEXABLE = {'index.html': 'https://nasaqvia.com/', 'book.html': 'https://nasaqvia.com/book.html', 'privacy.html': 'https://nasaqvia.com/privacy.html'}
+PAGES = ['index.html', 'book.html', 'privacy.html', '404.html', 'ar/index.html', 'ar/book.html']
+INDEXABLE = {'index.html': 'https://nasaqvia.com/', 'book.html': 'https://nasaqvia.com/book.html', 'privacy.html': 'https://nasaqvia.com/privacy.html',
+             'ar/index.html': 'https://nasaqvia.com/ar/', 'ar/book.html': 'https://nasaqvia.com/ar/book.html'}
+ARABIC = {'ar/index.html': 'index.html', 'ar/book.html': 'book.html'}   # audit WEB-13: Arabic document -> its English page
 TEXT_EXT = {'.html', '.js', '.css', '.txt', '.xml', '.svg', '.md', '.json', ''}
 EXTERNAL_HOSTS = {  # every host the site may link to or load from
     'nasaqvia.com', 'wa.me', 't.me', 'nasaqvia.app.n8n.cloud', 'calendar.google.com',
@@ -92,7 +94,7 @@ def test_csp_is_strict(site, name):
         assert "'unsafe-inline'" not in value and "'unsafe-eval'" not in value and '*' not in value, (directive, value)
         assert 'http:' not in value and 'data:' not in value, (directive, value)
     assert policy['script-src'].startswith("'self'")
-    assert policy.get('frame-src') == ('https://calendar.google.com' if name == 'book.html' else None)
+    assert policy.get('frame-src') == ('https://calendar.google.com' if name.split('/')[-1] == 'book.html' else None)
     scripts, styles = csp.inline_blocks(text)
     assert len(re.findall("'sha256-", policy['script-src'])) == len(scripts)
     assert len(re.findall("'sha256-", policy['style-src'])) == len(styles)
@@ -123,6 +125,8 @@ SCRIPTS = {  # page: (inline scripts that execute, external scripts)
     'book.html': (1, ['assets/site/site.js']),
     'privacy.html': (2, []),
     '404.html': (2, []),
+    'ar/index.html': (1, ['../assets/site/site.js']),
+    'ar/book.html': (1, ['../assets/site/site.js']),
 }
 
 
@@ -177,8 +181,11 @@ def test_local_references_exist(site, name):
         if re.match(r'(https?:|mailto:|tel:|data:|#)', r):
             continue
         path = r.split('?')[0].split('#')[0]
-        target = site / ('index.html' if path in ('/', '') else path.lstrip('/'))
-        if not target.exists():
+        base = site if path.startswith('/') else (site / name).parent   # relative to the page's own folder
+        target = (base / path.lstrip('/')).resolve()
+        if target.is_dir():
+            target = target / 'index.html'
+        if not target.exists() or site.resolve() not in target.parents:
             missing.append(r)
     assert not missing, missing
 
@@ -235,6 +242,34 @@ def test_search_and_sharing_metadata(site):
     assert (site / 'CNAME').read_text().strip() == 'nasaqvia.com'
 
 
+@pytest.mark.parametrize('ar,en', ARABIC.items())
+def test_arabic_documents_are_real_and_linked_both_ways(site, ar, en):
+    """Audit WEB-13: /ar/ and /ar/book.html are Arabic documents (language, title, description, sharing tags, canonical)
+    with the same visible content as their English page, and both documents name each other with hreflang."""
+    a, e = html(site, ar), html(site, en)
+    assert a.startswith('<!DOCTYPE html>\n<html lang="ar" dir="rtl" data-root="../">') and '<html lang="en" dir="ltr">' in e
+    arabic = re.compile(r'[\u0600-\u06FF]')
+    for pattern in (r'<title>([^<]*)</title>', r'<meta name="description" content="([^"]*)">',
+                    r'<meta property="og:title" content="([^"]*)">', r'<meta property="og:description" content="([^"]*)">'):
+        ar_text, en_text = re.search(pattern, a).group(1), re.search(pattern, e).group(1)
+        assert arabic.search(ar_text) and not arabic.search(en_text) and ar_text != en_text, pattern
+    assert '<meta property="og:locale" content="ar_AR">\n<meta property="og:locale:alternate" content="en_US">' in a
+    assert '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="ar_AR">' in e
+    assert f'<meta property="og:url" content="{INDEXABLE[ar]}">' in a and f'<meta property="og:url" content="{INDEXABLE[en]}">' in e
+    links = (f'<link rel="alternate" hreflang="en" href="{INDEXABLE[en]}">\n<link rel="alternate" hreflang="ar" href="{INDEXABLE[ar]}">\n'
+             f'<link rel="alternate" hreflang="x-default" href="{INDEXABLE[en]}">\n')
+    assert a.count('hreflang=') == e.count('hreflang=') == 3 and links in a and links in e
+    # the same visible page: the bodies match once the addresses are set aside
+    body = lambda t: re.sub(r'\s(?:href|src|poster)="[^"]*"', '', t[t.index('<body'):])
+    assert body(a) == body(e)
+    # inside ar/, the booking and home links stay Arabic; the privacy page opens in Arabic; assets come from one level up
+    hrefs = set(re.findall(r'<a\b[^>]*\shref="([^"]+)"', a))
+    assert {h for h in hrefs if 'book.html' in h} <= {'book.html'}
+    assert {h for h in hrefs if 'privacy' in h} == {'../privacy.html?lang=ar'}
+    assert not [h for h in hrefs if h.startswith('/')], 'no link leaves ar/ for the English root'
+    assert not re.findall(r'(?:="|url\(|\')assets/', a)
+
+
 def test_structured_data_is_valid_and_truthful(site):
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html(site, 'index.html'), re.S)
     data = json.loads(m.group(1))
@@ -274,7 +309,7 @@ def test_security_txt(site):
 
 
 def test_no_stale_or_preview_pages(site):
-    pages = sorted(f.name for f in site.glob('*.html'))
+    pages = sorted(f.relative_to(site).as_posix() for f in site.rglob('*.html') if '.git' not in f.parts)
     assert pages == sorted(PAGES), pages
 
 
@@ -300,7 +335,7 @@ def test_scripts_parse(site):
         files = [site / 'assets/site/site.js', site / 'assets/sovereign/page.js', site / 'assets/sovereign/object.js', site / 'assets/sovereign/lenis.js']
         for name in PAGES:
             for i, body in enumerate(csp.inline_blocks(html(site, name))[0]):
-                f = pathlib.Path(tmp) / f'{name}.{i}.js'
+                f = pathlib.Path(tmp) / f"{name.replace('/', '_')}.{i}.js"
                 f.write_text(body, encoding='utf-8')
                 files.append(f)
         for f in files:

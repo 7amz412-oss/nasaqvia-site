@@ -14,10 +14,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 APPROVED = json.loads((ROOT / 'content/approved-pages.json').read_text(encoding='utf-8'))
 
 
-@pytest.mark.parametrize('name', ['index.html', 'book.html'])
+@pytest.mark.parametrize('name', ['index.html', 'book.html', 'ar/index.html', 'ar/book.html'])
 def test_pages_say_exactly_the_approved_text(site, name):
+    """The Arabic documents (audit WEB-13) carry exactly the approved texts of their English page."""
     now = pairs((site / name).read_text(encoding='utf-8'))
-    was = APPROVED['pages'][name]
+    was = APPROVED['pages'][name.removeprefix('ar/')]
     assert now == was, [p for p in now if p not in was][:5] or [p for p in was if p not in now][:5]
 
 

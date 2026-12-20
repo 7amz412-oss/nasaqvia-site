@@ -340,3 +340,71 @@ def test_caption_files_cover_the_whole_voice_over(site, lang):
     assert secs[-1][1] <= {'en': 96.87, 'ar': 119.33}[lang]
     claim = {'en': 'twenty-four sample inquiries', 'ar': 'استفسارًا تجريبيًا'}[lang]
     assert claim in text, 'the captions say what the film now says (BIZ-02 claim 6)'
+
+
+# ---------- the Arabic documents under /ar/ (audit WEB-13) ----------
+AR_TITLES = {'ar/': 'نسقفيا — أنظمة ذكاء اصطناعي لفرق العقارات', 'ar/book.html': 'احجز استشارة مجانية — نسقفيا'}
+SHOWN_EN = "[...document.querySelectorAll('.en')].filter(e => getComputedStyle(e).display !== 'none').length"
+
+
+@pytest.mark.parametrize('path', ['ar/', 'ar/book.html'])
+def test_arabic_address_opens_arabic_for_an_english_visitor(open_page, base, path):
+    """An English browser that even chose English before still gets Arabic at /ar/: the address decides."""
+    s = open_page(path, lang='en', gl=False)
+    p = s.page
+    assert p.evaluate('[document.documentElement.lang, document.documentElement.dir]') == ['ar', 'rtl']
+    assert p.title() == AR_TITLES[path] and p.evaluate(SHOWN_EN) == 0
+    s.scroll_through()
+    p.wait_for_timeout(300)
+    assert s.failed == [] and s.clean() == CLEAN
+    own = [u for u in s.requests if u.startswith(base)]
+    assert not [u for u in own if u.startswith(base + 'ar/assets/') or u.startswith(base + 'ar/favicon')], 'assets come from the root'
+    assert base + 'assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' in own
+    assert [u.split('?')[0] for u in own if '/site.js' in u] == [base + 'assets/site/site.js']
+    # the visit counts as the visitor's language choice
+    assert p.evaluate("localStorage.getItem('nasaqvia-lang')") == 'ar'
+
+
+def test_arabic_home_film_captions_and_links(open_page, base):
+    s = open_page('ar/', lang='en', gl=False)
+    p = s.page
+    near_film(s)
+    st = p.evaluate(STATE)
+    assert st['video'] == '../assets/nasaqvia-demo-ar-v2.mp4' and st['poster'] == '../assets/nasaqvia-demo-ar-v2.jpg' and st['pressed'] == ['ar']
+    assert p.evaluate("document.getElementById('vid').src") == base + 'assets/nasaqvia-demo-ar-v2.mp4'
+    assert p.evaluate(TRACK) == ['captions', '../assets/nasaqvia-demo-ar-v2.vtt', 'ar', 'العربية']
+    assert p.evaluate("[...new Set([...document.querySelectorAll('a.bk')].map(a => a.href))]") == [base + 'ar/book.html']
+    assert p.evaluate("[...new Set([...document.querySelectorAll('a[href*=privacy]')].map(a => a.href))]") == [base + 'privacy.html?lang=ar']
+    assert st['wa'] == ['https://wa.me/972593430107?text=مرحبًا نسقفيا، أريد معرفة المزيد عن نظام إدارة العملاء.']
+    assert s.clean() == CLEAN
+
+
+def test_arabic_booking_page_calendar_and_links(open_page, base):
+    s = open_page('ar/book.html', lang='en')
+    p = s.page
+    assert (p.get_attribute('#sched', 'src') or '').endswith('&hl=ar')
+    homes = p.evaluate("[...new Set([...document.querySelectorAll('a[href^=\"./\"]')].map(a => a.href.split('#')[0]))]")
+    assert homes == [base + 'ar/'], 'the home links stay on the Arabic home'
+    assert s.clean() == CLEAN
+
+
+@pytest.mark.parametrize('path,english', [('ar/', ''), ('ar/book.html', 'book.html')])
+def test_arabic_document_language_button_opens_the_english_page(open_page, base, path, english):
+    s = open_page(path, lang=None, gl=False, locale='ar-AE')
+    p = s.page
+    with p.expect_navigation():
+        p.click('#langBtn')
+    p.wait_for_timeout(300)
+    assert p.url == base + english + '?lang=en'
+    assert p.evaluate('[document.documentElement.lang, document.documentElement.dir]') == ['en', 'ltr']
+    assert p.evaluate("localStorage.getItem('nasaqvia-lang')") == 'en'
+    p.goto(base + english)   # the choice outlasts the address, even in an Arabic browser
+    assert p.evaluate('document.documentElement.lang') == 'en'
+    assert s.clean() == CLEAN
+
+
+def test_arabic_document_is_remembered_on_the_other_pages(open_page, base):
+    s = open_page('ar/', lang=None, gl=False)   # an English browser, no earlier choice
+    for path in ['index.html', 'book.html', 'privacy.html']:
+        s.page.goto(base + path)
+        assert s.page.evaluate('[document.documentElement.lang, document.documentElement.dir]') == ['ar', 'rtl'], path

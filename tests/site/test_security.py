@@ -1,6 +1,6 @@
 """The browser-side defences, attacked for real: the content security policy and the frame guard."""
 import pytest
-from qa_common import PAGES
+from qa_common import AR_PAGES, PAGES
 
 INJECT = {
     'inline script': "(() => { const s = document.createElement('script'); s.textContent = 'window.__pwned = 1'; document.head.appendChild(s); })()",
@@ -25,7 +25,7 @@ INJECT = {
 }
 
 
-@pytest.mark.parametrize('page', PAGES)
+@pytest.mark.parametrize('page', PAGES + AR_PAGES)
 def test_content_security_policy_stops_every_injection(open_page, page):
     """Simulates a script-injection bug: every one of these must be refused by the browser."""
     for name, attack in INJECT.items():
@@ -51,7 +51,7 @@ def test_no_request_ever_reached_an_outside_host(open_page):
 FRAME = "<!doctype html><title>hostile</title><iframe id=f src='{src}' style='width:900px;height:600px'></iframe>"
 
 
-@pytest.mark.parametrize('page', PAGES)
+@pytest.mark.parametrize('page', PAGES + AR_PAGES)
 def test_frame_guard_hides_the_page_inside_a_foreign_frame(browser, base, page):
     """Clickjacking: when the real domain is framed by another site the page hides itself and breaks out.
     The public host cannot send X-Frame-Options, so the guard is in the page."""
@@ -104,7 +104,7 @@ def test_frame_guard_hides_content_when_it_cannot_break_out(browser):
     ctx.close()
 
 
-@pytest.mark.parametrize('page', PAGES)
+@pytest.mark.parametrize('page', PAGES + AR_PAGES)
 def test_previews_on_other_hosts_are_not_hidden(open_page, page):
     """The guard is tied to the real domain, so local and preview copies still render in frames."""
     s = open_page(page, gl=False, wait=300)
